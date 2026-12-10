@@ -9,6 +9,9 @@
 - Clean-code pass (CLAUDE.md §5): all models are Value Objects (frozen) except the append-only
   Trace; the Decision invariants are split into one validator per rule; generic names removed.
   The pattern-by-module table lives in docs/architecture.md → Design.
+- Evidence gained optional `extractor` + `latency_ms` (attribution and per-agent latency);
+  Decision gained `errors: list[PipelineError]` (replacing bare `error_states`) and an optional
+  `trace`. Contract compatibility re-verified with jsonschema, extensions included.
 
 ## Numbers measured
 

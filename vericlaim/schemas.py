@@ -142,6 +142,10 @@ class Evidence(_Frozen):
     claim: str = Field(min_length=1)
     confidence: float = Field(ge=0, le=1)
     attributes: dict[str, Any] = Field(default_factory=dict)
+    extractor: str | None = Field(default=None, min_length=1)
+    """Extension: name of the agent/backend that produced it, so every fact is attributable."""
+    latency_ms: float | None = Field(default=None, ge=0)
+    """Extension: extraction latency, feeding the per-agent latency metrics."""
 
 
 class FraudSignal(_Frozen):
@@ -212,70 +216,6 @@ class EvidenceStore(_Frozen):
         return self.model_dump(mode="json", exclude_none=True)
 
 
-# --------------------------------------------------------------------- decision
-
-
-class Decision(_Frozen):
-    """Final output. Immutable: a rejection derives a new Decision, it never edits this one."""
-
-    claim_id: str = Field(min_length=1)
-    decision: CoverageDecision
-    route: Route
-    fraud_score: float | None = Field(default=None, ge=0, le=1)
-    fraud_risk: FraudRisk
-    fraud_signals: list[str] = Field(default_factory=list)
-    eligible_amount_eur: float | None = Field(default=None, ge=0)
-    citations: list[str] = Field(min_length=1)
-    confidence: float = Field(ge=0, le=1)
-    needs_human_review: bool
-    explanation: str = Field(min_length=1)
-    status: Literal["accepted", "rejected"] = "accepted"
-    error_states: list[ErrorState] = Field(default_factory=list)
-
-    @model_validator(mode="after")
-    def _citations_well_formed(self) -> Decision:
-        """Format only; existence against the store is citations.py's job (it needs the store)."""
-        malformed = [c for c in self.citations if not _CITATION_RE.fullmatch(c)]
-        if malformed:
-            raise ValueError(f"malformed citation id(s): {malformed}")
-        return self
-
-    @model_validator(mode="after")
-    def _route_matches_review_flag(self) -> Decision:
-        """The flag and the route must never disagree, or a review could be silently skipped."""
-        is_automatic = self.route == "automatic"
-        if is_automatic == self.needs_human_review:
-            raise ValueError(f"route {self.route} requires needs_human_review={not is_automatic}")
-        if is_automatic and self.decision == "undetermined":
-            raise ValueError("an undetermined decision cannot be routed automatically")
-        return self
-
-    @model_validator(mode="after")
-    def _covered_has_amount(self) -> Decision:
-        if self.decision == "covered" and self.eligible_amount_eur is None:
-            raise ValueError("covered decision requires eligible_amount_eur")
-        return self
-
-    @model_validator(mode="after")
-    def _rejection_is_observable(self) -> Decision:
-        """An invalid output must be rejected explicitly and stay observable (README)."""
-        if self.status != "rejected":
-            return self
-        if not self.error_states:
-            raise ValueError("a rejected decision must carry at least one error state")
-        if self.route == "automatic":
-            raise ValueError("a rejected decision must be routed to review")
-        return self
-
-    @model_validator(mode="after")
-    def _explanation_not_accusatory(self) -> Decision:
-        """Fraud is a risk, never a verdict (clause C-04)."""
-        match = _ACCUSATORY_RE.search(self.explanation)
-        if match:
-            raise ValueError(f"accusatory wording not allowed in explanation: {match.group(0)!r}")
-        return self
-
-
 # ------------------------------------------------------------------ observability
 
 
@@ -313,3 +253,82 @@ class Trace(_Strict):
 
     def failed_steps(self) -> list[str]:
         return [s.step for s in self.steps if s.status == "failed"]
+
+
+# --------------------------------------------------------------------- decision
+
+
+class Decision(_Frozen):
+    """Final output. Immutable: a rejection derives a new Decision, it never edits this one."""
+
+    claim_id: str = Field(min_length=1)
+    decision: CoverageDecision
+    route: Route
+    fraud_score: float | None = Field(default=None, ge=0, le=1)
+    fraud_risk: FraudRisk
+    fraud_signals: list[str] = Field(default_factory=list)
+    eligible_amount_eur: float | None = Field(default=None, ge=0)
+    citations: list[str] = Field(min_length=1)
+    confidence: float = Field(ge=0, le=1)
+    needs_human_review: bool
+    explanation: str = Field(min_length=1)
+    status: Literal["accepted", "rejected"] = "accepted"
+    errors: list[PipelineError] = Field(default_factory=list)
+    """Structured errors (step + state + message), so a rejection says what was wrong."""
+    trace: Trace | None = None
+    """Per-step latency and failures of the run that produced this decision."""
+
+    @property
+    def error_states(self) -> list[ErrorState]:
+        return [error.state for error in self.errors]
+
+    @model_validator(mode="after")
+    def _citations_well_formed(self) -> Decision:
+        """Format only; existence against the store is citations.py's job (it needs the store)."""
+        malformed = [c for c in self.citations if not _CITATION_RE.fullmatch(c)]
+        if malformed:
+            raise ValueError(f"malformed citation id(s): {malformed}")
+        return self
+
+    @model_validator(mode="after")
+    def _route_matches_review_flag(self) -> Decision:
+        """The flag and the route must never disagree, or a review could be silently skipped."""
+        is_automatic = self.route == "automatic"
+        if is_automatic == self.needs_human_review:
+            raise ValueError(f"route {self.route} requires needs_human_review={not is_automatic}")
+        if is_automatic and self.decision == "undetermined":
+            raise ValueError("an undetermined decision cannot be routed automatically")
+        return self
+
+    @model_validator(mode="after")
+    def _covered_has_amount(self) -> Decision:
+        if self.decision == "covered" and self.eligible_amount_eur is None:
+            raise ValueError("covered decision requires eligible_amount_eur")
+        return self
+
+    @model_validator(mode="after")
+    def _rejection_is_observable(self) -> Decision:
+        """An invalid output must be rejected explicitly and stay observable (README)."""
+        if self.status != "rejected":
+            return self
+        if not self.errors:
+            raise ValueError("a rejected decision must carry at least one error state")
+        if self.route == "automatic":
+            raise ValueError("a rejected decision must be routed to review")
+        return self
+
+    @model_validator(mode="after")
+    def _trace_matches_claim(self) -> Decision:
+        if self.trace is not None and self.trace.claim_id != self.claim_id:
+            raise ValueError(
+                f"trace belongs to {self.trace.claim_id}, not to decision {self.claim_id}"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _explanation_not_accusatory(self) -> Decision:
+        """Fraud is a risk, never a verdict (clause C-04)."""
+        match = _ACCUSATORY_RE.search(self.explanation)
+        if match:
+            raise ValueError(f"accusatory wording not allowed in explanation: {match.group(0)!r}")
+        return self

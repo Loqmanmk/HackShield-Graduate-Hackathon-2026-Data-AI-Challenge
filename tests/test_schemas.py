@@ -70,6 +70,14 @@ def _decision(**kw: Any) -> Decision:
     return Decision(**fields)
 
 
+def _citation_error() -> PipelineError:
+    return PipelineError(
+        step="citations",
+        state=ErrorState.CITATION_INVALID,
+        message="Cited id(s) not in the EvidenceStore: ['ev-ghost']",
+    )
+
+
 # ---------------------------------------------------------------- Evidence
 
 
@@ -88,6 +96,20 @@ def test_evidence_id_pattern_enforced(bad_id: str) -> None:
 def test_evidence_confidence_bounds(conf: float) -> None:
     with pytest.raises(ValidationError):
         _evidence(confidence=conf)
+
+
+def test_evidence_extension_fields_are_optional() -> None:
+    plain = _evidence()
+    assert plain.extractor is None
+    assert plain.latency_ms is None
+    rich = _evidence(extractor="document_agent", latency_ms=12.5)
+    assert rich.extractor == "document_agent"
+    assert rich.latency_ms == 12.5
+
+
+def test_evidence_latency_cannot_be_negative() -> None:
+    with pytest.raises(ValidationError):
+        _evidence(latency_ms=-1)
 
 
 def test_evidence_rejects_unknown_fields_and_source_types() -> None:
@@ -120,6 +142,14 @@ def test_store_with_extensions_still_matches_contract() -> None:
     store = _store(ev, signal_details=[signal])
     contract = _load(ROOT / "contracts" / "evidence-store.schema.json")
     jsonschema.validate(store.to_contract_json(), contract)
+
+
+def test_store_with_evidence_extensions_matches_contract() -> None:
+    ev = _evidence(extractor="form_agent", latency_ms=0.4, source_ref="claim.json")
+    contract = _load(ROOT / "contracts" / "evidence-store.schema.json")
+    dumped = _store(ev).to_contract_json()
+    jsonschema.validate(dumped, contract)
+    assert dumped["evidences"][0]["extractor"] == "form_agent"
 
 
 def test_store_rejects_duplicate_evidence_ids() -> None:
@@ -277,11 +307,12 @@ def test_rejected_decision_carries_error_state_and_review() -> None:
         eligible_amount_eur=None,
         needs_human_review=True,
         status="rejected",
-        error_states=[ErrorState.CITATION_INVALID],
+        errors=[_citation_error()],
     )
     assert d.error_states == [ErrorState.CITATION_INVALID]
+    assert "ev-ghost" in d.errors[0].message
     with pytest.raises(ValidationError):
-        _decision(status="rejected", error_states=[])
+        _decision(status="rejected", errors=[])
 
 
 def test_value_objects_are_immutable() -> None:
@@ -309,11 +340,39 @@ def test_decision_can_be_derived_as_rejected_copy() -> None:
             "eligible_amount_eur": None,
             "needs_human_review": True,
             "status": "rejected",
-            "error_states": [ErrorState.CITATION_INVALID],
+            "errors": [_citation_error()],
         }
     )
     assert accepted.status == "accepted"
     assert rejected.status == "rejected"
+
+
+def test_decision_carries_trace_and_round_trips_json() -> None:
+    trace = Trace(
+        claim_id="CLM-T-1", steps=[StepTrace(step="arbiter", status="ok", latency_ms=0.8)]
+    )
+    d = _decision(trace=trace)
+    restored = Decision.model_validate_json(d.model_dump_json())
+    assert restored == d
+    assert restored.trace is not None
+    assert restored.trace.steps[0].step == "arbiter"
+
+
+def test_decision_trace_defaults_to_none_and_errors_to_empty() -> None:
+    d = _decision()
+    assert d.trace is None
+    assert d.errors == []
+    assert d.error_states == []
+
+
+def test_decision_trace_must_belong_to_same_claim() -> None:
+    with pytest.raises(ValidationError, match="trace"):
+        _decision(trace=Trace(claim_id="CLM-OTHER"))
+
+
+def test_decision_errors_must_be_structured() -> None:
+    with pytest.raises(ValidationError):
+        _decision(errors=["citation_invalid"])
 
 
 # ------------------------------------------------------------ Trace/errors
