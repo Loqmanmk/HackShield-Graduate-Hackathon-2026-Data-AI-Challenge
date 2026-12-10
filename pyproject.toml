@@ -13,6 +13,7 @@ dependencies = [
     "pydantic-settings>=2.2",
     "python-dotenv>=1.0",
     "pdfplumber>=0.11",
+    "rank-bm25>=0.2.2",
 ]
 
 [project.optional-dependencies]
@@ -49,7 +50,7 @@ no_implicit_optional = true
 strict_equality = true
 
 [[tool.mypy.overrides]]
-module = ["cairosvg.*", "ultralytics.*", "litellm.*", "pdfplumber.*", "cv2.*"]
+module = ["cairosvg.*", "ultralytics.*", "litellm.*", "pdfplumber.*", "cv2.*", "rank_bm25.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

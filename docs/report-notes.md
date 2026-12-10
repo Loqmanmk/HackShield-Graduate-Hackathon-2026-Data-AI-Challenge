@@ -30,11 +30,30 @@
   - `data/sample-claim/repair-estimate.pdf` is a synthetic PDF produced by our
     dependency-free writer (`eval/synth_pdf.py`), byte-deterministic; a test keeps it in sync
     with the TXT. pdfplumber became a core dependency (PDF is a required input format).
+- Phase 4 (contract retrieval):
+  - Contract parsed into verbatim clauses by `Clause C-xx - Title` headings; strict (duplicate
+    id, empty body, no clause → `ContractError`), since a mis-parse would make citations lie.
+  - **All clauses are stored as evidences** (`ev-contract-c-01…05`); BM25 only ranks them and
+    flags the top-k (`contract_top_k=3`) as `retrieved`. Storing only the top-k could drop a
+    clause the arbiter must cite → `citation_invalid` on a correct decision (ADR 0002).
+  - Query = incident type + description, `missing evidence review` when the estimate or the
+    image is absent, `repair amount deductible` when an estimate is present, plus
+    `extra_terms` (hook for Phase 5/6 consistency issues / fraud signals). Generic: no claim ids.
+  - Query-term choice compared on the dev cases: a 5-term estimate facet
+    (`repair estimate eligible amount deductible`) swamped every query towards C-05; 3 terms
+    keep the facet without dominating.
+  - BM25 (rank_bm25) chosen over embeddings for the offline path: deterministic, no download,
+    explainable per-term scores. Embedding retriever not built (Strategy leaves room).
 
 ## Numbers measured
 - Phase 2: document fields extracted exactly on both sample estimate formats (TXT and PDF:
   amount, currency, date, zone, reference — 5/5 each). Latency on the dev cases: form agent
   ~0.1–0.3 ms, document agent ~1.2–1.7 ms per claim (TXT). Test suite: 131 tests, ~3 s.
+- Phase 4: retrieval recall on the 4 public cases (`python -m eval.retrieval_eval`):
+  recall@1 = 0.62, **recall@3 = 0.88**, recall@5 = 1.00. Misses: CLM-SYN-003 C-04 (fraud
+  review) is not in the top 3 — nothing in the form/attachments alone says "contradiction";
+  it needs Phase 5 signals as `extra_terms`. Measured on the dev set only (5 clauses: small).
+  Test suite: 165 tests, ~2.2 s.
 
 ## Errors seen
 - Phase 1: the first contract round-trip failed because an optional `source_ref=None` was
@@ -52,3 +71,8 @@
 - No OCR: a scanned PDF without a text layer is `low_quality`.
 - Form source_ref for the amount is `/estimated_amount_eur` even for the sample layout, which
   nests it under `incident` (the Claim model normalizes both layouts).
+- BM25 on a 5-clause corpus: IDF is unstable (a term in more than half the clauses gets a
+  floor weight) and lexical overlap misleads (C-02 mentions `collision_damage`, so a plain
+  collision query can rank it above C-01). Acceptable because retrieval only ranks; the
+  arbiter cites by rule from the full clause set.
+- Retrieval recall is measured on 4 dev cases only; holdout measurement comes in Phase 10.

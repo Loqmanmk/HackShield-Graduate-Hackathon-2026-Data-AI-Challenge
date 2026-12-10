@@ -8,13 +8,17 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 |---|---|
 | `errors.py` | done — `ErrorState` StrEnum (5 states) |
 | `schemas.py` | done — inputs, EvidenceStore, Decision, Trace (ADR 0001) |
-| `config.py` | started — `Settings` (pydantic-settings, `VERICLAIM_` env prefix): extensions, form/document confidences |
+| `config.py` | started — `Settings` (pydantic-settings, `VERICLAIM_` env prefix): extensions, form/document/contract confidences, `contract_top_k` |
 | `intake.py` | done — both claim layouts, policy join, attachment resolution + sha256, kind by extension; never raises (`invalid_input`) |
 | `agents/base.py` | done — `Agent` protocol, `BaseAgent` template method, `AgentResult` (evidences + errors + latency) |
 | `agents/form_agent.py` | done — `ev-form-*` and `ev-policy-*` evidences |
 | `documents.py` | done — TXT (UTF-8 / cp1252) and PDF (pdfplumber adapter) text reading |
 | `agents/document_agent.py` | done — regex extractor: amount, currency, estimate date, zone (+ tags), reference |
 | `zones.py` | done — shared FR/EN damage-zone vocabulary |
+| `contract.py` | done — Markdown contract → verbatim `Clause` value objects; strict parsing (`ContractError`) |
+| `retrieval.py` | done — `ClauseRetriever` protocol, `BM25Retriever` (rank_bm25 adapter), `tokenize` |
+| `agents/contract_agent.py` | done — every clause as `ev-contract-c-xx`, ranked by BM25 on a generic claim query; top-k flagged `retrieved` (ADR 0002) |
+| `eval/retrieval_eval.py` | done — recall@1/3/5 of `required_citations` → `results/retrieval.json` |
 | `eval/synth_pdf.py` | done — deterministic dependency-free text-PDF writer for fixtures/holdout |
 | others | stubs |
 
@@ -23,6 +27,7 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 |---|---|
 | form_agent | `ev-form-incident-date`, `ev-form-incident-type`, `ev-form-incident-description`, `ev-form-declared-amount`, `ev-form-declaration-delay`, `ev-policy-dates`, `ev-policy-coverage`, `ev-policy-deductible` (absent optional fields → no evidence) |
 | document_agent | `ev-pdf-estimate-document`, `-amount`, `-date`, `-zone`, `-reference`; `ev-pdf-estimate-unreadable` (confidence 0.05) when the file cannot be used; a 2nd document uses `ev-pdf-estimate-2-…` |
+| contract_agent | `ev-contract-c-01` … `ev-contract-c-05` (one per clause, always all; attributes: `clause_id`, `title`, `text`, `retrieval_rank`, `retrieval_score`, `retrieved`, `query`) |
 
 ## Design
 Patterns are used only where they make the code clearer. Planned entries are marked *(planned)*.
@@ -34,7 +39,8 @@ Patterns are used only where they make the code clearer. Planned entries are mar
 | **Template Method** | `agents/base.py` `BaseAgent.run()` → `_extract()` | Timing, attribution (`extractor`, `latency_ms`) and error capture written once; an agent exception becomes `extraction_failed`, never a crash. |
 | **Strategy** | `document_agent.EstimateExtractor` (`RegexEstimateExtractor` now, LLM later); `documents.SuffixDocumentReader` (reader per extension) | Swap the extraction method without touching the agent. |
 | **Adapter** | `documents.PdfplumberReader` | pdfplumber imported in one place, lazily; all its failures become `DocumentReadError`. |
-| **Strategy + Adapter** *(planned)* | image backends, LLM providers, retrieval | Swap models without touching callers; external SDKs never imported outside their adapter. |
+| **Strategy + Adapter** | `retrieval.ClauseRetriever` → `BM25Retriever` (only module importing `rank_bm25`) | Retrieval method swappable (embeddings later) without touching the contract agent. |
+| **Strategy + Adapter** *(planned)* | image backends, LLM providers | Swap models without touching callers; external SDKs never imported outside their adapter. |
 | **Null Object** *(planned)* | `NullProvider`, heuristic image backend | Offline mode without `if provider is None`. |
 | **Factory + Registry** *(planned)* | agents / backends / providers built by name from config | Open/Closed: add by registering, not by editing. |
 | **Specification / Rule objects + Chain of Responsibility** *(planned)* | arbiter rules, fraud signals | Each rule is a small, independently tested class; ordered list, first match wins. |

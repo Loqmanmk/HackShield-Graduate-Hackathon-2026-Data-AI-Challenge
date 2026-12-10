@@ -37,3 +37,9 @@ class Settings(BaseSettings):
     """Placeholder evidence for a document that could not be read: present, but useless."""
     doc_min_text_chars: int = Field(default=20, ge=0)
     """Below this many non-blank characters a document is treated as low quality."""
+
+    # --- contract agent
+    contract_top_k: int = Field(default=3, ge=1)
+    """Clauses marked `retrieved` (all clauses are still stored, so all stay citable)."""
+    contract_confidence: float = Field(default=1.0, ge=0, le=1)
+    """Clause text is copied verbatim from the contract."""

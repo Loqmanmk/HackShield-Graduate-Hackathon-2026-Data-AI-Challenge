@@ -1,0 +1,77 @@
+{
+  "retriever": "bm25",
+  "n_cases": 4,
+  "mean": {
+    "recall@1": 0.625,
+    "recall@3": 0.875,
+    "recall@5": 1.0
+  },
+  "cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "required": [
+        "C-01",
+        "C-05"
+      ],
+      "ranking": [
+        "C-05",
+        "C-02",
+        "C-01",
+        "C-04",
+        "C-03"
+      ],
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "required": [
+        "C-03"
+      ],
+      "ranking": [
+        "C-03",
+        "C-02",
+        "C-01",
+        "C-04",
+        "C-05"
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "required": [
+        "C-01",
+        "C-04"
+      ],
+      "ranking": [
+        "C-05",
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04"
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.5,
+      "recall@5": 1.0
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "required": [
+        "C-02"
+      ],
+      "ranking": [
+        "C-02",
+        "C-05",
+        "C-03",
+        "C-04",
+        "C-01"
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0
+    }
+  ]
+}
