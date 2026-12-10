@@ -8,7 +8,7 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 |---|---|
 | `errors.py` | done — `ErrorState` StrEnum (5 states) |
 | `schemas.py` | done — inputs, EvidenceStore, Decision, Trace (ADR 0001) |
-| `config.py` | started — `Settings` (pydantic-settings, `VERICLAIM_` env prefix): extensions, form/document/contract confidences, `contract_top_k` |
+| `config.py` | started — `Settings` (pydantic-settings, `VERICLAIM_` env prefix): extensions, form/document/contract confidences, `contract_top_k`, coverage map, fraud weights/bands/threshold, amount ratios |
 | `intake.py` | done — both claim layouts, policy join, attachment resolution + sha256, kind by extension; never raises (`invalid_input`) |
 | `agents/base.py` | done — `Agent` protocol, `BaseAgent` template method, `AgentResult` (evidences + errors + latency) |
 | `agents/form_agent.py` | done — `ev-form-*` and `ev-policy-*` evidences |
@@ -18,6 +18,11 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 | `contract.py` | done — Markdown contract → verbatim `Clause` value objects; strict parsing (`ContractError`) |
 | `retrieval.py` | done — `ClauseRetriever` protocol, `BM25Retriever` (rank_bm25 adapter), `tokenize` |
 | `agents/contract_agent.py` | done — every clause as `ev-contract-c-xx`, ranked by BM25 on a generic claim query; top-k flagged `retrieved` (ADR 0002) |
+| `evidence_view.py` | done — `EvidenceView`: typed `Fact(value, evidence_id)` getters; the one place that knows which evidence holds which fact |
+| `crosschecks.py` | done — pure comparisons (amount ratio, estimate-vs-incident gap, zone overlap) shared by consistency and fraud |
+| `coverage.py` | done — `incident_covered()` True/False/None from the config map (fraud gate + arbiter rule 3) |
+| `consistency.py` | done — 3 checks (estimate date, amounts, zones), worst status wins, nothing comparable → ambiguous |
+| `fraud.py` | done — 7 signal rules, clipped weighted score, exposure gate, `unknown` without estimate, batch duplicate registry (ADR 0003) |
 | `eval/retrieval_eval.py` | done — recall@1/3/5 of `required_citations` → `results/retrieval.json` |
 | `eval/synth_pdf.py` | done — deterministic dependency-free text-PDF writer for fixtures/holdout |
 | others | stubs |
@@ -43,5 +48,6 @@ Patterns are used only where they make the code clearer. Planned entries are mar
 | **Strategy + Adapter** *(planned)* | image backends, LLM providers | Swap models without touching callers; external SDKs never imported outside their adapter. |
 | **Null Object** *(planned)* | `NullProvider`, heuristic image backend | Offline mode without `if provider is None`. |
 | **Factory + Registry** *(planned)* | agents / backends / providers built by name from config | Open/Closed: add by registering, not by editing. |
-| **Specification / Rule objects + Chain of Responsibility** *(planned)* | arbiter rules, fraud signals | Each rule is a small, independently tested class; ordered list, first match wins. |
+| **Specification / Rule objects** | `consistency.py` checks, `fraud.py` signal rules (`SIGNAL_RULES`, `DEFAULT_CHECKS`) | Each check/signal is a small class tested alone; adding one is a registry entry (Open/Closed). |
+| **Specification + Chain of Responsibility** *(planned)* | arbiter rules | Each rule is a small, independently tested class; ordered list, first match wins. |
 | **Pipeline** *(planned)* | `orchestrator.py` | Deterministic fixed steps, retries, error states. |

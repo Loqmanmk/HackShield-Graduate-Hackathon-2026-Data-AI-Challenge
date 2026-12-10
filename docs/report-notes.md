@@ -44,6 +44,26 @@
     keep the facet without dominating.
   - BM25 (rank_bm25) chosen over embeddings for the offline path: deterministic, no download,
     explainable per-term scores. Embedding retriever not built (Strategy leaves room).
+- Phase 5 (consistency + fraud):
+  - `EvidenceView` + `crosschecks.py`: each comparison (amount ratio, estimate date vs incident,
+    zone overlap) is computed once; consistency turns it into a status, fraud into a weighted
+    signal. Both agree by construction.
+  - Consistency: estimate before incident → inconsistent. Amount ratio ≥ 3 → inconsistent,
+    ≥ 1.5 → ambiguous. Zones disjoint → ambiguous only, because lexical and vision tags are
+    noisy. Nothing comparable → ambiguous, never "consistent by default".
+  - Fraud: 7 signals, weights in config, score = clipped sum. Bands 0.30 / 0.60; review
+    threshold 0.60 so that one strong signal alone does not trigger fraud review (ADR 0003).
+  - **Exposure gate** (team decision): if the incident type is not covered, nothing is
+    payable, so risk = low and score = 0, with signals kept as informational. This matches the
+    evaluator guide (CLM-SYN-004 = low) without any claim-specific code.
+  - duplicate_document: weight 0.15, batch-only registry (sha256 → claims). In the starter
+    data the same estimate is attached to 3 claims, so it fires on the normal case too and
+    stays low (honest, visible).
+  - Signal reasons are factual. An early version appended "This requires review" to every
+    reason, which contradicted low-risk and informational signals, so it was removed.
+    Review wording belongs to the routed decision.
+  - Image zones: the checks already read `ev-img-*` evidences with a `zone_tags` attribute.
+    This is the contract the Phase 7 image agent must follow.
 
 ## Numbers measured
 - Phase 2: document fields extracted exactly on both sample estimate formats (TXT and PDF:
@@ -54,6 +74,16 @@
   review) is not in the top 3 — nothing in the form/attachments alone says "contradiction";
   it needs Phase 5 signals as `extra_terms`. Measured on the dev set only (5 clauses: small).
   Test suite: 165 tests, ~2.2 s.
+- Phase 5, public cases (Form + Document agents, batch registry):
+
+  | Case | Score | Risk | Consistency | Signals (weight) |
+  |---|---|---|---|---|
+  | CLM-SYN-001 | 0.15 | low | consistent | duplicate_document (0.15) |
+  | CLM-SYN-002 | 0.00 | unknown | ambiguous (nothing comparable) | — |
+  | CLM-SYN-003 | 1.00 | high | inconsistent | amount_mismatch (0.35, 5.3x), estimate_before_incident (0.35, 7 d), vague_description (0.15, "alleged"), duplicate_document (0.15) |
+  | CLM-SYN-004 | 0.00 (gated) | low | inconsistent | informational: amount_mismatch (0.15, 1.7x), estimate_before_incident (0.35, 10 d), duplicate_document (0.15) |
+
+  All 4 fraud levels match expected-results.json. Test suite: 222 tests, ~2.4 s.
 
 ## Errors seen
 - Phase 1: the first contract round-trip failed because an optional `source_ref=None` was
@@ -76,3 +106,9 @@
   collision query can rank it above C-01). Acceptable because retrieval only ranks; the
   arbiter cites by rule from the full clause set.
 - Retrieval recall is measured on 4 dev cases only; holdout measurement comes in Phase 10.
+- Fraud weights and thresholds were set on 4 dev cases; the holdout distribution (Phase 10)
+  is the real check.
+- Zone checks compare lexical tags (description) and estimate tags only until the image agent
+  exists. "side" is a broad tag, so it matches many zone descriptions.
+- vague_description is a hedge-word list (FR/EN) plus a minimum length: lexical, not semantic.
+- Only the first estimate document feeds the cross-checks.
