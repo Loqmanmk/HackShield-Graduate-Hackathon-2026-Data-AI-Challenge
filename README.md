@@ -15,6 +15,17 @@ Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre re
 7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
 8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
 
+## Installation (equipe)
+
+```bash
+python -m venv .venv && .venv\Scripts\activate   # Linux/macOS: source .venv/bin/activate
+pip install -e ".[dev]"                          # pdfplumber est une dependance de base
+pytest -q
+```
+
+`data/sample-claim/repair-estimate.pdf` est un PDF **synthetique** genere a partir de
+`repair-estimate.txt` : `python -m eval.synth_pdf data/sample-claim/repair-estimate.txt data/sample-claim/repair-estimate.pdf`.
+
 ## Travail demande aux equipes
 
 Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
