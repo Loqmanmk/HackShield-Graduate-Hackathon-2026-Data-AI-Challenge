@@ -11,3 +11,22 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+# Python / tooling
+.venv/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Data, weights, run outputs (never commit)
+data/vehide/*
+!data/vehide/README.md
+*.pt
+runs/
+results/tmp/
+
+# Local AI assistant files (not part of the submission)
+CLAUDE.md
+PROMPTS.md
+.claude/

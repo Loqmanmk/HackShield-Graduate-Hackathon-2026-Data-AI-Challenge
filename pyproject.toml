@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vericlaim"
+version = "0.1.0"
+description = "Traceable, explainable auto-insurance claim triage with a blind arbiter."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10", "jsonschema>=4.21"]
+vision = ["ultralytics>=8.2", "cairosvg>=2.7", "pillow>=10", "opencv-python-headless>=4.9"]
+llm = ["litellm>=1.40", "anthropic>=0.40", "openai>=1.40"]
+app = ["streamlit>=1.36", "plotly>=5.22"]
+pdf = ["pdfplumber>=0.11"]
+
+[project.scripts]
+vericlaim = "vericlaim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vericlaim*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "N", "RUF"]
+
+[tool.mypy]
+packages = ["vericlaim"]
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["cairosvg.*", "ultralytics.*", "litellm.*", "pdfplumber.*", "cv2.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow'"
+markers = ["slow: heavy model / vision tests, excluded by default"]
