@@ -246,9 +246,14 @@ def _issue_texts(case: Case) -> list[str]:
 
 
 def _basis_ids(case: Case) -> list[str]:
-    """The evidences a covered decision would rest on (and cite)."""
+    """The evidences a covered decision would rest on (and cite).
+
+    Images count by their presence: a damage reading (possibly a weak heuristic) acts through
+    the consistency audit and the quality gate, not as a basis of the payment (ADR 0005).
+    """
     ids = [INCIDENT_DATE, INCIDENT_TYPE, POLICY_DATES, POLICY_COVERAGE]
-    ids += [ESTIMATE_AMOUNT, DECLARED_AMOUNT, POLICY_DEDUCTIBLE, *case.view.image_ids()]
+    ids += [ESTIMATE_AMOUNT, DECLARED_AMOUNT, POLICY_DEDUCTIBLE]
+    ids += case.view.image_attachment_ids()
     return list(_present(case, ids))
 
 

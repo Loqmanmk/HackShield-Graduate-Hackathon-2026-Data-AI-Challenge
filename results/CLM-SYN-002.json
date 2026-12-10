@@ -9,9 +9,11 @@
     "eligible_amount_eur": null,
     "citations": [
       "ev-img-damage-front-bumper-attachment",
+      "ev-img-damage-front-bumper-quality",
+      "ev-img-damage-front-bumper-damage",
       "C-03"
     ],
-    "confidence": 1.0,
+    "confidence": 0.35,
     "needs_human_review": true,
     "explanation": "The claim file does not include a repair estimate. Missing evidence does not indicate fraud; a human review is required (C-03).",
     "status": "accepted",
@@ -22,70 +24,77 @@
         {
           "step": "form_agent",
           "status": "ok",
-          "latency_ms": 0.2361999995628139,
+          "latency_ms": 0.1672000071266666,
           "error": null,
           "retries": 0
         },
         {
           "step": "document_agent",
           "status": "ok",
-          "latency_ms": 0.01340000017080456,
+          "latency_ms": 0.013800003216601908,
           "error": null,
           "retries": 0
         },
         {
           "step": "attachment_agent",
           "status": "ok",
-          "latency_ms": 0.056799999583745375,
+          "latency_ms": 0.05950000195298344,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "image_agent",
+          "status": "ok",
+          "latency_ms": 300.34070000692736,
           "error": null,
           "retries": 0
         },
         {
           "step": "consistency",
           "status": "ok",
-          "latency_ms": 0.04599999920174014,
+          "latency_ms": 0.09240000508725643,
           "error": null,
           "retries": 0
         },
         {
           "step": "fraud",
           "status": "ok",
-          "latency_ms": 0.11989999984507449,
+          "latency_ms": 0.23019999207463115,
           "error": null,
           "retries": 0
         },
         {
           "step": "contract_agent",
           "status": "ok",
-          "latency_ms": 0.49670000043988694,
+          "latency_ms": 0.6282999966060743,
           "error": null,
           "retries": 0
         },
         {
           "step": "evidence_store",
           "status": "ok",
-          "latency_ms": 0.01880000127130188,
+          "latency_ms": 0.031499992473982275,
           "error": null,
           "retries": 0
         },
         {
           "step": "arbiter",
           "status": "ok",
-          "latency_ms": 0.12900000001536682,
+          "latency_ms": 0.40389999048784375,
           "error": null,
           "retries": 0
         },
         {
           "step": "citations",
           "status": "ok",
-          "latency_ms": 0.010800000382005237,
+          "latency_ms": 0.030700000934302807,
           "error": null,
           "retries": 0
         },
         {
           "step": "letter",
           "status": "ok",
-          "latency_ms": 0.031400000807479955,
+          "latency_ms": 0.09780000254977494,
           "error": null,
           "retries": 0
         }
@@ -108,7 +117,7 @@
           "incident_date": "2026-11-20"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2361999995628139
+        "latency_ms": 0.1672000071266666
       },
       {
         "evidence_id": "ev-form-incident-description",
@@ -121,7 +130,7 @@
           "word_count": 5
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2361999995628139
+        "latency_ms": 0.1672000071266666
       },
       {
         "evidence_id": "ev-form-incident-type",
@@ -133,7 +142,7 @@
           "incident_type": "collision"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2361999995628139
+        "latency_ms": 0.1672000071266666
       },
       {
         "evidence_id": "ev-form-declared-amount",
@@ -145,7 +154,7 @@
           "amount_eur": 4200.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2361999995628139
+        "latency_ms": 0.1672000071266666
       },
       {
         "evidence_id": "ev-policy-dates",
@@ -159,7 +168,7 @@
           "effective_to": "2026-12-31"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2361999995628139
+        "latency_ms": 0.1672000071266666
       },
       {
         "evidence_id": "ev-policy-coverage",
@@ -176,7 +185,7 @@
           ]
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2361999995628139
+        "latency_ms": 0.1672000071266666
       },
       {
         "evidence_id": "ev-policy-deductible",
@@ -189,7 +198,7 @@
           "deductible_eur": 500.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2361999995628139
+        "latency_ms": 0.1672000071266666
       },
       {
         "evidence_id": "ev-img-damage-front-bumper-attachment",
@@ -203,7 +212,51 @@
           "analysed": false
         },
         "extractor": "attachment_agent",
-        "latency_ms": 0.056799999583745375
+        "latency_ms": 0.05950000195298344
+      },
+      {
+        "evidence_id": "ev-img-damage-front-bumper-quality",
+        "source_type": "image",
+        "source_ref": "../sample-claim/damage-front-bumper.svg",
+        "claim": "Image damage-front-bumper.svg is usable for analysis (1200x700 px, sharp enough, not empty).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-front-bumper.svg",
+          "width": 1200,
+          "height": 700,
+          "contrast": 42.91,
+          "sharpness": 317.56,
+          "renderer": "resvg",
+          "usable": true,
+          "source_metadata": {
+            "title": "Vue avant synthetique sans dommage notable",
+            "desc": "Vehicule vu de face avec un pare-chocs intact.",
+            "note": "SVG title/desc, logged for audit only; never used for prediction (rule 7)."
+          }
+        },
+        "extractor": "image_agent",
+        "latency_ms": 300.34070000692736
+      },
+      {
+        "evidence_id": "ev-img-damage-front-bumper-damage",
+        "source_type": "image",
+        "source_ref": "../sample-claim/damage-front-bumper.svg",
+        "claim": "Pixel analysis of damage-front-bumper.svg (heuristic backend, weak) found no visible damage.",
+        "confidence": 0.35,
+        "attributes": {
+          "damage_present": false,
+          "damage_types": [],
+          "severity": "none",
+          "frame_region": null,
+          "confidence": 0.35,
+          "backend": "heuristic",
+          "weak": true,
+          "detections": 0,
+          "fallback_reason": null,
+          "file": "damage-front-bumper.svg"
+        },
+        "extractor": "image_agent/heuristic",
+        "latency_ms": 300.34070000692736
       },
       {
         "evidence_id": "ev-contract-c-01",
@@ -221,7 +274,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.49670000043988694
+        "latency_ms": 0.6282999966060743
       },
       {
         "evidence_id": "ev-contract-c-02",
@@ -239,7 +292,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.49670000043988694
+        "latency_ms": 0.6282999966060743
       },
       {
         "evidence_id": "ev-contract-c-03",
@@ -257,7 +310,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.49670000043988694
+        "latency_ms": 0.6282999966060743
       },
       {
         "evidence_id": "ev-contract-c-04",
@@ -275,7 +328,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.49670000043988694
+        "latency_ms": 0.6282999966060743
       },
       {
         "evidence_id": "ev-contract-c-05",
@@ -293,7 +346,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.49670000043988694
+        "latency_ms": 0.6282999966060743
       }
     ],
     "fraud": {

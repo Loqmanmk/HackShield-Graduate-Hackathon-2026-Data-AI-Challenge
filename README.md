@@ -36,6 +36,19 @@ lettre), `results/example-decision.json` et affiche un tableau recapitulatif. Le
 contrat sont lus a cote du fichier de dossiers (`policies.json`, `contracts/*.md`), sinon
 `--policies` / `--contract`. Regles de l'arbitre : `docs/decisions/0004-arbiter-rules-and-confidence.md`.
 
+### Agent image (vision sur les pixels)
+
+Par defaut, le backend `heuristic` tourne hors ligne. Il est volontairement faible et
+etiquete `weak`. Les textes `<title>/<desc>/<text>` des SVG sont retires avant le rendu et ne
+servent jamais de prediction. Pour le modele YOLO-seg entraine sur VehiDE :
+
+1. Ouvrir `training/vehide_train.ipynb` dans Google Colab (GPU T4). Ajouter les secrets Colab
+   `KAGGLE_USERNAME` et `KAGGLE_KEY`, puis `Run all` (~2-2.5 h pour 40 epoques).
+2. Placer `vehide-best.pt` dans `models/` (ignore par git) et `vision_metrics.json` dans `results/`.
+3. `pip install -e ".[vision]"`, puis lancer avec `VERICLAIM_IMAGE_BACKEND=yolo`.
+   Sans poids, l'agent retombe sur l'heuristique et l'indique dans chaque preuve
+   (`fallback_reason`). Choix et limites : `docs/decisions/0005-image-agent.md`.
+
 `data/sample-claim/repair-estimate.pdf` est un PDF **synthetique** genere a partir de
 `repair-estimate.txt` : `python -m eval.synth_pdf data/sample-claim/repair-estimate.txt data/sample-claim/repair-estimate.pdf`.
 

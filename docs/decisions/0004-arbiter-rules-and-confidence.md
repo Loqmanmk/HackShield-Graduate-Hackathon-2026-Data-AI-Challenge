@@ -36,7 +36,8 @@ plus the evidence ids it rests on.
 - **Image presence.** The vision agent is Phase 7. Until then, `AttachmentAgent` records
   `ev-img-<file>-attachment`: file name, sha256, `analysed: false`, and no zone tags. It
   never reads SVG `<title>`/`<desc>` (rule 7), and there is a test for that. Rule 4 asks
-  only that some `ev-img-*` evidence exists. Phase 7 adds the analysed evidences beside it.
+  only that some `ev-img-*` evidence exists. Phase 7 adds the analysed evidences beside it (ADR 0005), and the confidence basis keeps
+  only the presence evidences.
 - **Unusable vs missing.** An estimate document that was read but yields no EUR amount
   goes to rule 1 (present but unusable), not rule 4 (never provided).
 - **Citation validation** (`citations.py`): each `ev-*` id must be in the store. Each

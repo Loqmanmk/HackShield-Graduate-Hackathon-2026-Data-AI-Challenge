@@ -10,7 +10,7 @@ signals (consistency and fraud never read contract evidences, so nothing is lost
 
 Design: Pipeline + Factory/Registry. The `Pipeline` depends on the `Agent` protocol only
 (Dependency Inversion); `build_default_pipeline` builds the agents named in
-`Settings.extraction_agents` from `EXTRACTION_AGENTS`, so a new agent (the Phase 7 image
+`Settings.extraction_agents` from `EXTRACTION_AGENTS`, so a new agent (such as the image
 agent) is a registry entry, not an edit. Every step is isolated: a failure becomes a
 `PipelineError` in the Trace and the claim degrades towards human review, never a crash.
 Retries are not needed yet (every step is deterministic); they arrive with the LLM layer.
@@ -33,6 +33,7 @@ from vericlaim.agents.base import Agent, ClaimAgent
 from vericlaim.agents.contract_agent import ContractAgent, RetrievalInput, retrieval_terms
 from vericlaim.agents.document_agent import DocumentAgent
 from vericlaim.agents.form_agent import FormAgent
+from vericlaim.agents.image_agent import ImageAgent
 from vericlaim.config import Settings
 from vericlaim.consistency import audit
 from vericlaim.contract import load_contract
@@ -59,6 +60,7 @@ EXTRACTION_AGENTS: dict[str, Callable[[Settings], ClaimAgent]] = {
     "form_agent": FormAgent,
     "document_agent": DocumentAgent,
     "attachment_agent": AttachmentAgent,
+    "image_agent": ImageAgent,
 }
 POST_EXTRACTION_STEPS = (
     "consistency",

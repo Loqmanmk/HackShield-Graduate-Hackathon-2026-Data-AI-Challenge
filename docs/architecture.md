@@ -18,11 +18,16 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 | `contract.py` | done — Markdown contract → verbatim `Clause` value objects; strict parsing (`ContractError`) |
 | `retrieval.py` | done — `ClauseRetriever` protocol, `BM25Retriever` (rank_bm25 adapter), `tokenize` |
 | `agents/attachment_agent.py` | done — `ev-img-<file>-attachment` presence evidences (file + sha256, `analysed: false`, no zones; ADR 0004) |
+| `agents/image_agent.py` | done — per image: `-quality` + `-damage` from pixels, or `-unreadable` + `low_quality`; backend injected (ADR 0005) |
+| `vision/raster.py` | done — bitmap/SVG → RGB; SVG `<title>/<desc>/<text>` stripped before rendering (rule 7); cairosvg or resvg adapters |
+| `vision/quality.py` | done — size, contrast, Laplacian-variance blur gate (numpy only) |
+| `vision/backends.py` | done — `ImageBackend` protocol; `heuristic` (weak, offline), `yolo` (Ultralytics adapter), `vlm` slot (Phase 8); fallback to heuristic, recorded |
+| `training/vehide_train.ipynb` | done — Colab: Kaggle download (secrets), VIA → YOLO-seg, train, per-class mAP, confusion matrix, export `best.pt` + `vision_metrics.json` |
 | `agents/contract_agent.py` | done — every clause as `ev-contract-c-xx`, ranked by BM25 on a query built from **evidences** + consistency issues + fraud signal ids (`RetrievalInput`); top-k flagged `retrieved` (ADR 0002) |
 | `evidence_view.py` | done — `EvidenceView`: typed `Fact(value, evidence_id)` getters; the one place that knows which evidence holds which fact |
 | `crosschecks.py` | done — pure comparisons (amount ratio, estimate-vs-incident gap, zone overlap) shared by consistency and fraud |
 | `coverage.py` | done — `incident_covered()` True/False/None from the config map (fraud gate + arbiter rule 3) |
-| `consistency.py` | done — 3 checks (estimate date, amounts, zones), worst status wins, nothing comparable → ambiguous |
+| `consistency.py` | done — 4 checks (estimate date, amounts, zones vs estimate, image vs description), worst status wins, nothing comparable → ambiguous |
 | `fraud.py` | done — 7 signal rules, clipped weighted score, exposure gate, `unknown` without estimate, batch duplicate registry (ADR 0003) |
 | `money.py` | done — `format_eur`, shared by agents, arbiter, letter |
 | `arbiter.py` | done — BLIND: 7 ordered rule objects over the `EvidenceStore`, confidence = weakest cited evidence (ADR 0004) |
@@ -40,6 +45,7 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 | form_agent | `ev-form-incident-date`, `ev-form-incident-type`, `ev-form-incident-description`, `ev-form-declared-amount`, `ev-form-declaration-delay`, `ev-policy-dates`, `ev-policy-coverage`, `ev-policy-deductible` (absent optional fields → no evidence) |
 | document_agent | `ev-pdf-estimate-document`, `-amount`, `-date`, `-zone`, `-reference`; `ev-pdf-estimate-unreadable` (confidence 0.05) when the file cannot be used; a 2nd document uses `ev-pdf-estimate-2-…` |
 | attachment_agent | `ev-img-<file-slug>-attachment` per usable image (`-2`, `-3` for repeated names) |
+| image_agent | `ev-img-<file-slug>-quality` (size, contrast, sharpness, renderer, labelled `source_metadata`), `ev-img-<file-slug>-damage` (`damage_present`, `damage_types`, `severity`, `frame_region`, `backend`, `weak`, `fallback_reason`; `zone_tags` only from a backend that knows the vehicle side), or `ev-img-<file-slug>-unreadable` (confidence 0.05) |
 | contract_agent | `ev-contract-c-01` … `ev-contract-c-05` (one per clause, always all; attributes: `clause_id`, `title`, `text`, `retrieval_rank`, `retrieval_score`, `retrieved`, `query`) |
 
 ## Design
@@ -53,9 +59,9 @@ Patterns are used only where they make the code clearer. Planned entries are mar
 | **Strategy** | `document_agent.EstimateExtractor` (`RegexEstimateExtractor` now, LLM later); `documents.SuffixDocumentReader` (reader per extension) | Swap the extraction method without touching the agent. |
 | **Adapter** | `documents.PdfplumberReader` | pdfplumber imported in one place, lazily; all its failures become `DocumentReadError`. |
 | **Strategy + Adapter** | `retrieval.ClauseRetriever` → `BM25Retriever` (only module importing `rank_bm25`) | Retrieval method swappable (embeddings later) without touching the contract agent. |
-| **Strategy + Adapter** *(planned)* | image backends, LLM providers | Swap models without touching callers; external SDKs never imported outside their adapter. |
-| **Null Object** *(planned)* | `NullProvider`, heuristic image backend | Offline mode without `if provider is None`. |
-| **Factory + Registry** | `orchestrator.EXTRACTION_AGENTS` + `Settings.extraction_agents`, `build_default_pipeline` (backends / providers: planned) | Open/Closed: the Phase 7 image agent is a registry entry, not an orchestrator edit. |
+| **Strategy + Adapter** | `vision.backends.ImageBackend` (`HeuristicBackend`, `YoloBackend` over Ultralytics), `vision.raster.SvgRenderer` (cairosvg / resvg); LLM providers *(planned)* | Swap models without touching the agent; Ultralytics, cairosvg and resvg are imported only inside their adapter. |
+| **Null Object** | `HeuristicBackend` as the fallback of every image backend; `NullProvider` *(planned)* | Offline mode without `if backend is None`; the fallback is recorded on each prediction. |
+| **Factory + Registry** | `orchestrator.EXTRACTION_AGENTS` + `Settings.extraction_agents`, `build_default_pipeline`; `vision.backends.IMAGE_BACKENDS` + `build_backend` (providers: planned) | Open/Closed: the image agent was a registry entry, not an orchestrator edit; a new image backend is one more entry. |
 | **Specification / Rule objects** | `consistency.py` checks, `fraud.py` signal rules (`SIGNAL_RULES`, `DEFAULT_CHECKS`) | Each check/signal is a small class tested alone; adding one is a registry entry (Open/Closed). |
 | **Specification + Chain of Responsibility** | `arbiter.RULES` (`applies` / `result`) | Each rule is a small, independently tested class; ordered list, first match wins; each verdict carries its own citations. |
 | **Pipeline** | `orchestrator.Pipeline` | Deterministic fixed steps; each step timed into the `Trace`; a failed step degrades the claim towards review instead of crashing the batch. Retries come with the LLM layer. |

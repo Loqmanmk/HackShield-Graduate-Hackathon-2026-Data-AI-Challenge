@@ -32,70 +32,77 @@
         {
           "step": "form_agent",
           "status": "ok",
-          "latency_ms": 0.2764999990176875,
+          "latency_ms": 0.2142000012099743,
           "error": null,
           "retries": 0
         },
         {
           "step": "document_agent",
           "status": "ok",
-          "latency_ms": 1.7066000000340864,
+          "latency_ms": 1.5236999897751957,
           "error": null,
           "retries": 0
         },
         {
           "step": "attachment_agent",
           "status": "ok",
-          "latency_ms": 0.10550000115472358,
+          "latency_ms": 0.0610999995842576,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "image_agent",
+          "status": "ok",
+          "latency_ms": 311.25679999240674,
           "error": null,
           "retries": 0
         },
         {
           "step": "consistency",
           "status": "ok",
-          "latency_ms": 0.1422000004822621,
+          "latency_ms": 0.3249000001233071,
           "error": null,
           "retries": 0
         },
         {
           "step": "fraud",
           "status": "ok",
-          "latency_ms": 0.5390000005718321,
+          "latency_ms": 0.5032000044593588,
           "error": null,
           "retries": 0
         },
         {
           "step": "contract_agent",
           "status": "ok",
-          "latency_ms": 0.48939999942376744,
+          "latency_ms": 0.6560000038007274,
           "error": null,
           "retries": 0
         },
         {
           "step": "evidence_store",
           "status": "ok",
-          "latency_ms": 0.03079999987676274,
+          "latency_ms": 0.05299999611452222,
           "error": null,
           "retries": 0
         },
         {
           "step": "arbiter",
           "status": "ok",
-          "latency_ms": 0.24839999969117343,
+          "latency_ms": 0.3912999964086339,
           "error": null,
           "retries": 0
         },
         {
           "step": "citations",
           "status": "ok",
-          "latency_ms": 0.021100000594742596,
+          "latency_ms": 0.03509999078232795,
           "error": null,
           "retries": 0
         },
         {
           "step": "letter",
           "status": "ok",
-          "latency_ms": 0.03360000118846074,
+          "latency_ms": 0.051700000767596066,
           "error": null,
           "retries": 0
         }
@@ -118,7 +125,7 @@
           "incident_date": "2026-11-17"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2764999990176875
+        "latency_ms": 0.2142000012099743
       },
       {
         "evidence_id": "ev-form-incident-description",
@@ -131,7 +138,7 @@
           "word_count": 4
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2764999990176875
+        "latency_ms": 0.2142000012099743
       },
       {
         "evidence_id": "ev-form-incident-type",
@@ -143,7 +150,7 @@
           "incident_type": "collision"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2764999990176875
+        "latency_ms": 0.2142000012099743
       },
       {
         "evidence_id": "ev-form-declared-amount",
@@ -155,7 +162,7 @@
           "amount_eur": 1850.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2764999990176875
+        "latency_ms": 0.2142000012099743
       },
       {
         "evidence_id": "ev-policy-dates",
@@ -169,7 +176,7 @@
           "effective_to": "2026-12-31"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2764999990176875
+        "latency_ms": 0.2142000012099743
       },
       {
         "evidence_id": "ev-policy-coverage",
@@ -186,7 +193,7 @@
           ]
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2764999990176875
+        "latency_ms": 0.2142000012099743
       },
       {
         "evidence_id": "ev-policy-deductible",
@@ -199,7 +206,7 @@
           "deductible_eur": 300.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.2764999990176875
+        "latency_ms": 0.2142000012099743
       },
       {
         "evidence_id": "ev-pdf-estimate-document",
@@ -215,7 +222,7 @@
           "method": "text"
         },
         "extractor": "document_agent",
-        "latency_ms": 1.7066000000340864
+        "latency_ms": 1.5236999897751957
       },
       {
         "evidence_id": "ev-pdf-estimate-amount",
@@ -229,7 +236,7 @@
           "amount_eur": 1850.0
         },
         "extractor": "document_agent",
-        "latency_ms": 1.7066000000340864
+        "latency_ms": 1.5236999897751957
       },
       {
         "evidence_id": "ev-pdf-estimate-date",
@@ -241,7 +248,7 @@
           "estimate_date": "2026-11-18"
         },
         "extractor": "document_agent",
-        "latency_ms": 1.7066000000340864
+        "latency_ms": 1.5236999897751957
       },
       {
         "evidence_id": "ev-pdf-estimate-zone",
@@ -258,7 +265,7 @@
           ]
         },
         "extractor": "document_agent",
-        "latency_ms": 1.7066000000340864
+        "latency_ms": 1.5236999897751957
       },
       {
         "evidence_id": "ev-pdf-estimate-reference",
@@ -270,7 +277,7 @@
           "reference": "DEV-001"
         },
         "extractor": "document_agent",
-        "latency_ms": 1.7066000000340864
+        "latency_ms": 1.5236999897751957
       },
       {
         "evidence_id": "ev-img-damage-left-side-attachment",
@@ -284,7 +291,53 @@
           "analysed": false
         },
         "extractor": "attachment_agent",
-        "latency_ms": 0.10550000115472358
+        "latency_ms": 0.0610999995842576
+      },
+      {
+        "evidence_id": "ev-img-damage-left-side-quality",
+        "source_type": "image",
+        "source_ref": "../sample-claim/damage-left-side.svg",
+        "claim": "Image damage-left-side.svg is usable for analysis (1200x700 px, sharp enough, not empty).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-left-side.svg",
+          "width": 1200,
+          "height": 700,
+          "contrast": 49.68,
+          "sharpness": 607.08,
+          "renderer": "resvg",
+          "usable": true,
+          "source_metadata": {
+            "title": "Illustration synthetique d'un dommage lateral",
+            "desc": "Vehicule vu de cote avec une zone rouge sur la portiere avant gauche.",
+            "note": "SVG title/desc, logged for audit only; never used for prediction (rule 7)."
+          }
+        },
+        "extractor": "image_agent",
+        "latency_ms": 311.25679999240674
+      },
+      {
+        "evidence_id": "ev-img-damage-left-side-damage",
+        "source_type": "image",
+        "source_ref": "../sample-claim/damage-left-side.svg",
+        "claim": "Pixel analysis of damage-left-side.svg (heuristic backend, weak) found minor damage (type: unknown) in the center of the frame.",
+        "confidence": 0.35,
+        "attributes": {
+          "damage_present": true,
+          "damage_types": [
+            "unknown"
+          ],
+          "severity": "minor",
+          "frame_region": "center",
+          "confidence": 0.35,
+          "backend": "heuristic",
+          "weak": true,
+          "detections": 0,
+          "fallback_reason": null,
+          "file": "damage-left-side.svg"
+        },
+        "extractor": "image_agent/heuristic",
+        "latency_ms": 311.25679999240674
       },
       {
         "evidence_id": "ev-contract-c-01",
@@ -302,7 +355,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.48939999942376744
+        "latency_ms": 0.6560000038007274
       },
       {
         "evidence_id": "ev-contract-c-02",
@@ -320,7 +373,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.48939999942376744
+        "latency_ms": 0.6560000038007274
       },
       {
         "evidence_id": "ev-contract-c-03",
@@ -338,7 +391,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.48939999942376744
+        "latency_ms": 0.6560000038007274
       },
       {
         "evidence_id": "ev-contract-c-04",
@@ -356,7 +409,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.48939999942376744
+        "latency_ms": 0.6560000038007274
       },
       {
         "evidence_id": "ev-contract-c-05",
@@ -374,7 +427,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.48939999942376744
+        "latency_ms": 0.6560000038007274
       }
     ],
     "fraud": {

@@ -73,5 +73,29 @@ def zone_comparisons(view: EvidenceView) -> list[ZoneComparison]:
     ]
 
 
+@dataclass(frozen=True)
+class ImageStatementComparison:
+    """What an image shows vs what the claimant wrote, both as zone tags."""
+
+    image_zones: frozenset[str]
+    stated_zones: frozenset[str]
+    evidence_ids: tuple[str, ...]
+
+    @property
+    def overlaps(self) -> bool:
+        return bool(self.image_zones & self.stated_zones)
+
+
+def image_statement_comparisons(view: EvidenceView) -> list[ImageStatementComparison]:
+    """Each image with a vehicle-relative location compared to the description's zones."""
+    stated = view.stated_zones()
+    if stated is None:
+        return []
+    return [
+        ImageStatementComparison(fact.value, stated.value, (fact.evidence_id, stated.evidence_id))
+        for fact in view.image_zones()
+    ]
+
+
 def describe_zones(zones: frozenset[str]) -> str:
     return ", ".join(sorted(zones))

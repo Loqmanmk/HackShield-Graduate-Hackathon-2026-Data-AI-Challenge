@@ -14,7 +14,13 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from vericlaim.config import Settings
-from vericlaim.crosschecks import amount_ratio, describe_zones, estimate_date_gap, zone_comparisons
+from vericlaim.crosschecks import (
+    amount_ratio,
+    describe_zones,
+    estimate_date_gap,
+    image_statement_comparisons,
+    zone_comparisons,
+)
 from vericlaim.evidence_view import EvidenceView
 from vericlaim.schemas import Consistency, ConsistencyStatus, Evidence
 
@@ -93,10 +99,33 @@ class ZoneAgreementCheck:
         return CheckResult("ambiguous", ids, issue)
 
 
+class ImageStatementZoneCheck:
+    """The damage location seen in a photo must match the one the claimant describes.
+
+    `ambiguous` only: needs a backend that states the vehicle side (ADR 0005); the offline
+    heuristic and YOLO give a position in the frame and so never trigger it.
+    """
+
+    def check(self, view: EvidenceView, settings: Settings) -> CheckResult | None:
+        comparisons = image_statement_comparisons(view)
+        if not comparisons:
+            return None
+        conflicts = [c for c in comparisons if not c.overlaps]
+        relevant = conflicts or comparisons
+        ids = tuple(dict.fromkeys(i for c in relevant for i in c.evidence_ids))
+        if not conflicts:
+            return CheckResult("consistent", ids)
+        seen = "; ".join(describe_zones(c.image_zones) for c in conflicts)
+        stated = describe_zones(conflicts[0].stated_zones)
+        issue = f"The image shows damage at {seen}, but the description states {stated}."
+        return CheckResult("ambiguous", ids, issue)
+
+
 DEFAULT_CHECKS: tuple[ConsistencyCheck, ...] = (
     EstimateDateCheck(),
     AmountAgreementCheck(),
     ZoneAgreementCheck(),
+    ImageStatementZoneCheck(),
 )
 
 

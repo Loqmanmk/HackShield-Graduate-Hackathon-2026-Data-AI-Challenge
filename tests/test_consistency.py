@@ -11,6 +11,7 @@ from vericlaim.config import Settings
 from vericlaim.consistency import (
     AmountAgreementCheck,
     EstimateDateCheck,
+    ImageStatementZoneCheck,
     ZoneAgreementCheck,
     audit,
 )
@@ -87,6 +88,30 @@ def test_image_zone_disjoint_from_estimate_is_ambiguous() -> None:
 def test_zone_not_applicable_without_zones() -> None:
     assert ZoneAgreementCheck().check(_view(description="Major damage"), S) is None
     assert ZoneAgreementCheck().check(_view(estimate_zones=None), S) is None
+
+
+# ------------------------------------------------------ image vs description
+
+
+def test_image_zone_matching_the_description_is_consistent() -> None:
+    view = _view(description="Choc lateral gauche", image_zones=[["left", "side"]])
+    result = ImageStatementZoneCheck().check(view, S)
+    assert result is not None and result.status == "consistent"
+
+
+def test_image_zone_contradicting_the_description_is_ambiguous() -> None:
+    view = _view(description="Rear impact", image_zones=[["front"]])
+    result = ImageStatementZoneCheck().check(view, S)
+    assert result is not None and result.status == "ambiguous"
+    assert set(result.evidence_ids) == {"ev-img-1-damage", "ev-form-incident-description"}
+    assert "front" in result.issue and "rear" in result.issue
+
+
+def test_image_check_silent_without_a_vehicle_side() -> None:
+    """The heuristic / YOLO only give a frame position: nothing to compare."""
+    assert ImageStatementZoneCheck().check(_view(description="Rear impact"), S) is None
+    view = _view(description="Major damage", image_zones=[["front"]])
+    assert ImageStatementZoneCheck().check(view, S) is None
 
 
 # ----------------------------------------------------------------- aggregation

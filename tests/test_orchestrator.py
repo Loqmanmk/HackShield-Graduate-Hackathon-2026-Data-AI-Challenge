@@ -54,7 +54,7 @@ def _with_extra_agent(agent: BaseAgent[ClaimContext]) -> Pipeline:
 def test_default_agents_come_from_the_registry() -> None:
     assert set(Settings().extraction_agents) <= set(EXTRACTION_AGENTS)
     names = [a.name for a in build_default_pipeline(CONTRACT, Settings()).agents]
-    assert names == ["form_agent", "document_agent", "attachment_agent"]
+    assert names == ["form_agent", "document_agent", "attachment_agent", "image_agent"]
 
 
 def test_trace_records_every_step_in_order(pipeline: Pipeline) -> None:

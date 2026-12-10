@@ -23,6 +23,25 @@ def file_slug(stem: str) -> str:
     return _NON_SLUG_RE.sub("-", stem.lower()).strip("-") or "image"
 
 
+def image_slugs(attachments: list[ResolvedAttachment]) -> list[tuple[str, ResolvedAttachment]]:
+    """One unique slug per image; the same file name twice (other folders) -> `-2`, `-3`.
+
+    Shared with the image agent, so a file's presence and analysis evidences carry the
+    same `ev-img-<slug>-` prefix.
+    """
+    used: set[str] = set()
+    pairs = []
+    for attachment in attachments:
+        base = file_slug(attachment.path.stem)
+        slug, counter = base, 1
+        while slug in used:
+            counter += 1
+            slug = f"{base}-{counter}"
+        used.add(slug)
+        pairs.append((slug, attachment))
+    return pairs
+
+
 class AttachmentAgent(BaseAgent[ClaimContext]):
     name = "attachment_agent"
 
@@ -30,21 +49,11 @@ class AttachmentAgent(BaseAgent[ClaimContext]):
         self._settings = settings or Settings()
 
     def _extract(self, source: ClaimContext) -> Extraction:
-        evidences: list[Evidence] = []
-        for attachment in source.attachments_of("image"):
-            evidence_id = self._unique_id(file_slug(attachment.path.stem), evidences)
-            evidences.append(self._presence(evidence_id, attachment))
+        evidences = [
+            self._presence(f"ev-img-{slug}-attachment", attachment)
+            for slug, attachment in image_slugs(source.attachments_of("image"))
+        ]
         return Extraction(evidences=evidences)
-
-    @staticmethod
-    def _unique_id(slug: str, taken: list[Evidence]) -> str:
-        """Same file name twice (different folders) -> `-2`, `-3`: ids must stay unique."""
-        used = {e.evidence_id for e in taken}
-        candidate, counter = f"ev-img-{slug}-attachment", 1
-        while candidate in used:
-            counter += 1
-            candidate = f"ev-img-{slug}-{counter}-attachment"
-        return candidate
 
     def _presence(self, evidence_id: str, attachment: ResolvedAttachment) -> Evidence:
         name = attachment.path.name

@@ -90,6 +90,13 @@
     registry sees every claim. A failed step is recorded in the Trace and falls back
     (consistency → ambiguous, fraud → unknown, store → contract-only, arbiter → C-03 review).
   - `format_eur` moved to `money.py` so the blind arbiter does not import an agent module.
+  - Phase 7 (ADR 0005): image agent on pixels only. SVG title/desc/text are stripped before
+    rendering and kept as labelled `source_metadata`. Backends: weak colour heuristic
+    (default, offline), YOLO-seg on VehiDE (Colab notebook), VLM in Phase 8; fallback to
+    the heuristic is recorded. Location from pixels is a frame position, not a vehicle side,
+    so no zone tags offline. The arbiter's confidence basis now uses image *presence*, not
+    the weak reading. resvg-py is a core dependency because cairosvg needs a Cairo DLL that
+    Windows does not have.
 
 ## Numbers measured
 - Phase 2: document fields extracted exactly on both sample estimate formats (TXT and PDF:
@@ -124,6 +131,12 @@
 
   Invalid citations: 0/4. Pipeline latency ~2–5 ms per claim (offline, no image model yet).
   Test suite: 309 tests, ~7–8 s.
+- Phase 7, calibration on the sample SVGs (text stripped, 1200x700): red-highlight share
+  0.021 (left side, damaged) vs 0.000 (front, rear), so the threshold is 0.005. Laplacian
+  variance 318–608 when sharp vs 1.6–2.1 after a Gaussian blur of radius 3, so the threshold
+  is 15. Decisions on the 4 public cases are unchanged (all ✓, 0 invalid citations). Image
+  agent latency ~170–300 ms per claim (resvg render dominates); the rest of the pipeline is
+  < 5 ms. Test suite: 352 tests (+1 slow YOLO test), ~20 s.
 
 ## Errors seen
 - Phase 1: the first contract round-trip failed because an optional `source_ref=None` was
@@ -133,6 +146,10 @@
   deduplication with `dict.fromkeys` failed and now uses the JSON dump as key.
 - Phase 6: mypy flagged lambdas closing over a variable reassigned from `Decision | None`;
   each pipeline stage now has its own name (ruled → draft → checked → final).
+- Phase 7: the blind-arbiter import test failed once `config.py` imported `pathlib` for the
+  YOLO weights path. The arbiter imports config, so pathlib entered its import closure. The
+  setting is now a `str` and is converted to `Path` only in the YOLO factory. The guard
+  worked as intended.
 
 ## Limits
 - Citation *existence* is not checked by the schema (format only); citations.py will check it.
@@ -164,3 +181,11 @@
 - The letter is a fixed template per outcome (Phase 12 brings the full letter).
 - No retries: every step is deterministic for now; retries arrive with the LLM layer.
 - The intake step is not in the per-claim Trace (intake runs before the pipeline).
+- Heuristic image backend: a colour rule for red-painted damage (the synthetic illustrations).
+  It is fooled by red cars, cannot name a damage type, and has confidence 0.35. The trained
+  YOLO backend is needed for real photos.
+- Image location: the heuristic and YOLO give a frame position, not a vehicle side, so
+  image-vs-description and image-vs-estimate zone checks only fire with a backend that knows
+  the view (VLM, Phase 8).
+- VehiDE mAP is measured on its own val split, not on claim photos. The notebook does not
+  apply EXIF orientation to the polygon image sizes (Ultralytics handles the images).

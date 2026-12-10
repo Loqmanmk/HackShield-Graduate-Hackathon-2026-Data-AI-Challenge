@@ -5,6 +5,8 @@ All thresholds and weights live here so that no logic module carries magic numbe
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -39,10 +41,61 @@ class Settings(BaseSettings):
     """Below this many non-blank characters a document is treated as low quality."""
 
     # --- pipeline: extraction agents, by registry name, in execution order
-    extraction_agents: tuple[str, ...] = ("form_agent", "document_agent", "attachment_agent")
+    extraction_agents: tuple[str, ...] = (
+        "form_agent",
+        "document_agent",
+        "attachment_agent",
+        "image_agent",
+    )
 
     # --- attachment agent: the file is there and hashed; nothing about its content is claimed
     attachment_confidence: float = Field(default=1.0, ge=0, le=1)
+
+    # --- image agent: backend selection (ADR 0005)
+    image_backend: Literal["heuristic", "yolo", "vlm"] = "heuristic"
+    """`yolo` needs the trained weights; a backend that cannot load falls back to heuristic."""
+    image_yolo_weights: str = "models/vehide-best.pt"
+    """VehiDE-trained YOLO-seg weights (never committed), relative to the working directory.
+    A str, not a Path: config is imported by the blind arbiter, which must not reach pathlib."""
+    image_yolo_imgsz: int = Field(default=640, ge=32)
+    image_yolo_min_conf: float = Field(default=0.25, ge=0, le=1)
+    """Detections below this score are ignored."""
+    image_yolo_no_detection_confidence: float = Field(default=0.6, ge=0, le=1)
+    """Confidence in "no damage" when YOLO finds nothing: misses are common on small damage."""
+    vehide_class_labels: dict[str, str] = {
+        "mat_bo_phan": "missing_part",
+        "rach": "tear",
+        "mop_lom": "dent",
+        "thung": "puncture",
+        "vo_kinh": "broken_glass",
+        "be_den": "broken_lamp",
+        "tray_son": "scratch",
+    }
+    """VehiDE class names (Vietnamese) -> English damage types; unknown names pass through."""
+
+    # --- image agent: rasterization and quality gate (calibration in docs/report-notes.md)
+    image_max_side_px: int = Field(default=1600, ge=64)
+    """Larger images are downscaled first: analysis cost stays bounded."""
+    image_min_side_px: int = Field(default=64, ge=1)
+    """Smaller than this on either side: too tiny to show damage."""
+    image_min_contrast: float = Field(default=8.0, ge=0)
+    """Grey-level standard deviation below this: an empty / flat image."""
+    image_min_sharpness: float = Field(default=15.0, ge=0)
+    """Laplacian variance below this: too blurry (sharp samples >= 318, blurred <= 2.1)."""
+    image_quality_confidence: float = Field(default=1.0, ge=0, le=1)
+    """Size, contrast and sharpness are measured, not inferred."""
+    image_unreadable_confidence: float = Field(default=0.05, ge=0, le=1)
+
+    # --- image agent: heuristic backend (offline fallback, deliberately weak)
+    image_heuristic_confidence: float = Field(default=0.35, ge=0, le=1)
+    image_heuristic_min_red: int = Field(default=140, ge=0, le=255)
+    image_heuristic_red_margin: int = Field(default=60, ge=0, le=255)
+    """A pixel is a damage highlight when red >= min_red and red - max(green, blue) >= margin."""
+    image_heuristic_min_fraction: float = Field(default=0.005, ge=0, le=1)
+    """Share of highlight pixels needed to report damage (damaged sample 0.021, intact 0.0)."""
+    image_severity_moderate_fraction: float = Field(default=0.05, ge=0, le=1)
+    image_severity_severe_fraction: float = Field(default=0.15, ge=0, le=1)
+    """Damaged share of the frame at or above which severity is moderate / severe."""
 
     # --- contract agent
     contract_top_k: int = Field(default=3, ge=1)

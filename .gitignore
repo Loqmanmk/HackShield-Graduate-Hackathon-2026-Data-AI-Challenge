@@ -23,6 +23,7 @@ dist/
 data/vehide/*
 !data/vehide/README.md
 *.pt
+models/
 runs/
 results/tmp/
 

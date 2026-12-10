@@ -32,6 +32,7 @@ ESTIMATE_UNREADABLE = "ev-pdf-estimate-unreadable"
 POLICY_DEDUCTIBLE = "ev-policy-deductible"
 IMAGE_PREFIX = "ev-img-"
 UNREADABLE_SUFFIX = "-unreadable"
+ATTACHMENT_SUFFIX = "-attachment"
 
 
 class Fact(NamedTuple, Generic[T]):
@@ -129,6 +130,10 @@ class EvidenceView:
     def image_ids(self) -> list[str]:
         """Every image evidence, whether it records a provided file or an analysis."""
         return [e.evidence_id for e in self._evidences if e.evidence_id.startswith(IMAGE_PREFIX)]
+
+    def image_attachment_ids(self) -> list[str]:
+        """Only the 'an image file was provided' facts, not what an analysis read in it."""
+        return [i for i in self.image_ids() if i.endswith(ATTACHMENT_SUFFIX)]
 
     def has_image(self) -> bool:
         return bool(self.image_ids())

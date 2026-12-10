@@ -27,70 +27,77 @@
         {
           "step": "form_agent",
           "status": "ok",
-          "latency_ms": 0.15379999967990443,
+          "latency_ms": 0.13749999925494194,
           "error": null,
           "retries": 0
         },
         {
           "step": "document_agent",
           "status": "ok",
-          "latency_ms": 1.1852999996335711,
+          "latency_ms": 2.039999992121011,
           "error": null,
           "retries": 0
         },
         {
           "step": "attachment_agent",
           "status": "ok",
-          "latency_ms": 0.014700000974698924,
+          "latency_ms": 0.055199998314492404,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "image_agent",
+          "status": "ok",
+          "latency_ms": 0.019499988411553204,
           "error": null,
           "retries": 0
         },
         {
           "step": "consistency",
           "status": "ok",
-          "latency_ms": 0.17079999997804407,
+          "latency_ms": 0.1832999987527728,
           "error": null,
           "retries": 0
         },
         {
           "step": "fraud",
           "status": "ok",
-          "latency_ms": 0.23499999952036887,
+          "latency_ms": 1.9955000025220215,
           "error": null,
           "retries": 0
         },
         {
           "step": "contract_agent",
           "status": "ok",
-          "latency_ms": 0.9821000003285008,
+          "latency_ms": 0.9750999888638034,
           "error": null,
           "retries": 0
         },
         {
           "step": "evidence_store",
           "status": "ok",
-          "latency_ms": 0.02260000110254623,
+          "latency_ms": 0.03619999915827066,
           "error": null,
           "retries": 0
         },
         {
           "step": "arbiter",
           "status": "ok",
-          "latency_ms": 0.12339999921096023,
+          "latency_ms": 0.17640000442042947,
           "error": null,
           "retries": 0
         },
         {
           "step": "citations",
           "status": "ok",
-          "latency_ms": 0.0106999996205559,
+          "latency_ms": 0.0168999977177009,
           "error": null,
           "retries": 0
         },
         {
           "step": "letter",
           "status": "ok",
-          "latency_ms": 0.030299999707494862,
+          "latency_ms": 0.04789998638443649,
           "error": null,
           "retries": 0
         }
@@ -113,7 +120,7 @@
           "incident_date": "2026-11-28"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.15379999967990443
+        "latency_ms": 0.13749999925494194
       },
       {
         "evidence_id": "ev-form-incident-description",
@@ -126,7 +133,7 @@
           "word_count": 5
         },
         "extractor": "form_agent",
-        "latency_ms": 0.15379999967990443
+        "latency_ms": 0.13749999925494194
       },
       {
         "evidence_id": "ev-form-incident-type",
@@ -138,7 +145,7 @@
           "incident_type": "mechanical_failure"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.15379999967990443
+        "latency_ms": 0.13749999925494194
       },
       {
         "evidence_id": "ev-form-declared-amount",
@@ -150,7 +157,7 @@
           "amount_eur": 3100.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.15379999967990443
+        "latency_ms": 0.13749999925494194
       },
       {
         "evidence_id": "ev-policy-dates",
@@ -164,7 +171,7 @@
           "effective_to": "2026-12-31"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.15379999967990443
+        "latency_ms": 0.13749999925494194
       },
       {
         "evidence_id": "ev-policy-coverage",
@@ -179,7 +186,7 @@
           ]
         },
         "extractor": "form_agent",
-        "latency_ms": 0.15379999967990443
+        "latency_ms": 0.13749999925494194
       },
       {
         "evidence_id": "ev-policy-deductible",
@@ -192,7 +199,7 @@
           "deductible_eur": 0.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.15379999967990443
+        "latency_ms": 0.13749999925494194
       },
       {
         "evidence_id": "ev-pdf-estimate-document",
@@ -208,7 +215,7 @@
           "method": "text"
         },
         "extractor": "document_agent",
-        "latency_ms": 1.1852999996335711
+        "latency_ms": 2.039999992121011
       },
       {
         "evidence_id": "ev-pdf-estimate-amount",
@@ -222,7 +229,7 @@
           "amount_eur": 1850.0
         },
         "extractor": "document_agent",
-        "latency_ms": 1.1852999996335711
+        "latency_ms": 2.039999992121011
       },
       {
         "evidence_id": "ev-pdf-estimate-date",
@@ -234,7 +241,7 @@
           "estimate_date": "2026-11-18"
         },
         "extractor": "document_agent",
-        "latency_ms": 1.1852999996335711
+        "latency_ms": 2.039999992121011
       },
       {
         "evidence_id": "ev-pdf-estimate-zone",
@@ -251,7 +258,7 @@
           ]
         },
         "extractor": "document_agent",
-        "latency_ms": 1.1852999996335711
+        "latency_ms": 2.039999992121011
       },
       {
         "evidence_id": "ev-pdf-estimate-reference",
@@ -263,7 +270,7 @@
           "reference": "DEV-001"
         },
         "extractor": "document_agent",
-        "latency_ms": 1.1852999996335711
+        "latency_ms": 2.039999992121011
       },
       {
         "evidence_id": "ev-contract-c-01",
@@ -281,7 +288,7 @@
           "query": "mechanical_failure Engine failure without a collision. missing evidence review repair amount deductible The repair estimate is dated 10 day(s) before the declared incident. The declared amount (3100 EUR) is 1.7x the repair estimate (1850 EUR)."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.9821000003285008
+        "latency_ms": 0.9750999888638034
       },
       {
         "evidence_id": "ev-contract-c-02",
@@ -299,7 +306,7 @@
           "query": "mechanical_failure Engine failure without a collision. missing evidence review repair amount deductible The repair estimate is dated 10 day(s) before the declared incident. The declared amount (3100 EUR) is 1.7x the repair estimate (1850 EUR)."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.9821000003285008
+        "latency_ms": 0.9750999888638034
       },
       {
         "evidence_id": "ev-contract-c-03",
@@ -317,7 +324,7 @@
           "query": "mechanical_failure Engine failure without a collision. missing evidence review repair amount deductible The repair estimate is dated 10 day(s) before the declared incident. The declared amount (3100 EUR) is 1.7x the repair estimate (1850 EUR)."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.9821000003285008
+        "latency_ms": 0.9750999888638034
       },
       {
         "evidence_id": "ev-contract-c-04",
@@ -335,7 +342,7 @@
           "query": "mechanical_failure Engine failure without a collision. missing evidence review repair amount deductible The repair estimate is dated 10 day(s) before the declared incident. The declared amount (3100 EUR) is 1.7x the repair estimate (1850 EUR)."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.9821000003285008
+        "latency_ms": 0.9750999888638034
       },
       {
         "evidence_id": "ev-contract-c-05",
@@ -353,7 +360,7 @@
           "query": "mechanical_failure Engine failure without a collision. missing evidence review repair amount deductible The repair estimate is dated 10 day(s) before the declared incident. The declared amount (3100 EUR) is 1.7x the repair estimate (1850 EUR)."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.9821000003285008
+        "latency_ms": 0.9750999888638034
       }
     ],
     "fraud": {
