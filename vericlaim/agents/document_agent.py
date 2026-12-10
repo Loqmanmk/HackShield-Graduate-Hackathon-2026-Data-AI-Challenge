@@ -19,7 +19,6 @@ from typing import Any, Generic, Protocol, TypeVar
 from pydantic import BaseModel, ConfigDict
 
 from vericlaim.agents.base import BaseAgent, Extraction
-from vericlaim.agents.form_agent import format_eur
 from vericlaim.config import Settings
 from vericlaim.documents import (
     DocumentReader,
@@ -29,6 +28,7 @@ from vericlaim.documents import (
 )
 from vericlaim.errors import ErrorState
 from vericlaim.intake import ClaimContext, ResolvedAttachment
+from vericlaim.money import format_eur
 from vericlaim.schemas import Evidence, PipelineError
 from vericlaim.zones import normalize_text, zone_tags
 
@@ -210,7 +210,7 @@ def _parse_reference(value: str) -> str | None:
 # ---------------------------------------------------------------------- agent
 
 
-class DocumentAgent(BaseAgent):
+class DocumentAgent(BaseAgent[ClaimContext]):
     name = "document_agent"
 
     def __init__(

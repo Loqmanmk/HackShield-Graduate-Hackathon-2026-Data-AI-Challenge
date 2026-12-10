@@ -64,6 +64,32 @@
     Review wording belongs to the routed decision.
   - Image zones: the checks already read `ev-img-*` evidences with a `zone_tags` attribute.
     This is the contract the Phase 7 image agent must follow.
+- Phase 6 (arbiter, citations, orchestrator, CLI):
+  - **Retrieval moved after fraud** and now reads **evidences**, not raw files (this was the
+    "partly" in Phase 4): the query uses incident type + description from the form evidences;
+    "missing evidence" when no estimate evidence or no `ev-img-*`; "repair amount deductible"
+    when an estimate evidence exists. A file that could not be used no longer counts.
+  - Phase 5 findings are passed as `extra_terms`: consistency issues (with the `[ev-…]`
+    suffix stripped) plus the **ids** of counted fraud signals. Gated (informational) signals
+    are skipped. We first passed the signal reasons too, but they repeat the issue texts, and
+    the doubled words ("repair estimate") pushed C-01 out of CLM-SYN-001's top 3 (its only
+    signal is duplicate_document): recall@3 stayed at 0.88. With ids only it reaches 1.00.
+    This choice was made by looking at the 4 dev cases, so it must be re-checked on the holdout.
+  - `BaseAgent` became generic (`BaseAgent[Input]`), so the contract step reuses timing and
+    error capture with a `RetrievalInput` (evidences + extra terms) instead of a ClaimContext.
+  - Image presence: `AttachmentAgent` writes `ev-img-<file>-attachment` (file, sha256,
+    `analysed: false`, no zones, SVG text never read) so rule 4 can tell "no image" from
+    "image provided" before the Phase 7 vision agent exists (team decision, ADR 0004).
+  - Arbiter: 7 rule objects in the CLAUDE.md order. Rule 3 calls `coverage.incident_covered`,
+    the same function as the fraud exposure gate. Confidence = lowest confidence among the
+    cited evidences. Medium and unknown fraud risk → human review (ADR 0004).
+  - Citations: existence (evidence ids in the store, `C-xx` only if `ev-contract-c-xx` is in
+    the store) + support (a contract evidence only with its clause id). Invalid → a new
+    rejected decision, citations kept as they were.
+  - Orchestrator: two passes per batch (extract all, then decide), so the duplicate-document
+    registry sees every claim. A failed step is recorded in the Trace and falls back
+    (consistency → ambiguous, fraud → unknown, store → contract-only, arbiter → C-03 review).
+  - `format_eur` moved to `money.py` so the blind arbiter does not import an agent module.
 
 ## Numbers measured
 - Phase 2: document fields extracted exactly on both sample estimate formats (TXT and PDF:
@@ -84,11 +110,29 @@
   | CLM-SYN-004 | 0.00 (gated) | low | inconsistent | informational: amount_mismatch (0.15, 1.7x), estimate_before_incident (0.35, 10 d), duplicate_document (0.15) |
 
   All 4 fraud levels match expected-results.json. Test suite: 222 tests, ~2.4 s.
+- Phase 6, retrieval (`python -m eval.retrieval_eval`, real pipeline): recall@1 = 0.62,
+  **recall@3 = 1.00** (was 0.88), recall@5 = 1.00. Without the Phase 5 findings: 0.62 / 0.88 /
+  1.00. CLM-SYN-003 top 3 is now C-05, C-04, C-01 (C-04 was 5th).
+- Phase 6, decisions (`python -m vericlaim batch data/synthetic-dataset/claims.json --out results/`):
+
+  | Case | Decision | Route | Fraud (score) | Eligible | Clauses | Confidence | Expected |
+  |---|---|---|---|---|---|---|---|
+  | CLM-SYN-001 | covered | automatic | low (0.15) | 1550 EUR | C-01, C-05 | 0.95 | ✓ |
+  | CLM-SYN-002 | undetermined | human_review | unknown (0.00) | — | C-03 | 1.00 | ✓ |
+  | CLM-SYN-003 | undetermined | fraud_review | high (1.00) | — | C-01, C-04 | 0.95 | ✓ |
+  | CLM-SYN-004 | not_covered | automatic | low (0.00, gated) | — | C-02 | 1.00 | ✓ |
+
+  Invalid citations: 0/4. Pipeline latency ~2–5 ms per claim (offline, no image model yet).
+  Test suite: 309 tests, ~7–8 s.
 
 ## Errors seen
 - Phase 1: the first contract round-trip failed because an optional `source_ref=None` was
   dumped as `null`, which the contract rejects. Fixed with `exclude_none` on the contract dump;
   this is now covered by a test.
+- Phase 6: `PipelineError` holds a dict (`details`), so it is not hashable; the first error
+  deduplication with `dict.fromkeys` failed and now uses the JSON dump as key.
+- Phase 6: mypy flagged lambdas closing over a variable reassigned from `Decision | None`;
+  each pipeline stage now has its own name (ruled → draft → checked → final).
 
 ## Limits
 - Citation *existence* is not checked by the schema (format only); citations.py will check it.
@@ -112,3 +156,11 @@
   exists. "side" is a broad tag, so it matches many zone descriptions.
 - vague_description is a hedge-word list (FR/EN) plus a minimum length: lexical, not semantic.
 - Only the first estimate document feeds the cross-checks.
+- Until Phase 7, an image counts as "provided" from its presence alone; its content is not
+  checked, so a blank or unrelated picture passes rule 4.
+- Decision confidence is a minimum over evidence confidences that are partly hand-set
+  (form 1.0, labelled document field 0.95); it is not a calibrated probability.
+- The 0.7 confidence threshold and "medium risk → review" are reasoned, not measured.
+- The letter is a fixed template per outcome (Phase 12 brings the full letter).
+- No retries: every step is deterministic for now; retries arrive with the LLM layer.
+- The intake step is not in the per-claim Trace (intake runs before the pipeline).

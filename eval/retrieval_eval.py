@@ -1,6 +1,9 @@
 """Retrieval quality: recall@k of the required clauses, from the dataset's expected results.
 
 Required clauses come from `expected-results.json` (`required_citations`), never from code.
+The ranking is the one the real pipeline produces (query from extracted evidences + the
+consistency issues and fraud signals as extra terms). The same retrieval is re-run without
+those findings, so the report shows what they add.
 Usage: python -m eval.retrieval_eval [--claims ...] [--out results/retrieval.json]
 """
 
@@ -13,10 +16,11 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from vericlaim.agents.contract_agent import ContractAgent
-from vericlaim.contract import load_contract
+from vericlaim.agents.contract_agent import RetrievalInput
+from vericlaim.config import Settings
 from vericlaim.intake import load_claims
-from vericlaim.retrieval import BM25Retriever
+from vericlaim.orchestrator import Pipeline, build_default_pipeline
+from vericlaim.schemas import Evidence
 
 DATASET = Path("data/synthetic-dataset")
 KS = (1, 3, 5)
@@ -32,27 +36,61 @@ def recall_at_k(ranked_ids: Sequence[str], required: Sequence[str], k: int) -> f
     return sum(r in top for r in required) / len(required)
 
 
+def ranking(evidences: Sequence[Evidence]) -> list[str]:
+    """Clause ids in retrieval order, read from the contract evidences."""
+    contract = [e for e in evidences if e.evidence_id.startswith("ev-contract-")]
+    return [e.attributes["clause_id"] for e in sorted(contract, key=_rank)]
+
+
+def _rank(evidence: Evidence) -> int:
+    return int(evidence.attributes["retrieval_rank"])
+
+
+def _without_findings(
+    pipeline: Pipeline, claim_id: str, evidences: Sequence[Evidence]
+) -> list[str]:
+    extracted = tuple(e for e in evidences if not e.evidence_id.startswith("ev-contract-"))
+    source = RetrievalInput(claim_id=claim_id, evidences=extracted)
+    return ranking(pipeline.contract_agent.run(source).evidences)
+
+
+def _recalls(ranked: Sequence[str], needed: Sequence[str]) -> dict[str, float]:
+    return {f"recall@{k}": recall_at_k(ranked, needed, k) for k in KS}
+
+
 def evaluate(claims: Path, policies: Path, contract: Path, expected: Path) -> dict[str, Any]:
-    clauses = load_contract(contract)
-    agent = ContractAgent(clauses, BM25Retriever(clauses))
+    pipeline = build_default_pipeline(contract, Settings())
     required = {e["claim_id"]: e["required_citations"] for e in _read(expected)}
     cases = []
-    for ctx in load_claims(claims, policies):
-        if ctx.claim_id not in required:
+    for result in pipeline.run_batch(load_claims(claims, policies)):
+        claim_id = result.decision.claim_id
+        if claim_id not in required:
             continue
-        evidences = sorted(agent.run(ctx).evidences, key=lambda e: e.attributes["retrieval_rank"])
-        ranked = [e.attributes["clause_id"] for e in evidences]
-        needed = required[ctx.claim_id]
+        needed = required[claim_id]
+        ranked = ranking(result.store.evidences)
+        baseline = _without_findings(pipeline, claim_id, result.store.evidences)
         cases.append(
             {
-                "claim_id": ctx.claim_id,
+                "claim_id": claim_id,
                 "required": needed,
                 "ranking": ranked,
-                **{f"recall@{k}": recall_at_k(ranked, needed, k) for k in KS},
+                "ranking_without_findings": baseline,
+                **_recalls(ranked, needed),
+                "without_findings": _recalls(baseline, needed),
             }
         )
     mean = {f"recall@{k}": _mean([c[f"recall@{k}"] for c in cases]) for k in KS}
-    return {"retriever": "bm25", "n_cases": len(cases), "mean": mean, "cases": cases}
+    without = {
+        f"recall@{k}": _mean([c["without_findings"][f"recall@{k}"] for c in cases]) for k in KS
+    }
+    return {
+        "retriever": "bm25",
+        "query": "evidences + consistency issues + fraud signal ids",
+        "n_cases": len(cases),
+        "mean": mean,
+        "mean_without_findings": without,
+        "cases": cases,
+    }
 
 
 def markdown_table(report: dict[str, Any]) -> str:
@@ -66,6 +104,8 @@ def markdown_table(report: dict[str, Any]) -> str:
         )
     means = " | ".join(f"**{report['mean'][f'recall@{k}']:.2f}**" for k in KS)
     rows.append(f"| **mean** | | | {means} |")
+    without = " | ".join(f"{report['mean_without_findings'][f'recall@{k}']:.2f}" for k in KS)
+    rows.append(f"| mean without Phase 5 findings | | | {without} |")
     return "\n".join(rows)
 
 

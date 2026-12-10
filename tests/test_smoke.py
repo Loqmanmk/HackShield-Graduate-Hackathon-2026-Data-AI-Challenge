@@ -30,6 +30,8 @@ MODULES = [
     "vericlaim.agents.document_agent",
     "vericlaim.agents.image_agent",
     "vericlaim.agents.contract_agent",
+    "vericlaim.agents.attachment_agent",
+    "vericlaim.money",
     "vericlaim.llm",
     "vericlaim.llm.provider",
     "vericlaim.llm.structured",
@@ -46,10 +48,12 @@ def test_version() -> None:
     assert vericlaim.__version__ == "0.1.0"
 
 
-def test_cli_stub_returns_zero() -> None:
+def test_cli_requires_a_command() -> None:
     from vericlaim.cli import main
 
-    assert main([]) == 0
+    with pytest.raises(SystemExit) as exit_info:
+        main([])
+    assert exit_info.value.code == 2
 
 
 def test_starter_data_loads() -> None:

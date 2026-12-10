@@ -10,15 +10,11 @@ from __future__ import annotations
 from vericlaim.agents.base import BaseAgent, Extraction
 from vericlaim.config import Settings
 from vericlaim.intake import ClaimContext
+from vericlaim.money import format_eur
 from vericlaim.schemas import Claim, Evidence, Policy
 
 
-def format_eur(amount: float) -> str:
-    """'1850' rather than '1850.0' in human-readable claims."""
-    return str(int(amount)) if float(amount).is_integer() else f"{amount:.2f}"
-
-
-class FormAgent(BaseAgent):
+class FormAgent(BaseAgent[ClaimContext]):
     name = "form_agent"
 
     def __init__(self, settings: Settings | None = None) -> None:

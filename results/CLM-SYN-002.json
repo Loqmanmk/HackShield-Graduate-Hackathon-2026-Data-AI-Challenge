@@ -1,0 +1,312 @@
+{
+  "decision": {
+    "claim_id": "CLM-SYN-002",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "ev-img-damage-front-bumper-attachment",
+      "C-03"
+    ],
+    "confidence": 1.0,
+    "needs_human_review": true,
+    "explanation": "The claim file does not include a repair estimate. Missing evidence does not indicate fraud; a human review is required (C-03).",
+    "status": "accepted",
+    "errors": [],
+    "trace": {
+      "claim_id": "CLM-SYN-002",
+      "steps": [
+        {
+          "step": "form_agent",
+          "status": "ok",
+          "latency_ms": 0.2361999995628139,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "document_agent",
+          "status": "ok",
+          "latency_ms": 0.01340000017080456,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "attachment_agent",
+          "status": "ok",
+          "latency_ms": 0.056799999583745375,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "consistency",
+          "status": "ok",
+          "latency_ms": 0.04599999920174014,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "fraud",
+          "status": "ok",
+          "latency_ms": 0.11989999984507449,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "contract_agent",
+          "status": "ok",
+          "latency_ms": 0.49670000043988694,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "evidence_store",
+          "status": "ok",
+          "latency_ms": 0.01880000127130188,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "arbiter",
+          "status": "ok",
+          "latency_ms": 0.12900000001536682,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "citations",
+          "status": "ok",
+          "latency_ms": 0.010800000382005237,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "letter",
+          "status": "ok",
+          "latency_ms": 0.031400000807479955,
+          "error": null,
+          "retries": 0
+        }
+      ],
+      "llm_regenerations": 0
+    }
+  },
+  "letter": "Subject: your claim CLM-SYN-002\n\nDear policyholder,\n\nYour file needs a review by a claims handler before a decision can be made. If a document is missing, we will ask you for it.\n\nContract clauses applied: C-03.\n\nKind regards,\nClaims department",
+  "evidence_store": {
+    "claim_id": "CLM-SYN-002",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "source_ref": "claims.json#/1/incident/date",
+        "claim": "Declared incident date is 2026-11-20.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-11-20"
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.2361999995628139
+      },
+      {
+        "evidence_id": "ev-form-incident-description",
+        "source_type": "form",
+        "source_ref": "claims.json#/1/incident/description",
+        "claim": "Declared incident description: \"Front impact at low speed.\".",
+        "confidence": 1.0,
+        "attributes": {
+          "description": "Front impact at low speed.",
+          "word_count": 5
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.2361999995628139
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "source_ref": "claims.json#/1/incident/type",
+        "claim": "Declared incident type is collision.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision"
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.2361999995628139
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "source_ref": "claims.json#/1/estimated_amount_eur",
+        "claim": "Declared claimed amount is 4200 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 4200.0
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.2361999995628139
+      },
+      {
+        "evidence_id": "ev-policy-dates",
+        "source_type": "contract",
+        "source_ref": "policies.json#POL-SYN-AUTO-002/effective_from",
+        "claim": "Policy POL-SYN-AUTO-002 is effective from 2026-01-01 to 2026-12-31.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-AUTO-002",
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31"
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.2361999995628139
+      },
+      {
+        "evidence_id": "ev-policy-coverage",
+        "source_type": "contract",
+        "source_ref": "policies.json#POL-SYN-AUTO-002/coverage",
+        "claim": "Policy POL-SYN-AUTO-002 covers: collision_damage, theft, glass.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-AUTO-002",
+          "coverage": [
+            "collision_damage",
+            "theft",
+            "glass"
+          ]
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.2361999995628139
+      },
+      {
+        "evidence_id": "ev-policy-deductible",
+        "source_type": "contract",
+        "source_ref": "policies.json#POL-SYN-AUTO-002/deductible_eur",
+        "claim": "Policy POL-SYN-AUTO-002 deductible is 500 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-AUTO-002",
+          "deductible_eur": 500.0
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.2361999995628139
+      },
+      {
+        "evidence_id": "ev-img-damage-front-bumper-attachment",
+        "source_type": "image",
+        "source_ref": "../sample-claim/damage-front-bumper.svg",
+        "claim": "Damage image damage-front-bumper.svg was provided (file present, content not analysed).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-front-bumper.svg",
+          "sha256": "474c3c984703798205b19d533a532ead61afa0fde90762547bf572d9c10ea06d",
+          "analysed": false
+        },
+        "extractor": "attachment_agent",
+        "latency_ms": 0.056799999583745375
+      },
+      {
+        "evidence_id": "ev-contract-c-01",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-01",
+        "claim": "Clause C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+          "retrieval_rank": 3,
+          "retrieval_score": 0.4787,
+          "retrieved": true,
+          "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.49670000043988694
+      },
+      {
+        "evidence_id": "ev-contract-c-02",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-02",
+        "claim": "Clause C-02 (Mechanical failure): Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-02",
+          "title": "Mechanical failure",
+          "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+          "retrieval_rank": 2,
+          "retrieval_score": 0.5327,
+          "retrieved": true,
+          "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.49670000043988694
+      },
+      {
+        "evidence_id": "ev-contract-c-03",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-03",
+        "claim": "Clause C-03 (Evidence requirement): The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+          "retrieval_rank": 1,
+          "retrieval_score": 4.0648,
+          "retrieved": true,
+          "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.49670000043988694
+      },
+      {
+        "evidence_id": "ev-contract-c-04",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-04",
+        "claim": "Clause C-04 (Fraud review): Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+          "retrieval_rank": 4,
+          "retrieval_score": 0.4268,
+          "retrieved": false,
+          "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.49670000043988694
+      },
+      {
+        "evidence_id": "ev-contract-c-05",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-05",
+        "claim": "Clause C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+          "retrieval_rank": 5,
+          "retrieval_score": 0.0,
+          "retrieved": false,
+          "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.49670000043988694
+      }
+    ],
+    "fraud": {
+      "score": 0.0,
+      "signals": [],
+      "risk_level": "unknown",
+      "signal_details": []
+    },
+    "consistency": {
+      "status": "ambiguous",
+      "issues": [
+        "Nothing could be cross-checked: the sources needed for a comparison are missing."
+      ]
+    }
+  }
+}

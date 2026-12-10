@@ -28,7 +28,10 @@ ESTIMATE_DOCUMENT = "ev-pdf-estimate-document"
 ESTIMATE_AMOUNT = "ev-pdf-estimate-amount"
 ESTIMATE_DATE = "ev-pdf-estimate-date"
 ESTIMATE_ZONE = "ev-pdf-estimate-zone"
+ESTIMATE_UNREADABLE = "ev-pdf-estimate-unreadable"
+POLICY_DEDUCTIBLE = "ev-policy-deductible"
 IMAGE_PREFIX = "ev-img-"
+UNREADABLE_SUFFIX = "-unreadable"
 
 
 class Fact(NamedTuple, Generic[T]):
@@ -76,6 +79,12 @@ class EvidenceView:
     def policy_start(self) -> Fact[date] | None:
         return self._date(POLICY_DATES, "effective_from")
 
+    def policy_end(self) -> Fact[date] | None:
+        return self._date(POLICY_DATES, "effective_to")
+
+    def deductible(self) -> Fact[float] | None:
+        return self._number(POLICY_DEDUCTIBLE, "deductible_eur")
+
     def policy_coverage(self) -> Fact[tuple[str, ...]] | None:
         value = self._attribute(POLICY_COVERAGE, "coverage")
         if not isinstance(value, list | tuple):
@@ -101,7 +110,28 @@ class EvidenceView:
         """An estimate whose amount could be read: the basis of most fraud signals."""
         return self.estimate_amount() is not None
 
+    def has_estimate_document(self) -> bool:
+        """An estimate was provided, readable or not ("present but unusable" != "missing")."""
+        return ESTIMATE_DOCUMENT in self._by_id or ESTIMATE_UNREADABLE in self._by_id
+
+    # ----------------------------------------------------------------- quality
+
+    def unreadable(self) -> list[str]:
+        """Ids of evidences that record a source present but unusable."""
+        return [e.evidence_id for e in self._evidences if e.evidence_id.endswith(UNREADABLE_SUFFIX)]
+
+    def confidence(self, evidence_id: str) -> float | None:
+        evidence = self._by_id.get(evidence_id)
+        return None if evidence is None else evidence.confidence
+
     # ---------------------------------------------------------------- images
+
+    def image_ids(self) -> list[str]:
+        """Every image evidence, whether it records a provided file or an analysis."""
+        return [e.evidence_id for e in self._evidences if e.evidence_id.startswith(IMAGE_PREFIX)]
+
+    def has_image(self) -> bool:
+        return bool(self.image_ids())
 
     def image_zones(self) -> list[Fact[frozenset[str]]]:
         facts = [self._zones(e.evidence_id) for e in self._evidences]

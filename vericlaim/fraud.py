@@ -221,6 +221,11 @@ def assess(
     )
 
 
+def is_gated(assessment: FraudAssessment) -> bool:
+    """True when the signals were kept as informational only (no covered exposure)."""
+    return any(signal.startswith(GATED_PREFIX) for signal in assessment.signals)
+
+
 def build_document_registry(
     evidences_by_claim: Mapping[str, Iterable[Evidence]],
 ) -> dict[str, frozenset[str]]:

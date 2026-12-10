@@ -1,7 +1,13 @@
 {
   "retriever": "bm25",
+  "query": "evidences + consistency issues + fraud signal ids",
   "n_cases": 4,
   "mean": {
+    "recall@1": 0.625,
+    "recall@3": 1.0,
+    "recall@5": 1.0
+  },
+  "mean_without_findings": {
     "recall@1": 0.625,
     "recall@3": 0.875,
     "recall@5": 1.0
@@ -20,9 +26,21 @@
         "C-04",
         "C-03"
       ],
+      "ranking_without_findings": [
+        "C-05",
+        "C-02",
+        "C-01",
+        "C-04",
+        "C-03"
+      ],
       "recall@1": 0.5,
       "recall@3": 1.0,
-      "recall@5": 1.0
+      "recall@5": 1.0,
+      "without_findings": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
     },
     {
       "claim_id": "CLM-SYN-002",
@@ -36,9 +54,21 @@
         "C-04",
         "C-05"
       ],
+      "ranking_without_findings": [
+        "C-03",
+        "C-02",
+        "C-01",
+        "C-04",
+        "C-05"
+      ],
       "recall@1": 1.0,
       "recall@3": 1.0,
-      "recall@5": 1.0
+      "recall@5": 1.0,
+      "without_findings": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
     },
     {
       "claim_id": "CLM-SYN-003",
@@ -48,14 +78,26 @@
       ],
       "ranking": [
         "C-05",
+        "C-04",
+        "C-01",
+        "C-03",
+        "C-02"
+      ],
+      "ranking_without_findings": [
+        "C-05",
         "C-01",
         "C-02",
         "C-03",
         "C-04"
       ],
       "recall@1": 0.0,
-      "recall@3": 0.5,
-      "recall@5": 1.0
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "without_findings": {
+        "recall@1": 0.0,
+        "recall@3": 0.5,
+        "recall@5": 1.0
+      }
     },
     {
       "claim_id": "CLM-SYN-004",
@@ -65,13 +107,25 @@
       "ranking": [
         "C-02",
         "C-05",
+        "C-04",
+        "C-03",
+        "C-01"
+      ],
+      "ranking_without_findings": [
+        "C-02",
+        "C-05",
         "C-03",
         "C-04",
         "C-01"
       ],
       "recall@1": 1.0,
       "recall@3": 1.0,
-      "recall@5": 1.0
+      "recall@5": 1.0,
+      "without_findings": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
     }
   ]
 }

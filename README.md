@@ -23,6 +23,19 @@ pip install -e ".[dev]"                          # pdfplumber est une dependance
 pytest -q
 ```
 
+## Executer VeriClaim (hors ligne, sans cle API)
+
+```bash
+python -m vericlaim batch data/synthetic-dataset/claims.json --out results/   # 4 cas publics
+python -m vericlaim run data/synthetic-dataset/claims.json --index 2           # un seul dossier
+python -m eval.retrieval_eval                                                 # recall@k des clauses
+```
+
+`batch` ecrit `results/<claim_id>.json` (decision + trace par etape, EvidenceStore, projet de
+lettre), `results/example-decision.json` et affiche un tableau recapitulatif. Les polices et le
+contrat sont lus a cote du fichier de dossiers (`policies.json`, `contracts/*.md`), sinon
+`--policies` / `--contract`. Regles de l'arbitre : `docs/decisions/0004-arbiter-rules-and-confidence.md`.
+
 `data/sample-claim/repair-estimate.pdf` est un PDF **synthetique** genere a partir de
 `repair-estimate.txt` : `python -m eval.synth_pdf data/sample-claim/repair-estimate.txt data/sample-claim/repair-estimate.pdf`.
 

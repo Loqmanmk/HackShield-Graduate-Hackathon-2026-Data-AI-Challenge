@@ -23,7 +23,7 @@ CLAUSE_ID_PATTERN = r"^C-\d{2}$"
 _CITATION_RE = re.compile(f"{EVIDENCE_ID_PATTERN}|{CLAUSE_ID_PATTERN}")
 
 # Fraud is a risk, never a verdict (rule 3 / clause C-04). English + French forms.
-_ACCUSATORY_RE = re.compile(
+ACCUSATORY_RE = re.compile(
     r"\b(fraudulent\w*|fraudster\w*|liars?|lying|frauduleu\w*|fraudeur\w*|menteu\w*|escroc\w*)\b",
     re.IGNORECASE,
 )
@@ -328,7 +328,7 @@ class Decision(_Frozen):
     @model_validator(mode="after")
     def _explanation_not_accusatory(self) -> Decision:
         """Fraud is a risk, never a verdict (clause C-04)."""
-        match = _ACCUSATORY_RE.search(self.explanation)
+        match = ACCUSATORY_RE.search(self.explanation)
         if match:
             raise ValueError(f"accusatory wording not allowed in explanation: {match.group(0)!r}")
         return self

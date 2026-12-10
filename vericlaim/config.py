@@ -38,6 +38,12 @@ class Settings(BaseSettings):
     doc_min_text_chars: int = Field(default=20, ge=0)
     """Below this many non-blank characters a document is treated as low quality."""
 
+    # --- pipeline: extraction agents, by registry name, in execution order
+    extraction_agents: tuple[str, ...] = ("form_agent", "document_agent", "attachment_agent")
+
+    # --- attachment agent: the file is there and hashed; nothing about its content is claimed
+    attachment_confidence: float = Field(default=1.0, ge=0, le=1)
+
     # --- contract agent
     contract_top_k: int = Field(default=3, ge=1)
     """Clauses marked `retrieved` (all clauses are still stored, so all stay citable)."""
@@ -82,3 +88,9 @@ class Settings(BaseSettings):
     fraud_band_medium: float = Field(default=0.30, ge=0, le=1)
     fraud_review_threshold: float = Field(default=0.60, ge=0, le=1)
     """Also the `high` band: one strong signal (0.35) alone is not enough for fraud review."""
+
+    # --- arbiter (ADR 0004)
+    arbiter_min_confidence: float = Field(default=0.7, ge=0, le=1)
+    """Below this, the weakest evidence a decision rests on is too uncertain to automate."""
+    fraud_medium_requires_review: bool = True
+    """A medium fraud risk is never paid automatically: it goes to human review."""

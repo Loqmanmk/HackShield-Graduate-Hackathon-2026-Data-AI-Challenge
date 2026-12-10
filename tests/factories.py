@@ -34,6 +34,8 @@ def claim_evidences(
     coverage: Sequence[str] | None = ("collision_damage", "theft"),
     delay_days: int | None = None,
     image_zones: Sequence[Sequence[str]] = (),
+    deductible: float | None = 300,
+    images: int = 0,
 ) -> list[Evidence]:
     """A normal, coherent claim by default; pass None to drop a piece of evidence."""
     out: list[Evidence] = []
@@ -59,6 +61,8 @@ def claim_evidences(
         )
     if coverage is not None:
         out.append(ev("ev-policy-coverage", "contract", coverage=list(coverage)))
+    if deductible is not None:
+        out.append(ev("ev-policy-deductible", "contract", deductible_eur=deductible))
     if estimate_sha is not None:
         out.append(ev("ev-pdf-estimate-document", "pdf", sha256=estimate_sha, file="e.txt"))
     if estimate is not None:
@@ -67,6 +71,8 @@ def claim_evidences(
         out.append(ev("ev-pdf-estimate-date", "pdf", estimate_date=estimate_date))
     if estimate_zones is not None:
         out.append(ev("ev-pdf-estimate-zone", "pdf", zone="z", zone_tags=list(estimate_zones)))
+    for index in range(1, images + 1):
+        out.append(ev(f"ev-img-photo-{index}-attachment", "image", analysed=False))
     for index, tags in enumerate(image_zones, 1):
         out.append(ev(f"ev-img-{index}-damage", "image", zone_tags=list(tags)))
     return out

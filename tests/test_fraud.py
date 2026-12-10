@@ -9,7 +9,7 @@ import pytest
 from tests.factories import claim_evidences
 from vericlaim.config import Settings
 from vericlaim.fraud import SIGNAL_RULES, FraudContext, assess
-from vericlaim.schemas import _ACCUSATORY_RE, Evidence
+from vericlaim.schemas import ACCUSATORY_RE, Evidence
 
 S = Settings()
 
@@ -185,4 +185,4 @@ def test_reasons_are_never_accusatory() -> None:
     )
     assessment = assess(evidences, S)
     for text in assessment.signals + [s.reason for s in assessment.signal_details]:
-        assert not _ACCUSATORY_RE.search(text), text
+        assert not ACCUSATORY_RE.search(text), text
