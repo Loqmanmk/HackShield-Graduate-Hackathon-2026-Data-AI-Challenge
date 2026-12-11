@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import AliasChoices, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     """Placeholder evidence for a document that could not be read: present, but useless."""
     doc_min_text_chars: int = Field(default=20, ge=0)
     """Below this many non-blank characters a document is treated as low quality."""
+    doc_confidence_llm: float = Field(default=0.8, ge=0, le=1)
+    """A field located by the LLM extractor (the value itself is re-parsed by our rules)."""
 
     # --- pipeline: extraction agents, by registry name, in execution order
     extraction_agents: tuple[str, ...] = (
@@ -151,6 +153,38 @@ class Settings(BaseSettings):
     """Below this, the weakest evidence a decision rests on is too uncertain to automate."""
     fraud_medium_requires_review: bool = True
     """A medium fraud risk is never paid automatically: it goes to human review."""
+
+    # --- claimant letter (Phase 12)
+    letter_languages: tuple[Literal["en", "fr"], ...] = Field(default=("en", "fr"), min_length=1)
+    """Letters drafted for every claim; the first one is the primary `letter` of the output."""
+
+    # --- optional LLM layer (Phase 8). `none` = fully offline, the default.
+    llm_provider: Literal[
+        "none", "anthropic", "simulated_invalid_json", "simulated_unavailable"
+    ] = Field(
+        default="none", validation_alias=AliasChoices("VERICLAIM_LLM_PROVIDER", "LLM_PROVIDER")
+    )
+    """`simulated_*` are fault-injection providers used by the evaluation only."""
+    llm_model: str = Field(
+        default="claude-opus-5-5", validation_alias=AliasChoices("VERICLAIM_LLM_MODEL", "LLM_MODEL")
+    )
+    anthropic_api_key: SecretStr | None = Field(
+        default=None, validation_alias=AliasChoices("ANTHROPIC_API_KEY")
+    )
+    """Optional: without it the SDK uses its own credential chain (env var, `ant auth login`)."""
+    llm_max_retries: int = Field(default=2, ge=0, le=5)
+    """Regenerations after an invalid answer; then the rule-based path is used."""
+    llm_effort: Literal["low", "medium", "high"] = "low"
+    """Extraction and rephrasing are simple tasks: low effort keeps cost and latency down."""
+    llm_max_tokens: int = Field(default=4000, ge=256)
+    llm_timeout_s: float = Field(default=60.0, gt=0)
+    llm_rewrite_letters: bool = True
+    """With a real provider, rephrase the letter; the rewrite is re-validated (letter.py)."""
+    llm_usd_per_mtok_input: float = Field(default=4.0, ge=0)
+    llm_usd_per_mtok_output: float = Field(default=20.0, ge=0)
+    """Defaults = claude-opus-5-5 list prices; change them with the model."""
+    usd_to_eur: float = Field(default=0.92, gt=0)
+    """Approximate conversion for the cost-per-claim metric; set your own rate."""
 
     @model_validator(mode="after")
     def _bands_ordered(self) -> Settings:

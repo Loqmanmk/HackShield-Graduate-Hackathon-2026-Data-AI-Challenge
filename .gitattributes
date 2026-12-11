@@ -1,0 +1,12 @@
+# Never convert line endings in binary files. Our generated PDFs are pure ASCII, so without
+# this git would treat them as text and, with core.autocrlf=true (Windows), rewrite \n as
+# \r\n on checkout, breaking their byte offsets and the holdout manifest hashes.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.bmp binary
+*.docx binary
+*.odt binary
+*.pt binary

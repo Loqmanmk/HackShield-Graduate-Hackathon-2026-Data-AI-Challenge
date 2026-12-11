@@ -33,85 +33,94 @@
         {
           "step": "form_agent",
           "status": "ok",
-          "latency_ms": 0.06649999704677612,
+          "latency_ms": 0.06890000076964498,
           "error": null,
           "retries": 0
         },
         {
           "step": "document_agent",
           "status": "ok",
-          "latency_ms": 0.6551999977091327,
+          "latency_ms": 0.9110999817494303,
           "error": null,
           "retries": 0
         },
         {
           "step": "attachment_agent",
           "status": "ok",
-          "latency_ms": 0.023600005079060793,
+          "latency_ms": 0.02820001100189984,
           "error": null,
           "retries": 0
         },
         {
           "step": "image_agent",
           "status": "ok",
-          "latency_ms": 105.77729999204166,
+          "latency_ms": 158.6572999949567,
           "error": null,
           "retries": 0
         },
         {
           "step": "consistency",
           "status": "ok",
-          "latency_ms": 0.07759999425616115,
+          "latency_ms": 0.2159999858122319,
           "error": null,
           "retries": 0
         },
         {
           "step": "fraud",
           "status": "ok",
-          "latency_ms": 0.10420000762678683,
+          "latency_ms": 0.3302000113762915,
           "error": null,
           "retries": 0
         },
         {
           "step": "contract_agent",
           "status": "ok",
-          "latency_ms": 0.41290000081062317,
+          "latency_ms": 0.984199985396117,
           "error": null,
           "retries": 0
         },
         {
           "step": "evidence_store",
           "status": "ok",
-          "latency_ms": 0.014999997802078724,
+          "latency_ms": 0.021599989850074053,
           "error": null,
           "retries": 0
         },
         {
           "step": "arbiter",
           "status": "ok",
-          "latency_ms": 0.8933999924920499,
+          "latency_ms": 0.17480002134107053,
           "error": null,
           "retries": 0
         },
         {
           "step": "citations",
           "status": "ok",
-          "latency_ms": 0.009199997293762863,
+          "latency_ms": 0.01270000939257443,
           "error": null,
           "retries": 0
         },
         {
           "step": "letter",
           "status": "ok",
-          "latency_ms": 0.018499995348975062,
+          "latency_ms": 0.12719997903332114,
           "error": null,
           "retries": 0
         }
       ],
-      "llm_regenerations": 0
+      "llm_regenerations": 0,
+      "llm_calls": 0,
+      "llm_fallbacks": 0,
+      "llm_input_tokens": 0,
+      "llm_output_tokens": 0,
+      "llm_cost_eur": 0.0
     }
   },
-  "letter": "Subject: your claim CLM-SYN-003\n\nDear policyholder,\n\nSome elements of your file need an additional check before a decision can be made. A claims specialist will review it and may contact you for documents.\n\nContract clauses applied: C-01, C-04.\n\nKind regards,\nClaims department",
+  "letter": "Subject: your claim CLM-SYN-003\n\nDear policyholder,\n\nSome documents in your file do not match each other. Before we can decide, a claims specialist will check the file and may contact you for further information.\n\nContract clauses applied:\n- C-01: collision damage is covered when it happens within your policy dates and matches the event you declared.\n- C-04: when documents in a file do not match each other, a specialist checks the file before any decision. This is a routine check, not an accusation.\n\nKind regards,\nClaims department",
+  "letters": {
+    "en": "Subject: your claim CLM-SYN-003\n\nDear policyholder,\n\nSome documents in your file do not match each other. Before we can decide, a claims specialist will check the file and may contact you for further information.\n\nContract clauses applied:\n- C-01: collision damage is covered when it happens within your policy dates and matches the event you declared.\n- C-04: when documents in a file do not match each other, a specialist checks the file before any decision. This is a routine check, not an accusation.\n\nKind regards,\nClaims department",
+    "fr": "Objet : votre sinistre CLM-SYN-003\n\nMadame, Monsieur,\n\nCertaines pièces de votre dossier ne concordent pas entre elles. Avant toute décision, un spécialiste va vérifier le dossier et pourra vous contacter pour obtenir des précisions.\n\nClauses du contrat appliquées :\n- C-01 : les dommages de collision sont couverts lorsqu'ils surviennent pendant la période de validité de votre contrat et correspondent à l'événement déclaré.\n- C-04 : lorsque des pièces du dossier ne concordent pas entre elles, un spécialiste vérifie le dossier avant toute décision. Il s'agit d'une vérification courante, et non d'une mise en cause.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService sinistres"
+  },
   "evidence_store": {
     "claim_id": "CLM-SYN-003",
     "domain": "auto",
@@ -126,7 +135,7 @@
           "incident_date": "2026-11-25"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06649999704677612
+        "latency_ms": 0.06890000076964498
       },
       {
         "evidence_id": "ev-form-incident-description",
@@ -139,7 +148,7 @@
           "word_count": 8
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06649999704677612
+        "latency_ms": 0.06890000076964498
       },
       {
         "evidence_id": "ev-form-incident-type",
@@ -151,7 +160,7 @@
           "incident_type": "collision"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06649999704677612
+        "latency_ms": 0.06890000076964498
       },
       {
         "evidence_id": "ev-form-declared-amount",
@@ -163,7 +172,7 @@
           "amount_eur": 9800.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06649999704677612
+        "latency_ms": 0.06890000076964498
       },
       {
         "evidence_id": "ev-policy-dates",
@@ -177,7 +186,7 @@
           "effective_to": "2026-12-31"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06649999704677612
+        "latency_ms": 0.06890000076964498
       },
       {
         "evidence_id": "ev-policy-coverage",
@@ -192,7 +201,7 @@
           ]
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06649999704677612
+        "latency_ms": 0.06890000076964498
       },
       {
         "evidence_id": "ev-policy-deductible",
@@ -205,7 +214,7 @@
           "deductible_eur": 750.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06649999704677612
+        "latency_ms": 0.06890000076964498
       },
       {
         "evidence_id": "ev-pdf-estimate-document",
@@ -221,7 +230,7 @@
           "method": "text"
         },
         "extractor": "document_agent",
-        "latency_ms": 0.6551999977091327
+        "latency_ms": 0.9110999817494303
       },
       {
         "evidence_id": "ev-pdf-estimate-amount",
@@ -235,7 +244,7 @@
           "amount_eur": 1850.0
         },
         "extractor": "document_agent",
-        "latency_ms": 0.6551999977091327
+        "latency_ms": 0.9110999817494303
       },
       {
         "evidence_id": "ev-pdf-estimate-date",
@@ -247,7 +256,7 @@
           "estimate_date": "2026-11-18"
         },
         "extractor": "document_agent",
-        "latency_ms": 0.6551999977091327
+        "latency_ms": 0.9110999817494303
       },
       {
         "evidence_id": "ev-pdf-estimate-zone",
@@ -264,7 +273,7 @@
           ]
         },
         "extractor": "document_agent",
-        "latency_ms": 0.6551999977091327
+        "latency_ms": 0.9110999817494303
       },
       {
         "evidence_id": "ev-pdf-estimate-reference",
@@ -276,7 +285,7 @@
           "reference": "DEV-001"
         },
         "extractor": "document_agent",
-        "latency_ms": 0.6551999977091327
+        "latency_ms": 0.9110999817494303
       },
       {
         "evidence_id": "ev-img-damage-left-side-attachment",
@@ -290,7 +299,7 @@
           "analysed": false
         },
         "extractor": "attachment_agent",
-        "latency_ms": 0.023600005079060793
+        "latency_ms": 0.02820001100189984
       },
       {
         "evidence_id": "ev-img-damage-left-side-quality",
@@ -313,7 +322,7 @@
           }
         },
         "extractor": "image_agent",
-        "latency_ms": 105.77729999204166
+        "latency_ms": 158.6572999949567
       },
       {
         "evidence_id": "ev-img-damage-left-side-damage",
@@ -336,7 +345,7 @@
           "file": "damage-left-side.svg"
         },
         "extractor": "image_agent/heuristic",
-        "latency_ms": 105.77729999204166
+        "latency_ms": 158.6572999949567
       },
       {
         "evidence_id": "ev-contract-c-01",
@@ -354,7 +363,7 @@
           "query": "collision Major damage reported after an alleged overnight incident. repair amount deductible The repair estimate is dated 7 day(s) before the declared incident. The declared amount (9800 EUR) is 5.3x the repair estimate (1850 EUR). amount_mismatch estimate_before_incident vague_description duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.41290000081062317
+        "latency_ms": 0.984199985396117
       },
       {
         "evidence_id": "ev-contract-c-02",
@@ -372,7 +381,7 @@
           "query": "collision Major damage reported after an alleged overnight incident. repair amount deductible The repair estimate is dated 7 day(s) before the declared incident. The declared amount (9800 EUR) is 5.3x the repair estimate (1850 EUR). amount_mismatch estimate_before_incident vague_description duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.41290000081062317
+        "latency_ms": 0.984199985396117
       },
       {
         "evidence_id": "ev-contract-c-03",
@@ -390,7 +399,7 @@
           "query": "collision Major damage reported after an alleged overnight incident. repair amount deductible The repair estimate is dated 7 day(s) before the declared incident. The declared amount (9800 EUR) is 5.3x the repair estimate (1850 EUR). amount_mismatch estimate_before_incident vague_description duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.41290000081062317
+        "latency_ms": 0.984199985396117
       },
       {
         "evidence_id": "ev-contract-c-04",
@@ -408,7 +417,7 @@
           "query": "collision Major damage reported after an alleged overnight incident. repair amount deductible The repair estimate is dated 7 day(s) before the declared incident. The declared amount (9800 EUR) is 5.3x the repair estimate (1850 EUR). amount_mismatch estimate_before_incident vague_description duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.41290000081062317
+        "latency_ms": 0.984199985396117
       },
       {
         "evidence_id": "ev-contract-c-05",
@@ -426,7 +435,7 @@
           "query": "collision Major damage reported after an alleged overnight incident. repair amount deductible The repair estimate is dated 7 day(s) before the declared incident. The declared amount (9800 EUR) is 5.3x the repair estimate (1850 EUR). amount_mismatch estimate_before_incident vague_description duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.41290000081062317
+        "latency_ms": 0.984199985396117
       }
     ],
     "fraud": {

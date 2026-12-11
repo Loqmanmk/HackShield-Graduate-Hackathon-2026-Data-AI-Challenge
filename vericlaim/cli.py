@@ -111,6 +111,7 @@ def _payload(result: ClaimResult) -> dict[str, Any]:
     return {
         "decision": result.decision.model_dump(mode="json"),
         "letter": result.letter,
+        "letters": result.letters,
         "evidence_store": result.store.to_contract_json(),
     }
 

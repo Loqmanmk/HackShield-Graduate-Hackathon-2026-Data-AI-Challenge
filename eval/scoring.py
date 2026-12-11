@@ -284,7 +284,8 @@ def robustness_metrics(outcomes: Sequence[CaseOutcome]) -> dict[str, Any]:
     decisions = _decisions(outcomes)
     states = Counter(e.state.value for d in decisions for e in d.errors)
     claims_with = Counter(s.value for d in decisions for s in set(d.error_states))
-    regenerations = sum(d.trace.llm_regenerations for d in decisions if d.trace)
+    traces = [d.trace for d in decisions if d.trace]
+    regenerations = sum(t.llm_regenerations for t in traces)
     rejected = sum(d.status == "rejected" for d in decisions)
     return {
         "decisions_produced": len(decisions),
@@ -294,7 +295,8 @@ def robustness_metrics(outcomes: Sequence[CaseOutcome]) -> dict[str, Any]:
         "input_rejections": claims_with.get(ErrorState.INVALID_INPUT.value, 0),
         "output_schema_errors": rejected + _store_failures(decisions),
         "llm_regenerations": regenerations,
-        "llm_calls": 0,
+        "llm_calls": sum(t.llm_calls for t in traces),
+        "llm_fallbacks": sum(t.llm_fallbacks for t in traces),
     }
 
 
@@ -327,13 +329,19 @@ def latency_metrics(outcomes: Sequence[CaseOutcome]) -> dict[str, Any]:
     }
 
 
-def cost_metrics(outcomes: Sequence[CaseOutcome], eur_per_llm_call: float = 0.0) -> dict[str, Any]:
-    """No paid API is called offline; the formula is ready for the optional LLM layer."""
-    calls = robustness_metrics(outcomes)["llm_calls"]
+def cost_metrics(outcomes: Sequence[CaseOutcome]) -> dict[str, Any]:
+    """Token cost recorded per claim in the trace (0 offline); local CPU/GPU time not priced."""
+    traces = [d.trace for d in _decisions(outcomes) if d.trace]
+    calls = sum(t.llm_calls for t in traces)
+    total = sum(t.llm_cost_eur for t in traces)
     return {
         "llm_calls_per_claim": rate(calls, len(outcomes)),
-        "eur_per_claim": calls * eur_per_llm_call / len(outcomes) if outcomes else None,
-        "formula": "llm_calls * eur_per_llm_call / claims (local CPU time not priced)",
+        "llm_tokens": {
+            "input": sum(t.llm_input_tokens for t in traces),
+            "output": sum(t.llm_output_tokens for t in traces),
+        },
+        "eur_per_claim": total / len(outcomes) if outcomes else None,
+        "formula": "sum over claims of tokens x model price (config), / claims",
     }
 
 

@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from datetime import date
-from typing import Any, Generic, Protocol, TypeVar
+from typing import Any, Generic, Literal, Protocol, TypeVar
 
 from pydantic import BaseModel, ConfigDict
 
@@ -91,6 +91,8 @@ class FieldMatch(BaseModel, Generic[ValueT]):
 
     value: ValueT
     label: str
+    source: Literal["rule", "llm"] = "rule"
+    """'llm': the line was located by the LLM extractor (the value is still parsed by rules)."""
 
 
 class EstimateFields(BaseModel):
@@ -207,6 +209,15 @@ def _parse_reference(value: str) -> str | None:
     return hit.group(0) if hit else None
 
 
+FIELD_PARSERS: dict[str, Callable[[str], Any]] = {
+    "amount": _parse_amount,
+    "date": _parse_date,
+    "zone": _parse_text,
+    "reference": _parse_reference,
+}
+"""The rule parsers, shared with the LLM extractor: an LLM only locates text, never parses it."""
+
+
 # ---------------------------------------------------------------------- agent
 
 
@@ -316,6 +327,7 @@ class DocumentAgent(BaseAgent[ClaimContext]):
                     f"{name}#{fields.estimate_date.label}",
                     f"Repair estimate is dated {iso}.",
                     {"estimate_date": iso},
+                    source=fields.estimate_date.source,
                 )
             )
         if fields.zone is not None:
@@ -326,6 +338,7 @@ class DocumentAgent(BaseAgent[ClaimContext]):
                     f"{name}#{fields.zone.label}",
                     f"Repair estimate lists the damaged zone: {zone}.",
                     {"zone": zone, "zone_tags": zone_tags(zone)},
+                    source=fields.zone.source,
                 )
             )
         if fields.reference is not None:
@@ -336,6 +349,7 @@ class DocumentAgent(BaseAgent[ClaimContext]):
                     f"{name}#{fields.reference.label}",
                     f"Repair estimate reference is {reference}.",
                     {"reference": reference},
+                    source=fields.reference.source,
                 )
             )
         return evidences
@@ -356,6 +370,7 @@ class DocumentAgent(BaseAgent[ClaimContext]):
             f"Repair estimate total is {format_eur(amount.value)} {currency or '(no currency)'}.",
             attributes,
             settings.doc_confidence_labelled if currency else settings.doc_confidence_no_currency,
+            source=amount.source,
         )
 
     def _field_evidence(
@@ -365,13 +380,26 @@ class DocumentAgent(BaseAgent[ClaimContext]):
         claim: str,
         attributes: dict[str, Any],
         confidence: float | None = None,
+        source: str = "rule",
     ) -> Evidence:
-        """A value read next to an explicit label in the document."""
+        """A value read next to an explicit label, or on a line the LLM located (lower
+        confidence, its own extractor name, so the decision shows where it came from)."""
+        default = self._settings.doc_confidence_labelled if confidence is None else confidence
+        if source == "llm":
+            return Evidence(
+                evidence_id=evidence_id,
+                source_type="pdf",
+                source_ref=source_ref,
+                claim=claim,
+                confidence=min(default, self._settings.doc_confidence_llm),
+                attributes={**attributes, "located_by": "llm"},
+                extractor=f"{self.name}/llm",
+            )
         return Evidence(
             evidence_id=evidence_id,
             source_type="pdf",
             source_ref=source_ref,
             claim=claim,
-            confidence=self._settings.doc_confidence_labelled if confidence is None else confidence,
+            confidence=default,
             attributes=attributes,
         )

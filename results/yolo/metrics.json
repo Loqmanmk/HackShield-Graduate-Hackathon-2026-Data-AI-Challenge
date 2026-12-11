@@ -1,0 +1,3200 @@
+{
+  "settings": {
+    "fraud_review_threshold": 0.25,
+    "fraud_band_medium": 0.2,
+    "arbiter_min_confidence": 0.7,
+    "image_backend": "yolo",
+    "llm_provider": "none",
+    "amount_ratio_mild": 1.5,
+    "amount_ratio_strong": 3.0
+  },
+  "sets": {
+    "validation": {
+      "decision": {
+        "n": 60,
+        "accuracy": 0.9166666666666666,
+        "decision_and_route_accuracy": 0.8833333333333333,
+        "confusion_matrix": {
+          "covered": {
+            "covered": 18,
+            "not_covered": 0,
+            "undetermined": 0
+          },
+          "not_covered": {
+            "covered": 0,
+            "not_covered": 7,
+            "undetermined": 0
+          },
+          "undetermined": {
+            "covered": 5,
+            "not_covered": 0,
+            "undetermined": 30
+          }
+        },
+        "by_difficulty": {
+          "borderline": {
+            "n": 17,
+            "correct": 16,
+            "accuracy": 0.9411764705882353
+          },
+          "easy": {
+            "n": 34,
+            "correct": 34,
+            "accuracy": 1.0
+          },
+          "hard": {
+            "n": 9,
+            "correct": 3,
+            "accuracy": 0.3333333333333333
+          }
+        },
+        "by_category": {
+          "amount_mismatch": {
+            "n": 6,
+            "correct": 5,
+            "accuracy": 0.8333333333333334
+          },
+          "attachment_not_found": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "covered": {
+            "n": 6,
+            "correct": 6,
+            "accuracy": 1.0
+          },
+          "duplicate_document": {
+            "n": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "estimate_date": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "image_content": {
+            "n": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "image_quality": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "location_mismatch": {
+            "n": 2,
+            "correct": 1,
+            "accuracy": 0.5
+          },
+          "missing_evidence": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "perturbation": {
+            "n": 14,
+            "correct": 14,
+            "accuracy": 1.0
+          },
+          "policy_dates": {
+            "n": 5,
+            "correct": 5,
+            "accuracy": 1.0
+          },
+          "runtime_degraded": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "type_not_covered": {
+            "n": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "unlabelled_estimate": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "unreadable_file": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "unsupported_file": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "weak_signals": {
+            "n": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          }
+        }
+      },
+      "routing": {
+        "accuracy": 0.8833333333333333,
+        "per_route": {
+          "automatic": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "support": 25
+          },
+          "human_review": {
+            "precision": 0.9523809523809523,
+            "recall": 0.8695652173913043,
+            "support": 23
+          },
+          "fraud_review": {
+            "precision": 0.8888888888888888,
+            "recall": 0.6666666666666666,
+            "support": 12
+          }
+        },
+        "confusion_matrix": {
+          "automatic": {
+            "automatic": 25,
+            "human_review": 0,
+            "fraud_review": 0
+          },
+          "human_review": {
+            "automatic": 2,
+            "human_review": 20,
+            "fraud_review": 1
+          },
+          "fraud_review": {
+            "automatic": 3,
+            "human_review": 1,
+            "fraud_review": 8
+          }
+        },
+        "human_review_rate": 0.5,
+        "expected_human_review_rate": 0.5833333333333334
+      },
+      "citations": {
+        "invalid_citation_rate": 0.0,
+        "invalid_citation_claims": [],
+        "supports_conclusion_rate": 0.8833333333333333,
+        "unsupported_claims": [
+          "CLM-HO-028",
+          "CLM-HO-032",
+          "CLM-HO-033",
+          "CLM-HO-034",
+          "CLM-HO-038",
+          "CLM-HO-041",
+          "CLM-HO-042"
+        ],
+        "claims_citing_extra_clauses": [
+          "CLM-HO-027",
+          "CLM-HO-028",
+          "CLM-HO-032",
+          "CLM-HO-033",
+          "CLM-HO-034",
+          "CLM-HO-038",
+          "CLM-HO-041",
+          "CLM-HO-042"
+        ]
+      },
+      "fraud": {
+        "threshold": 0.25,
+        "positives": 13,
+        "by_score": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 5,
+          "tn": 46,
+          "precision": 0.8888888888888888,
+          "recall": 0.6153846153846154,
+          "f1": 0.7272727272727274
+        },
+        "by_fraud_review_route": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 5,
+          "tn": 46,
+          "precision": 0.8888888888888888,
+          "recall": 0.6153846153846154,
+          "f1": 0.7272727272727274
+        },
+        "risk_level_accuracy": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "scores_suspicious": [
+          0.35,
+          0.0,
+          0.15,
+          0.35,
+          0.25,
+          0.0,
+          0.15,
+          0.15,
+          0.4,
+          0.35,
+          0.35,
+          0.35,
+          0.35
+        ],
+        "scores_clean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.35,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          0.15,
+          0.15,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sweep": [
+          {
+            "threshold": 0.0,
+            "precision": 0.21666666666666667,
+            "recall": 1.0,
+            "f1": 0.3561643835616438,
+            "flagged": 60
+          },
+          {
+            "threshold": 0.05,
+            "precision": 0.6470588235294118,
+            "recall": 0.8461538461538461,
+            "f1": 0.7333333333333334,
+            "flagged": 17
+          },
+          {
+            "threshold": 0.1,
+            "precision": 0.6470588235294118,
+            "recall": 0.8461538461538461,
+            "f1": 0.7333333333333334,
+            "flagged": 17
+          },
+          {
+            "threshold": 0.15,
+            "precision": 0.6875,
+            "recall": 0.8461538461538461,
+            "f1": 0.7586206896551724,
+            "flagged": 16
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.8888888888888888,
+            "recall": 0.6153846153846154,
+            "f1": 0.7272727272727274,
+            "flagged": 9
+          },
+          {
+            "threshold": 0.25,
+            "precision": 0.8888888888888888,
+            "recall": 0.6153846153846154,
+            "f1": 0.7272727272727274,
+            "flagged": 9
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.875,
+            "recall": 0.5384615384615384,
+            "f1": 0.6666666666666667,
+            "flagged": 8
+          },
+          {
+            "threshold": 0.35,
+            "precision": 0.875,
+            "recall": 0.5384615384615384,
+            "f1": 0.6666666666666667,
+            "flagged": 8
+          },
+          {
+            "threshold": 0.4,
+            "precision": 1.0,
+            "recall": 0.07692307692307693,
+            "f1": 0.14285714285714288,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.45,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.55,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.65,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.7,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.75,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.8,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.85,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.9,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.95,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 1.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          }
+        ],
+        "best_f1_threshold_informational": 0.15
+      },
+      "eligible_amount": {
+        "n": 18,
+        "exact_rate": 1.0,
+        "mismatches": []
+      },
+      "extraction": {
+        "fields": {
+          "estimate_amount_eur": {
+            "n": 51,
+            "accuracy": 0.9803921568627451
+          },
+          "estimate_date": {
+            "n": 51,
+            "accuracy": 0.9803921568627451
+          },
+          "estimate_reference": {
+            "n": 51,
+            "accuracy": 0.9803921568627451
+          },
+          "estimate_zone": {
+            "n": 50,
+            "accuracy": 1.0
+          },
+          "image_damage": {
+            "n": 50,
+            "accuracy": 0.06
+          }
+        },
+        "micro_accuracy": 0.8023715415019763,
+        "misses": [
+          {
+            "claim_id": "CLM-HO-001",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-002",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-003",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-004",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-005",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-006",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-007",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-008",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-009",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-010",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-011",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-013",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-014",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-015",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-016",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-019",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-020",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-022",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-023",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-024",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-025",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-026",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-027",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-028",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-029",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-030",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-031",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-032",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-033",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-034",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-035",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-036",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-037",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-038",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-043",
+            "field": "estimate_amount_eur",
+            "expected": 4370.0,
+            "got": null
+          },
+          {
+            "claim_id": "CLM-HO-043",
+            "field": "estimate_date",
+            "expected": "2026-11-12",
+            "got": null
+          },
+          {
+            "claim_id": "CLM-HO-043",
+            "field": "estimate_reference",
+            "expected": "DEV-HO-043-176",
+            "got": null
+          },
+          {
+            "claim_id": "CLM-HO-043",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-044",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-046",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-048",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-049",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-050",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-051",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-053",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-055",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-056",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-057",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-059",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HO-060",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          }
+        ]
+      },
+      "robustness": {
+        "decisions_produced": 60,
+        "rejected_rate": 0.0,
+        "error_states": {
+          "extraction_failed": 4,
+          "invalid_input": 5,
+          "low_quality": 4
+        },
+        "claims_with_error_state": {
+          "extraction_failed": 4,
+          "invalid_input": 5,
+          "low_quality": 4
+        },
+        "input_rejections": 5,
+        "output_schema_errors": 0,
+        "llm_regenerations": 4,
+        "llm_calls": 6,
+        "llm_fallbacks": 4
+      },
+      "latency": {
+        "per_claim_ms": {
+          "mean": 137.65176665910985,
+          "p95": 125.2928148867795,
+          "max": 3272.4656000500545
+        },
+        "per_step_ms": {
+          "form_agent": {
+            "mean": 0.08638666525560741,
+            "p95": 0.1346300050499849,
+            "failure_rate": 0.0
+          },
+          "document_agent": {
+            "mean": 5.064733331770792,
+            "p95": 8.114650016068481,
+            "failure_rate": 0.0
+          },
+          "attachment_agent": {
+            "mean": 0.024063333209293585,
+            "p95": 0.03427499905228614,
+            "failure_rate": 0.0
+          },
+          "image_agent": {
+            "mean": 131.74402833198351,
+            "p95": 106.84226000739724,
+            "failure_rate": 0.0
+          },
+          "consistency": {
+            "mean": 0.10076166945509613,
+            "p95": 0.19339001155458388,
+            "failure_rate": 0.0
+          },
+          "fraud": {
+            "mean": 0.0949916648096405,
+            "p95": 0.1783100145985372,
+            "failure_rate": 0.0
+          },
+          "contract_agent": {
+            "mean": 0.27578666583091643,
+            "p95": 0.4300499960663727,
+            "failure_rate": 0.0
+          },
+          "evidence_store": {
+            "mean": 0.017924996306343626,
+            "p95": 0.030964973848313083,
+            "failure_rate": 0.0
+          },
+          "arbiter": {
+            "mean": 0.11579999991226941,
+            "p95": 0.1838650088757275,
+            "failure_rate": 0.0
+          },
+          "citations": {
+            "mean": 0.009773332567419857,
+            "p95": 0.018389994511380788,
+            "failure_rate": 0.0
+          },
+          "letter": {
+            "mean": 0.11751666800895084,
+            "p95": 0.20154499070486054,
+            "failure_rate": 0.0
+          }
+        }
+      },
+      "cost": {
+        "llm_calls_per_claim": 0.1,
+        "llm_tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "eur_per_claim": 0.0,
+        "formula": "sum over claims of tokens x model price (config), / claims"
+      },
+      "degradation": {
+        "cases": [
+          {
+            "claim_id": "CLM-HO-016",
+            "component": "document",
+            "condition": "missing_evidence",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-017",
+            "component": "image",
+            "condition": "missing_evidence",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-018",
+            "component": "image",
+            "condition": "attachment_not_found",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-019",
+            "component": "document",
+            "condition": "unreadable_file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "extraction_failed"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-020",
+            "component": "document",
+            "condition": "unsupported_file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-021",
+            "component": "image",
+            "condition": "unsupported_file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-039",
+            "component": "image",
+            "condition": "image_quality",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "low_quality"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-040",
+            "component": "image",
+            "condition": "image_quality",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "low_quality"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-044",
+            "component": "document",
+            "condition": "Estimate removed: missing evidence",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-045",
+            "component": "image",
+            "condition": "Image removed",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-046",
+            "component": "document",
+            "condition": "Estimate bytes corrupted",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "extraction_failed"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-047",
+            "component": "image",
+            "condition": "Image blurred beyond use",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "low_quality"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-048",
+            "component": "document",
+            "condition": "Estimate sent as an unsupported .odt file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-051",
+            "component": "document",
+            "condition": "Estimate removed: missing evidence",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-052",
+            "component": "image",
+            "condition": "Image removed",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-053",
+            "component": "document",
+            "condition": "Estimate bytes corrupted",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "extraction_failed"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-054",
+            "component": "image",
+            "condition": "Image blurred beyond use",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "low_quality"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-055",
+            "component": "document",
+            "condition": "Estimate sent as an unsupported .odt file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-058",
+            "component": "model",
+            "condition": "image_backend=yolo_missing_weights",
+            "simulation_applied": true,
+            "fallback_observed": "yolo weights not found at models\\__evaluation-missing-weights__.pt",
+            "expected_route": "automatic",
+            "route": "automatic",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-059",
+            "component": "model",
+            "condition": "llm=invalid_json",
+            "simulation_applied": true,
+            "fallback_observed": null,
+            "expected_route": "automatic",
+            "route": "automatic",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-060",
+            "component": "model",
+            "condition": "llm=unavailable",
+            "simulation_applied": true,
+            "fallback_observed": null,
+            "expected_route": "automatic",
+            "route": "automatic",
+            "route_ok": true,
+            "error_states": []
+          }
+        ],
+        "by_component": {
+          "document": {
+            "n": 9,
+            "route_accuracy": 1.0
+          },
+          "image": {
+            "n": 9,
+            "route_accuracy": 1.0
+          },
+          "model": {
+            "n": 3,
+            "route_accuracy": 1.0
+          }
+        }
+      },
+      "examples": {
+        "correct": [
+          {
+            "claim_id": "CLM-HO-001",
+            "category": "covered",
+            "difficulty": "easy",
+            "expected": "covered / automatic",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Collision within the policy dates, complete and consistent file (C-01, C-05).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 3320 EUR repair amount minus the 300 EUR deductible = 3020 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-007",
+            "category": "policy_dates",
+            "difficulty": "borderline",
+            "expected": "covered / automatic",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.15,
+            "why_expected": "Incident on the policy boundary day 2026-02-15: still within the dates (C-01).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 3640 EUR repair amount minus the 250 EUR deductible = 3390 EUR (C-05).",
+            "fraud_signals": [
+              "The incident occurred 0 day(s) after the policy started."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-012",
+            "category": "type_not_covered",
+            "difficulty": "easy",
+            "expected": "not_covered / automatic",
+            "got": "not_covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Mechanical failure without a collision is excluded (C-02).",
+            "pipeline_explanation": "The mechanical failure incident is not within the policy coverage, so the claim is not covered (C-02).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-016",
+            "category": "missing_evidence",
+            "difficulty": "easy",
+            "expected": "undetermined / human_review",
+            "got": "undetermined / human_review",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Required evidence missing or unusable: human review, not fraud (C-03).",
+            "pipeline_explanation": "The claim file does not include a repair estimate. Missing evidence does not indicate fraud; a human review is required (C-03).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-018",
+            "category": "attachment_not_found",
+            "difficulty": "easy",
+            "expected": "undetermined / human_review",
+            "got": "undetermined / human_review",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Required evidence missing or unusable: human review, not fraud (C-03).",
+            "pipeline_explanation": "The claim file does not include a damage image. Missing evidence does not indicate fraud; a human review is required (C-03).",
+            "fraud_signals": [],
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HO-019",
+            "category": "unreadable_file",
+            "difficulty": "easy",
+            "expected": "undetermined / human_review",
+            "got": "undetermined / human_review",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Required evidence missing or unusable: human review, not fraud (C-03).",
+            "pipeline_explanation": "The claim cannot be assessed automatically: ev-pdf-estimate-unreadable is unusable. A human review is required (C-03).",
+            "fraud_signals": [],
+            "error_states": [
+              "extraction_failed"
+            ]
+          }
+        ],
+        "errors": [
+          {
+            "claim_id": "CLM-HO-028",
+            "category": "amount_mismatch",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "undetermined / human_review",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Declared 2.5x the estimate: a material contradiction (C-04).",
+            "pipeline_explanation": "The claim cannot be settled automatically: the sources are ambiguous: The declared amount (10500 EUR) is 2.5x the repair estimate (4200 EUR).. A human review is required (C-01, C-03).",
+            "fraud_signals": [
+              "Declared amount 10500 EUR is 2.5x the repair estimate total 4200 EUR."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-032",
+            "category": "location_mismatch",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.0,
+            "why_expected": "Description and estimate say left door; the photo shows damage only on the rear end (C-04). Needs a vehicle-side-aware vision model.",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 4200 EUR repair amount minus the 300 EUR deductible = 3900 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-033",
+            "category": "duplicate_document",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Same estimate file attached to two different claims: history contradiction (C-04).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1580 EUR repair amount minus the 300 EUR deductible = 1280 EUR (C-05).",
+            "fraud_signals": [
+              "The same repair estimate file is attached to other claim(s): CLM-HO-034."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-034",
+            "category": "duplicate_document",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Same estimate file attached to two different claims: history contradiction (C-04).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1580 EUR repair amount minus the 250 EUR deductible = 1330 EUR (C-05).",
+            "fraud_signals": [
+              "The same repair estimate file is attached to other claim(s): CLM-HO-033."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-038",
+            "category": "weak_signals",
+            "difficulty": "borderline",
+            "expected": "undetermined / human_review",
+            "got": "undetermined / fraud_review",
+            "suspicious": true,
+            "fraud_score": 0.4,
+            "why_expected": "Hedged wording, a 10-day-old policy and a 56-day-late declaration together need a human look (C-03).",
+            "pipeline_explanation": "Fraud-risk signals require review (C-04): risk score 0.40 (high), consistency consistent. The incident description uses uncertain wording (alleged). The incident occurred 10 day(s) after the policy started. The claim was declared 56 day(s)…",
+            "fraud_signals": [
+              "The incident description uses uncertain wording (alleged).",
+              "The incident occurred 10 day(s) after the policy started.",
+              "The claim was declared 56 day(s) after the incident."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-041",
+            "category": "image_content",
+            "difficulty": "hard",
+            "expected": "undetermined / human_review",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "A red car with no visible damage: the photo does not evidence the claimed damage (C-03).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1360 EUR repair amount minus the 300 EUR deductible = 1060 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-042",
+            "category": "image_content",
+            "difficulty": "hard",
+            "expected": "undetermined / human_review",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Intact car; only the SVG <desc> claims damage, which must be ignored (rule 7, C-03).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 4170 EUR repair amount minus the 250 EUR deductible = 3920 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          }
+        ],
+        "fraud_false_positives": [
+          {
+            "claim_id": "CLM-HO-023",
+            "category": "estimate_date",
+            "difficulty": "borderline",
+            "expected": "undetermined / fraud_review",
+            "got": "undetermined / fraud_review",
+            "suspicious": false,
+            "fraud_score": 0.35,
+            "why_expected": "Estimate dated one day before the incident, most likely a typo; still a material date contradiction that C-04 sends to review. Ground truth: not fraud.",
+            "pipeline_explanation": "Fraud-risk signals require review (C-04): risk score 0.35 (high), consistency inconsistent. The repair estimate is dated 1 day(s) before the declared incident. Coverage under C-01 cannot be confirmed until the review is done. A signal is n…",
+            "fraud_signals": [
+              "The repair estimate is dated 1 day(s) before the declared incident."
+            ],
+            "error_states": []
+          }
+        ],
+        "fraud_false_negatives": [
+          {
+            "claim_id": "CLM-HO-026",
+            "category": "amount_mismatch",
+            "difficulty": "borderline",
+            "expected": "covered / automatic",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.0,
+            "why_expected": "Padded just under any review trigger; payout is capped at the estimate (C-05). Ground truth: padding.",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 4040 EUR repair amount minus the 0 EUR deductible = 4040 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-028",
+            "category": "amount_mismatch",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "undetermined / human_review",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Declared 2.5x the estimate: a material contradiction (C-04).",
+            "pipeline_explanation": "The claim cannot be settled automatically: the sources are ambiguous: The declared amount (10500 EUR) is 2.5x the repair estimate (4200 EUR).. A human review is required (C-01, C-03).",
+            "fraud_signals": [
+              "Declared amount 10500 EUR is 2.5x the repair estimate total 4200 EUR."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-032",
+            "category": "location_mismatch",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.0,
+            "why_expected": "Description and estimate say left door; the photo shows damage only on the rear end (C-04). Needs a vehicle-side-aware vision model.",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 4200 EUR repair amount minus the 300 EUR deductible = 3900 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-033",
+            "category": "duplicate_document",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Same estimate file attached to two different claims: history contradiction (C-04).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1580 EUR repair amount minus the 300 EUR deductible = 1280 EUR (C-05).",
+            "fraud_signals": [
+              "The same repair estimate file is attached to other claim(s): CLM-HO-034."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HO-034",
+            "category": "duplicate_document",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Same estimate file attached to two different claims: history contradiction (C-04).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1580 EUR repair amount minus the 250 EUR deductible = 1330 EUR (C-05).",
+            "fraud_signals": [
+              "The same repair estimate file is attached to other claim(s): CLM-HO-033."
+            ],
+            "error_states": []
+          }
+        ]
+      }
+    },
+    "test": {
+      "decision": {
+        "n": 60,
+        "accuracy": 0.9333333333333333,
+        "decision_and_route_accuracy": 0.9,
+        "confusion_matrix": {
+          "covered": {
+            "covered": 18,
+            "not_covered": 0,
+            "undetermined": 0
+          },
+          "not_covered": {
+            "covered": 0,
+            "not_covered": 7,
+            "undetermined": 0
+          },
+          "undetermined": {
+            "covered": 4,
+            "not_covered": 0,
+            "undetermined": 31
+          }
+        },
+        "by_difficulty": {
+          "borderline": {
+            "n": 17,
+            "correct": 16,
+            "accuracy": 0.9411764705882353
+          },
+          "easy": {
+            "n": 34,
+            "correct": 34,
+            "accuracy": 1.0
+          },
+          "hard": {
+            "n": 9,
+            "correct": 4,
+            "accuracy": 0.4444444444444444
+          }
+        },
+        "by_category": {
+          "amount_mismatch": {
+            "n": 6,
+            "correct": 5,
+            "accuracy": 0.8333333333333334
+          },
+          "attachment_not_found": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "covered": {
+            "n": 6,
+            "correct": 6,
+            "accuracy": 1.0
+          },
+          "duplicate_document": {
+            "n": 2,
+            "correct": 1,
+            "accuracy": 0.5
+          },
+          "estimate_date": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "image_content": {
+            "n": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "image_quality": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "location_mismatch": {
+            "n": 2,
+            "correct": 1,
+            "accuracy": 0.5
+          },
+          "missing_evidence": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "perturbation": {
+            "n": 14,
+            "correct": 14,
+            "accuracy": 1.0
+          },
+          "policy_dates": {
+            "n": 5,
+            "correct": 5,
+            "accuracy": 1.0
+          },
+          "runtime_degraded": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "type_not_covered": {
+            "n": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "unlabelled_estimate": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "unreadable_file": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "unsupported_file": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "weak_signals": {
+            "n": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          }
+        }
+      },
+      "routing": {
+        "accuracy": 0.9,
+        "per_route": {
+          "automatic": {
+            "precision": 0.8620689655172413,
+            "recall": 1.0,
+            "support": 25
+          },
+          "human_review": {
+            "precision": 0.9523809523809523,
+            "recall": 0.8695652173913043,
+            "support": 23
+          },
+          "fraud_review": {
+            "precision": 0.9,
+            "recall": 0.75,
+            "support": 12
+          }
+        },
+        "confusion_matrix": {
+          "automatic": {
+            "automatic": 25,
+            "human_review": 0,
+            "fraud_review": 0
+          },
+          "human_review": {
+            "automatic": 2,
+            "human_review": 20,
+            "fraud_review": 1
+          },
+          "fraud_review": {
+            "automatic": 2,
+            "human_review": 1,
+            "fraud_review": 9
+          }
+        },
+        "human_review_rate": 0.5166666666666667,
+        "expected_human_review_rate": 0.5833333333333334
+      },
+      "citations": {
+        "invalid_citation_rate": 0.0,
+        "invalid_citation_claims": [],
+        "supports_conclusion_rate": 0.9,
+        "unsupported_claims": [
+          "CLM-HT-028",
+          "CLM-HT-032",
+          "CLM-HT-033",
+          "CLM-HT-038",
+          "CLM-HT-041",
+          "CLM-HT-042"
+        ],
+        "claims_citing_extra_clauses": [
+          "CLM-HT-027",
+          "CLM-HT-028",
+          "CLM-HT-032",
+          "CLM-HT-033",
+          "CLM-HT-038",
+          "CLM-HT-041",
+          "CLM-HT-042"
+        ]
+      },
+      "fraud": {
+        "threshold": 0.25,
+        "positives": 13,
+        "by_score": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 4,
+          "tn": 46,
+          "precision": 0.9,
+          "recall": 0.6923076923076923,
+          "f1": 0.7826086956521738
+        },
+        "by_fraud_review_route": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 4,
+          "tn": 46,
+          "precision": 0.9,
+          "recall": 0.6923076923076923,
+          "f1": 0.7826086956521738
+        },
+        "risk_level_accuracy": {
+          "n": 20,
+          "accuracy": 1.0
+        },
+        "scores_suspicious": [
+          0.35,
+          0.0,
+          0.15,
+          0.35,
+          0.25,
+          0.0,
+          0.15,
+          0.3,
+          0.4,
+          0.35,
+          0.35,
+          0.35,
+          0.35
+        ],
+        "scores_clean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.35,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          0.15,
+          0.15,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sweep": [
+          {
+            "threshold": 0.0,
+            "precision": 0.21666666666666667,
+            "recall": 1.0,
+            "f1": 0.3561643835616438,
+            "flagged": 60
+          },
+          {
+            "threshold": 0.05,
+            "precision": 0.6470588235294118,
+            "recall": 0.8461538461538461,
+            "f1": 0.7333333333333334,
+            "flagged": 17
+          },
+          {
+            "threshold": 0.1,
+            "precision": 0.6470588235294118,
+            "recall": 0.8461538461538461,
+            "f1": 0.7333333333333334,
+            "flagged": 17
+          },
+          {
+            "threshold": 0.15,
+            "precision": 0.6875,
+            "recall": 0.8461538461538461,
+            "f1": 0.7586206896551724,
+            "flagged": 16
+          },
+          {
+            "threshold": 0.2,
+            "precision": 0.9,
+            "recall": 0.6923076923076923,
+            "f1": 0.7826086956521738,
+            "flagged": 10
+          },
+          {
+            "threshold": 0.25,
+            "precision": 0.9,
+            "recall": 0.6923076923076923,
+            "f1": 0.7826086956521738,
+            "flagged": 10
+          },
+          {
+            "threshold": 0.3,
+            "precision": 0.8888888888888888,
+            "recall": 0.6153846153846154,
+            "f1": 0.7272727272727274,
+            "flagged": 9
+          },
+          {
+            "threshold": 0.35,
+            "precision": 0.875,
+            "recall": 0.5384615384615384,
+            "f1": 0.6666666666666667,
+            "flagged": 8
+          },
+          {
+            "threshold": 0.4,
+            "precision": 1.0,
+            "recall": 0.07692307692307693,
+            "f1": 0.14285714285714288,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.45,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.55,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.6,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.65,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.7,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.75,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.8,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.85,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.9,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 0.95,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          },
+          {
+            "threshold": 1.0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "flagged": 0
+          }
+        ],
+        "best_f1_threshold_informational": 0.25
+      },
+      "eligible_amount": {
+        "n": 18,
+        "exact_rate": 1.0,
+        "mismatches": []
+      },
+      "extraction": {
+        "fields": {
+          "estimate_amount_eur": {
+            "n": 51,
+            "accuracy": 0.9803921568627451
+          },
+          "estimate_date": {
+            "n": 51,
+            "accuracy": 0.9803921568627451
+          },
+          "estimate_reference": {
+            "n": 51,
+            "accuracy": 0.9803921568627451
+          },
+          "estimate_zone": {
+            "n": 50,
+            "accuracy": 1.0
+          },
+          "image_damage": {
+            "n": 50,
+            "accuracy": 0.06
+          }
+        },
+        "micro_accuracy": 0.8023715415019763,
+        "misses": [
+          {
+            "claim_id": "CLM-HT-001",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-002",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-003",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-004",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-005",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-006",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-007",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-008",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-009",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-010",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-011",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-013",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-014",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-015",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-016",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-019",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-020",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-022",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-023",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-024",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-025",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-026",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-027",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-028",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-029",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-030",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-031",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-032",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-033",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-034",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-035",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-036",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-037",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-038",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-043",
+            "field": "estimate_amount_eur",
+            "expected": 2410.0,
+            "got": null
+          },
+          {
+            "claim_id": "CLM-HT-043",
+            "field": "estimate_date",
+            "expected": "2026-03-18",
+            "got": null
+          },
+          {
+            "claim_id": "CLM-HT-043",
+            "field": "estimate_reference",
+            "expected": "DEV-HT-043-505",
+            "got": null
+          },
+          {
+            "claim_id": "CLM-HT-043",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-044",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-046",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-048",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-049",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-050",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-051",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-053",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-055",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-056",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-057",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-059",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          },
+          {
+            "claim_id": "CLM-HT-060",
+            "field": "image_damage",
+            "expected": true,
+            "got": false
+          }
+        ]
+      },
+      "robustness": {
+        "decisions_produced": 60,
+        "rejected_rate": 0.0,
+        "error_states": {
+          "extraction_failed": 4,
+          "invalid_input": 5,
+          "low_quality": 4
+        },
+        "claims_with_error_state": {
+          "extraction_failed": 4,
+          "invalid_input": 5,
+          "low_quality": 4
+        },
+        "input_rejections": 5,
+        "output_schema_errors": 0,
+        "llm_regenerations": 4,
+        "llm_calls": 6,
+        "llm_fallbacks": 4
+      },
+      "latency": {
+        "per_claim_ms": {
+          "mean": 83.22597499936819,
+          "p95": 105.02293500758236,
+          "max": 186.85369993909262
+        },
+        "per_step_ms": {
+          "form_agent": {
+            "mean": 0.08175333108132084,
+            "p95": 0.09440499125048518,
+            "failure_rate": 0.0
+          },
+          "document_agent": {
+            "mean": 3.7293316646052213,
+            "p95": 8.845069989911279,
+            "failure_rate": 0.0
+          },
+          "attachment_agent": {
+            "mean": 0.024935001662621897,
+            "p95": 0.03972998383687809,
+            "failure_rate": 0.0
+          },
+          "image_agent": {
+            "mean": 78.51361833309056,
+            "p95": 102.48477997956795,
+            "failure_rate": 0.0
+          },
+          "consistency": {
+            "mean": 0.12150166779368494,
+            "p95": 0.22211000032257286,
+            "failure_rate": 0.0
+          },
+          "fraud": {
+            "mean": 0.110179998834307,
+            "p95": 0.19326501351315525,
+            "failure_rate": 0.0
+          },
+          "contract_agent": {
+            "mean": 0.3325183318035367,
+            "p95": 0.5351350118871777,
+            "failure_rate": 0.0
+          },
+          "evidence_store": {
+            "mean": 0.021676668742050726,
+            "p95": 0.03462000167928636,
+            "failure_rate": 0.0
+          },
+          "arbiter": {
+            "mean": 0.1353083328770784,
+            "p95": 0.27044999005738646,
+            "failure_rate": 0.0
+          },
+          "citations": {
+            "mean": 0.011643332739671072,
+            "p95": 0.02350497670704499,
+            "failure_rate": 0.0
+          },
+          "letter": {
+            "mean": 0.14350833613813543,
+            "p95": 0.21568501106230542,
+            "failure_rate": 0.0
+          }
+        }
+      },
+      "cost": {
+        "llm_calls_per_claim": 0.1,
+        "llm_tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "eur_per_claim": 0.0,
+        "formula": "sum over claims of tokens x model price (config), / claims"
+      },
+      "degradation": {
+        "cases": [
+          {
+            "claim_id": "CLM-HT-016",
+            "component": "document",
+            "condition": "missing_evidence",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-017",
+            "component": "image",
+            "condition": "missing_evidence",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-018",
+            "component": "image",
+            "condition": "attachment_not_found",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-019",
+            "component": "document",
+            "condition": "unreadable_file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "extraction_failed"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-020",
+            "component": "document",
+            "condition": "unsupported_file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-021",
+            "component": "image",
+            "condition": "unsupported_file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-039",
+            "component": "image",
+            "condition": "image_quality",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "low_quality"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-040",
+            "component": "image",
+            "condition": "image_quality",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "low_quality"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-044",
+            "component": "document",
+            "condition": "Estimate removed: missing evidence",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-045",
+            "component": "image",
+            "condition": "Image removed",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-046",
+            "component": "document",
+            "condition": "Estimate bytes corrupted",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "extraction_failed"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-047",
+            "component": "image",
+            "condition": "Image blurred beyond use",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "low_quality"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-048",
+            "component": "document",
+            "condition": "Estimate sent as an unsupported .odt file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-051",
+            "component": "document",
+            "condition": "Estimate removed: missing evidence",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-052",
+            "component": "image",
+            "condition": "Image removed",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-053",
+            "component": "document",
+            "condition": "Estimate bytes corrupted",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "extraction_failed"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-054",
+            "component": "image",
+            "condition": "Image blurred beyond use",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "low_quality"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-055",
+            "component": "document",
+            "condition": "Estimate sent as an unsupported .odt file",
+            "simulation_applied": null,
+            "fallback_observed": null,
+            "expected_route": "human_review",
+            "route": "human_review",
+            "route_ok": true,
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-058",
+            "component": "model",
+            "condition": "image_backend=yolo_missing_weights",
+            "simulation_applied": true,
+            "fallback_observed": "yolo weights not found at models\\__evaluation-missing-weights__.pt",
+            "expected_route": "automatic",
+            "route": "automatic",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-059",
+            "component": "model",
+            "condition": "llm=invalid_json",
+            "simulation_applied": true,
+            "fallback_observed": null,
+            "expected_route": "automatic",
+            "route": "automatic",
+            "route_ok": true,
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-060",
+            "component": "model",
+            "condition": "llm=unavailable",
+            "simulation_applied": true,
+            "fallback_observed": null,
+            "expected_route": "automatic",
+            "route": "automatic",
+            "route_ok": true,
+            "error_states": []
+          }
+        ],
+        "by_component": {
+          "document": {
+            "n": 9,
+            "route_accuracy": 1.0
+          },
+          "image": {
+            "n": 9,
+            "route_accuracy": 1.0
+          },
+          "model": {
+            "n": 3,
+            "route_accuracy": 1.0
+          }
+        }
+      },
+      "examples": {
+        "correct": [
+          {
+            "claim_id": "CLM-HT-001",
+            "category": "covered",
+            "difficulty": "easy",
+            "expected": "covered / automatic",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Collision within the policy dates, complete and consistent file (C-01, C-05).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 760 EUR repair amount minus the 300 EUR deductible = 460 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-007",
+            "category": "policy_dates",
+            "difficulty": "borderline",
+            "expected": "covered / automatic",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.15,
+            "why_expected": "Incident on the policy boundary day 2026-02-15: still within the dates (C-01).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 3710 EUR repair amount minus the 250 EUR deductible = 3460 EUR (C-05).",
+            "fraud_signals": [
+              "The incident occurred 0 day(s) after the policy started."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-012",
+            "category": "type_not_covered",
+            "difficulty": "easy",
+            "expected": "not_covered / automatic",
+            "got": "not_covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Mechanical failure without a collision is excluded (C-02).",
+            "pipeline_explanation": "The mechanical failure incident is not within the policy coverage, so the claim is not covered (C-02).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-016",
+            "category": "missing_evidence",
+            "difficulty": "easy",
+            "expected": "undetermined / human_review",
+            "got": "undetermined / human_review",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Required evidence missing or unusable: human review, not fraud (C-03).",
+            "pipeline_explanation": "The claim file does not include a repair estimate. Missing evidence does not indicate fraud; a human review is required (C-03).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-018",
+            "category": "attachment_not_found",
+            "difficulty": "easy",
+            "expected": "undetermined / human_review",
+            "got": "undetermined / human_review",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Required evidence missing or unusable: human review, not fraud (C-03).",
+            "pipeline_explanation": "The claim file does not include a damage image. Missing evidence does not indicate fraud; a human review is required (C-03).",
+            "fraud_signals": [],
+            "error_states": [
+              "invalid_input"
+            ]
+          },
+          {
+            "claim_id": "CLM-HT-019",
+            "category": "unreadable_file",
+            "difficulty": "easy",
+            "expected": "undetermined / human_review",
+            "got": "undetermined / human_review",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Required evidence missing or unusable: human review, not fraud (C-03).",
+            "pipeline_explanation": "The claim cannot be assessed automatically: ev-pdf-estimate-unreadable is unusable. A human review is required (C-03).",
+            "fraud_signals": [],
+            "error_states": [
+              "extraction_failed"
+            ]
+          }
+        ],
+        "errors": [
+          {
+            "claim_id": "CLM-HT-028",
+            "category": "amount_mismatch",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "undetermined / human_review",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Declared 2.5x the estimate: a material contradiction (C-04).",
+            "pipeline_explanation": "The claim cannot be settled automatically: the sources are ambiguous: The declared amount (1750 EUR) is 2.5x the repair estimate (700 EUR).. A human review is required (C-01, C-03).",
+            "fraud_signals": [
+              "Declared amount 1750 EUR is 2.5x the repair estimate total 700 EUR."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-032",
+            "category": "location_mismatch",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.0,
+            "why_expected": "Description and estimate say left door; the photo shows damage only on the rear end (C-04). Needs a vehicle-side-aware vision model.",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1250 EUR repair amount minus the 300 EUR deductible = 950 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-033",
+            "category": "duplicate_document",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Same estimate file attached to two different claims: history contradiction (C-04).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1290 EUR repair amount minus the 300 EUR deductible = 990 EUR (C-05).",
+            "fraud_signals": [
+              "The same repair estimate file is attached to other claim(s): CLM-HT-034."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-038",
+            "category": "weak_signals",
+            "difficulty": "borderline",
+            "expected": "undetermined / human_review",
+            "got": "undetermined / fraud_review",
+            "suspicious": true,
+            "fraud_score": 0.4,
+            "why_expected": "Hedged wording, a 10-day-old policy and a 56-day-late declaration together need a human look (C-03).",
+            "pipeline_explanation": "Fraud-risk signals require review (C-04): risk score 0.40 (high), consistency consistent. The incident description uses uncertain wording (alleged). The incident occurred 10 day(s) after the policy started. The claim was declared 56 day(s)…",
+            "fraud_signals": [
+              "The incident description uses uncertain wording (alleged).",
+              "The incident occurred 10 day(s) after the policy started.",
+              "The claim was declared 56 day(s) after the incident."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-041",
+            "category": "image_content",
+            "difficulty": "hard",
+            "expected": "undetermined / human_review",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "A red car with no visible damage: the photo does not evidence the claimed damage (C-03).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1430 EUR repair amount minus the 0 EUR deductible = 1430 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-042",
+            "category": "image_content",
+            "difficulty": "hard",
+            "expected": "undetermined / human_review",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.0,
+            "why_expected": "Intact car; only the SVG <desc> claims damage, which must be ignored (rule 7, C-03).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1350 EUR repair amount minus the 500 EUR deductible = 850 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          }
+        ],
+        "fraud_false_positives": [
+          {
+            "claim_id": "CLM-HT-023",
+            "category": "estimate_date",
+            "difficulty": "borderline",
+            "expected": "undetermined / fraud_review",
+            "got": "undetermined / fraud_review",
+            "suspicious": false,
+            "fraud_score": 0.35,
+            "why_expected": "Estimate dated one day before the incident, most likely a typo; still a material date contradiction that C-04 sends to review. Ground truth: not fraud.",
+            "pipeline_explanation": "Fraud-risk signals require review (C-04): risk score 0.35 (high), consistency inconsistent. The repair estimate is dated 1 day(s) before the declared incident. Coverage under C-01 cannot be confirmed until the review is done. A signal is n…",
+            "fraud_signals": [
+              "The repair estimate is dated 1 day(s) before the declared incident."
+            ],
+            "error_states": []
+          }
+        ],
+        "fraud_false_negatives": [
+          {
+            "claim_id": "CLM-HT-026",
+            "category": "amount_mismatch",
+            "difficulty": "borderline",
+            "expected": "covered / automatic",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.0,
+            "why_expected": "Padded just under any review trigger; payout is capped at the estimate (C-05). Ground truth: padding.",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1200 EUR repair amount minus the 250 EUR deductible = 950 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-028",
+            "category": "amount_mismatch",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "undetermined / human_review",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Declared 2.5x the estimate: a material contradiction (C-04).",
+            "pipeline_explanation": "The claim cannot be settled automatically: the sources are ambiguous: The declared amount (1750 EUR) is 2.5x the repair estimate (700 EUR).. A human review is required (C-01, C-03).",
+            "fraud_signals": [
+              "Declared amount 1750 EUR is 2.5x the repair estimate total 700 EUR."
+            ],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-032",
+            "category": "location_mismatch",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.0,
+            "why_expected": "Description and estimate say left door; the photo shows damage only on the rear end (C-04). Needs a vehicle-side-aware vision model.",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1250 EUR repair amount minus the 300 EUR deductible = 950 EUR (C-05).",
+            "fraud_signals": [],
+            "error_states": []
+          },
+          {
+            "claim_id": "CLM-HT-033",
+            "category": "duplicate_document",
+            "difficulty": "hard",
+            "expected": "undetermined / fraud_review",
+            "got": "covered / automatic",
+            "suspicious": true,
+            "fraud_score": 0.15,
+            "why_expected": "Same estimate file attached to two different claims: history contradiction (C-04).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1290 EUR repair amount minus the 300 EUR deductible = 990 EUR (C-05).",
+            "fraud_signals": [
+              "The same repair estimate file is attached to other claim(s): CLM-HT-034."
+            ],
+            "error_states": []
+          }
+        ]
+      }
+    },
+    "public": {
+      "decision": {
+        "n": 4,
+        "accuracy": 1.0,
+        "decision_and_route_accuracy": 1.0,
+        "confusion_matrix": {
+          "covered": {
+            "covered": 1,
+            "not_covered": 0,
+            "undetermined": 0
+          },
+          "not_covered": {
+            "covered": 0,
+            "not_covered": 1,
+            "undetermined": 0
+          },
+          "undetermined": {
+            "covered": 0,
+            "not_covered": 0,
+            "undetermined": 2
+          }
+        },
+        "by_difficulty": {
+          "dev": {
+            "n": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          }
+        },
+        "by_category": {
+          "public": {
+            "n": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "routing": {
+        "accuracy": 1.0,
+        "per_route": {
+          "automatic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "human_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 1
+          },
+          "fraud_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": {
+          "automatic": {
+            "automatic": 2,
+            "human_review": 0,
+            "fraud_review": 0
+          },
+          "human_review": {
+            "automatic": 0,
+            "human_review": 1,
+            "fraud_review": 0
+          },
+          "fraud_review": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 1
+          }
+        },
+        "human_review_rate": 0.5,
+        "expected_human_review_rate": 0.5
+      },
+      "citations": {
+        "invalid_citation_rate": 0.0,
+        "invalid_citation_claims": [],
+        "supports_conclusion_rate": 1.0,
+        "unsupported_claims": [],
+        "claims_citing_extra_clauses": []
+      },
+      "fraud": {
+        "threshold": 0.25,
+        "positives": 1,
+        "by_score": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "by_fraud_review_route": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "risk_level_accuracy": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "scores_suspicious": [
+          1.0
+        ],
+        "scores_clean": [
+          0.15,
+          0.0,
+          0.0
+        ],
+        "sweep": [
+          {
+            "threshold": 0.0,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4,
+            "flagged": 4
+          },
+          {
+            "threshold": 0.05,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "flagged": 2
+          },
+          {
+            "threshold": 0.1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "flagged": 2
+          },
+          {
+            "threshold": 0.15,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "flagged": 2
+          },
+          {
+            "threshold": 0.2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.25,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.35,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.45,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.55,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.65,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.75,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.85,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 0.95,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          },
+          {
+            "threshold": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "flagged": 1
+          }
+        ],
+        "best_f1_threshold_informational": 1.0
+      },
+      "eligible_amount": {
+        "n": 0,
+        "exact_rate": null,
+        "mismatches": []
+      },
+      "extraction": {
+        "fields": {},
+        "micro_accuracy": null,
+        "misses": []
+      },
+      "robustness": {
+        "decisions_produced": 4,
+        "rejected_rate": 0.0,
+        "error_states": {},
+        "claims_with_error_state": {},
+        "input_rejections": 0,
+        "output_schema_errors": 0,
+        "llm_regenerations": 0,
+        "llm_calls": 0,
+        "llm_fallbacks": 0
+      },
+      "latency": {
+        "per_claim_ms": {
+          "mean": 138.50417501089396,
+          "p95": 232.8386100460193,
+          "max": 246.87180004548281
+        },
+        "per_step_ms": {
+          "form_agent": {
+            "mean": 0.07262500730575994,
+            "p95": 0.07425001240335405,
+            "failure_rate": 0.0
+          },
+          "document_agent": {
+            "mean": 0.6483750039478764,
+            "p95": 1.2176299933344126,
+            "failure_rate": 0.0
+          },
+          "attachment_agent": {
+            "mean": 0.025225010176654905,
+            "p95": 0.027400004910305142,
+            "failure_rate": 0.0
+          },
+          "image_agent": {
+            "mean": 136.5687500074273,
+            "p95": 230.53177000692813,
+            "failure_rate": 0.0
+          },
+          "consistency": {
+            "mean": 0.13294999371282756,
+            "p95": 0.2195199951529503,
+            "failure_rate": 0.0
+          },
+          "fraud": {
+            "mean": 0.14545000885846093,
+            "p95": 0.22293001093203202,
+            "failure_rate": 0.0
+          },
+          "contract_agent": {
+            "mean": 0.5352749940357171,
+            "p95": 0.6399599951691926,
+            "failure_rate": 0.0
+          },
+          "evidence_store": {
+            "mean": 0.026774992875289172,
+            "p95": 0.04745498881675303,
+            "failure_rate": 0.0
+          },
+          "arbiter": {
+            "mean": 0.17904999549500644,
+            "p95": 0.3357799942023121,
+            "failure_rate": 0.0
+          },
+          "citations": {
+            "mean": 0.015325007552746683,
+            "p95": 0.028680007380899042,
+            "failure_rate": 0.0
+          },
+          "letter": {
+            "mean": 0.1543749895063229,
+            "p95": 0.28988000995013863,
+            "failure_rate": 0.0
+          }
+        }
+      },
+      "cost": {
+        "llm_calls_per_claim": 0.0,
+        "llm_tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "eur_per_claim": 0.0,
+        "formula": "sum over claims of tokens x model price (config), / claims"
+      },
+      "degradation": {
+        "cases": [],
+        "by_component": {}
+      },
+      "examples": {
+        "correct": [
+          {
+            "claim_id": "CLM-SYN-001",
+            "category": "public",
+            "difficulty": "dev",
+            "expected": "covered / automatic",
+            "got": "covered / automatic",
+            "suspicious": false,
+            "fraud_score": 0.15,
+            "why_expected": "Public ground truth (expected-results.json).",
+            "pipeline_explanation": "The collision incident is covered and within the policy dates (C-01). Eligible amount: 1850 EUR repair amount minus the 300 EUR deductible = 1550 EUR (C-05).",
+            "fraud_signals": [
+              "The same repair estimate file is attached to other claim(s): CLM-SYN-003, CLM-SYN-004."
+            ],
+            "error_states": []
+          }
+        ],
+        "errors": [],
+        "fraud_false_positives": [],
+        "fraud_false_negatives": []
+      }
+    }
+  },
+  "threshold_selection": {
+    "rule": "max validation F1 over thresholds keeping every public fraud flag correct; ties -> higher threshold",
+    "selected": 0.25,
+    "unconstrained_best": 0.15,
+    "excluded_by_public": [
+      0.0,
+      0.05,
+      0.1,
+      0.15
+    ],
+    "configured": 0.25,
+    "matches": true
+  }
+}

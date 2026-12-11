@@ -19,7 +19,7 @@ def test_batch_writes_one_file_per_claim_and_the_example(
     assert written == [f"CLM-SYN-00{n}.json" for n in range(1, 5)] + ["example-decision.json"]
 
     payload = json.loads((tmp_path / "CLM-SYN-001.json").read_text("utf-8"))
-    assert set(payload) == {"decision", "letter", "evidence_store"}
+    assert set(payload) == {"decision", "letter", "letters", "evidence_store"}
     assert payload["decision"]["trace"]["steps"]
 
     example = json.loads((tmp_path / "example-decision.json").read_text("utf-8"))

@@ -1,4 +1,9 @@
 from typing import Literal
+"""Decision letter: FR/EN templates per outcome, plain-language clauses, re-validated rewrites."""
+
+from __future__ import annotations
+
+from typing import Any
 
 import pytest
 

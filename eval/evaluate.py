@@ -73,7 +73,11 @@ def evaluate(sets: Sequence[CaseSet], settings: Settings) -> dict[str, Any]:
     """Metrics per set, plus the threshold selection re-applied on validation vs public."""
     outcomes = {case_set.name: run_case_set(case_set, settings) for case_set in sets}
     metrics = {name: score(found, settings) for name, found in outcomes.items()}
-    return {"sets": metrics, "threshold_selection": _selection(metrics, outcomes, settings)}
+    return {
+        "settings": _settings_summary(settings),
+        "sets": metrics,
+        "threshold_selection": _selection(metrics, outcomes, settings),
+    }
 
 
 def _selection(
@@ -94,8 +98,7 @@ def _selection(
 def write_outputs(report: dict[str, Any], out: Path, settings: Settings) -> list[Path]:
     """metrics.json + metrics.md beside `out`, plots in `<out dir>/plots/`."""
     out.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"settings": _settings_summary(settings), **report}
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     markdown = out.with_suffix(".md")
     markdown.write_text(metrics_markdown(report), encoding="utf-8")
     plots = write_plots(report["sets"], out.parent / "plots")
@@ -108,6 +111,7 @@ def _settings_summary(settings: Settings) -> dict[str, Any]:
         "fraud_band_medium": settings.fraud_band_medium,
         "arbiter_min_confidence": settings.arbiter_min_confidence,
         "image_backend": settings.image_backend,
+        "llm_provider": settings.llm_provider,
         "amount_ratio_mild": settings.amount_ratio_mild,
         "amount_ratio_strong": settings.amount_ratio_strong,
     }

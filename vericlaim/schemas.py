@@ -246,6 +246,12 @@ class Trace(_Strict):
     claim_id: str = Field(min_length=1)
     steps: list[StepTrace] = Field(default_factory=list)
     llm_regenerations: int = Field(default=0, ge=0)
+    llm_calls: int = Field(default=0, ge=0)
+    llm_fallbacks: int = Field(default=0, ge=0)
+    """LLM calls abandoned (unavailable, or still invalid after retries): local path used."""
+    llm_input_tokens: int = Field(default=0, ge=0)
+    llm_output_tokens: int = Field(default=0, ge=0)
+    llm_cost_eur: float = Field(default=0.0, ge=0)
 
     @property
     def total_latency_ms(self) -> float:

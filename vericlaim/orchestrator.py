@@ -34,13 +34,17 @@ from vericlaim.agents.contract_agent import ContractAgent, RetrievalInput, retri
 from vericlaim.agents.document_agent import DocumentAgent
 from vericlaim.agents.form_agent import FormAgent
 from vericlaim.agents.image_agent import ImageAgent
+from vericlaim.agents.llm_extractor import LLMEstimateExtractor, RuleFirstExtractor
 from vericlaim.config import Settings
 from vericlaim.consistency import audit
 from vericlaim.contract import load_contract
 from vericlaim.errors import ErrorState
 from vericlaim.fraud import FraudContext, assess, build_document_registry
 from vericlaim.intake import ClaimContext
-from vericlaim.letter import draft_letter
+from vericlaim.letter import LetterRewriter, NullRewriter, finalize_letter
+from vericlaim.llm.letter_rewriter import LLMLetterRewriter
+from vericlaim.llm.provider import LLMProvider, build_provider
+from vericlaim.llm.structured import Usage, UsageMeter
 from vericlaim.retrieval import BM25Retriever
 from vericlaim.schemas import (
     Consistency,
@@ -56,11 +60,26 @@ from vericlaim.schemas import (
 logger = logging.getLogger(__name__)
 T = TypeVar("T")
 
-EXTRACTION_AGENTS: dict[str, Callable[[Settings], ClaimAgent]] = {
-    "form_agent": FormAgent,
-    "document_agent": DocumentAgent,
-    "attachment_agent": AttachmentAgent,
-    "image_agent": ImageAgent,
+
+@dataclass(frozen=True)
+class LLMServices:
+    """What an agent may use of the optional LLM layer (NullProvider offline)."""
+
+    provider: LLMProvider
+    meter: UsageMeter
+
+
+def _document_agent(settings: Settings, llm: LLMServices) -> ClaimAgent:
+    """Regex first; the LLM only fills fields the rules missed, and only if one is configured."""
+    extractor = RuleFirstExtractor(LLMEstimateExtractor(llm.provider, llm.meter, settings))
+    return DocumentAgent(settings, extractor=extractor)
+
+
+EXTRACTION_AGENTS: dict[str, Callable[[Settings, LLMServices], ClaimAgent]] = {
+    "form_agent": lambda settings, _llm: FormAgent(settings),
+    "document_agent": _document_agent,
+    "attachment_agent": lambda settings, _llm: AttachmentAgent(settings),
+    "image_agent": lambda settings, _llm: ImageAgent(settings),
 }
 POST_EXTRACTION_STEPS = (
     "consistency",
@@ -85,6 +104,9 @@ class ClaimResult(BaseModel):
     decision: Decision
     store: EvidenceStore
     letter: str | None
+    """The letter in the first configured language (None if drafting failed)."""
+    letters: dict[str, str] = {}
+    """Every configured language -> letter."""
 
 
 @dataclass
@@ -95,6 +117,7 @@ class _ClaimRun:
     trace: Trace
     evidences: list[Evidence] = field(default_factory=list)
     errors: list[PipelineError] = field(default_factory=list)
+    llm_usage: Usage = field(default_factory=Usage)
 
     @property
     def claim_id(self) -> str:
@@ -108,10 +131,14 @@ class Pipeline:
         agents: Sequence[ClaimAgent],
         contract_agent: Agent[RetrievalInput],
         settings: Settings,
+        rewriter: LetterRewriter | None = None,
+        meter: UsageMeter | None = None,
     ) -> None:
         self.agents = list(agents)
         self.contract_agent = contract_agent
         self.settings = settings
+        self.rewriter: LetterRewriter = rewriter or NullRewriter()
+        self.meter = meter or UsageMeter()
 
     # ------------------------------------------------------------------ public
 
@@ -130,6 +157,7 @@ class Pipeline:
     def _extract(self, ctx: ClaimContext) -> _ClaimRun:
         run = _ClaimRun(ctx=ctx, trace=Trace(claim_id=ctx.claim_id or ctx.source_ref))
         run.errors += ctx.errors
+        before = self.meter.snapshot()
         for agent in self.agents:
             result = agent.run(ctx)
             run.evidences += result.evidences
@@ -137,6 +165,7 @@ class Pipeline:
             run.trace.steps.append(
                 _agent_step(agent.name, result.errors, result.latency_ms, bool(result.evidences))
             )
+        self._add_usage(run, before)
         return run
 
     # -------------------------------------------------------------- decision
@@ -153,9 +182,35 @@ class Pipeline:
         ruled = _timed(run, "arbiter", lambda: arbiter.decide(store, settings))
         draft = _with_errors(ruled or _arbiter_fallback(store), run.errors)
         checked = _timed(run, "citations", lambda: citations.enforce(draft, store)) or draft
-        letter = _timed(run, "letter", lambda: draft_letter(checked))
+        before = self.meter.snapshot()
+        letters = _timed(run, "letter", lambda: self._letters(checked)) or {}
+        self._add_usage(run, before)
+        self._record_usage(run)
         final = _with_errors(checked, run.errors, trace=run.trace)
-        return ClaimResult(decision=final, store=store, letter=letter)
+        primary = letters.get(settings.letter_languages[0])
+        return ClaimResult(decision=final, store=store, letter=primary, letters=letters)
+
+    def _add_usage(self, run: _ClaimRun, before: Usage) -> None:
+        delta = self.meter.snapshot().minus(before)
+        for name, value in vars(delta).items():
+            setattr(run.llm_usage, name, getattr(run.llm_usage, name) + value)
+
+    def _record_usage(self, run: _ClaimRun) -> None:
+        """This claim's share of the LLM usage, measured around its own steps."""
+        usage, trace = run.llm_usage, run.trace
+        trace.llm_calls = usage.calls
+        trace.llm_regenerations = usage.regenerations
+        trace.llm_fallbacks = usage.fallbacks
+        trace.llm_input_tokens = usage.input_tokens
+        trace.llm_output_tokens = usage.output_tokens
+        trace.llm_cost_eur = round(usage.cost_eur(self.settings), 6)
+
+    def _letters(self, decision: Decision) -> dict[str, str]:
+        """One letter per configured language; an unfaithful rewrite falls back to the template."""
+        return {
+            language: finalize_letter(decision, language, self.rewriter).text
+            for language in self.settings.letter_languages
+        }
 
     def _retrieve(
         self, run: _ClaimRun, consistency: Consistency, fraud: FraudAssessment
@@ -214,9 +269,13 @@ class Pipeline:
 def build_default_pipeline(contract_path: Path, settings: Settings) -> Pipeline:
     """Raises ContractError when the contract is unusable: nothing could ever be cited."""
     clauses = load_contract(contract_path)
-    agents = [EXTRACTION_AGENTS[name](settings) for name in settings.extraction_agents]
+    llm = LLMServices(build_provider(settings), UsageMeter())
+    agents = [EXTRACTION_AGENTS[name](settings, llm) for name in settings.extraction_agents]
     contract_agent = ContractAgent(clauses, BM25Retriever(clauses), settings)
-    return Pipeline(agents, contract_agent, settings)
+    rewriter: LetterRewriter = NullRewriter()
+    if llm.provider.available and settings.llm_rewrite_letters:
+        rewriter = LLMLetterRewriter(llm.provider, llm.meter, settings)
+    return Pipeline(agents, contract_agent, settings, rewriter, llm.meter)
 
 
 # ------------------------------------------------------------------------ helpers

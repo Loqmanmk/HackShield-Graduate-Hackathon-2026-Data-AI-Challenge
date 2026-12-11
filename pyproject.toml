@@ -22,7 +22,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10", "jsonschema>=4.21"]
 vision = ["ultralytics>=8.2", "cairosvg>=2.7", "pillow>=10", "opencv-python-headless>=4.9"]
-llm = ["litellm>=1.40", "anthropic>=0.40", "openai>=1.40"]
+llm = ["anthropic>=0.40"]
 app = ["streamlit>=1.36", "plotly>=5.22"]
 eval = ["matplotlib>=3.8"]
 pdf = ["pdfplumber>=0.11"]  # alias kept for compatibility; pdfplumber is now a core dependency
@@ -54,7 +54,7 @@ no_implicit_optional = true
 strict_equality = true
 
 [[tool.mypy.overrides]]
-module = ["cairosvg.*", "ultralytics.*", "litellm.*", "pdfplumber.*", "cv2.*", "rank_bm25.*", "resvg_py.*"]
+module = ["cairosvg.*", "ultralytics.*", "litellm.*", "anthropic.*", "pdfplumber.*", "cv2.*", "rank_bm25.*", "resvg_py.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

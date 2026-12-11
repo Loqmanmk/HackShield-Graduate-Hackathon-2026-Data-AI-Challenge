@@ -9,7 +9,7 @@ What VeriClaim does not do well, or does not do yet. Numbers come from the **tes
 
 | Weakness | Evidence | Effect |
 |---|---|---|
-| Weak vision without YOLO | image_content 0/2 (CLM-HT-041 red intact car, HT-042 intact car whose SVG `<desc>` claims damage) | An intact or unrelated photo does not stop an automatic payment. The heuristic is a colour rule, fooled by red paint. |
+| Weak vision on the benchmark (heuristic; YOLO sees no damage on drawings) | image_content 0/2 (CLM-HT-041 red intact car, HT-042 intact car whose SVG `<desc>` claims damage) | An intact or unrelated photo does not stop an automatic payment. The heuristic is a colour rule, fooled by red paint. |
 | No vehicle side from the image | location_mismatch 1/2 (CLM-HT-032) | Heuristic and YOLO give a position in the frame, not "left door", so image-vs-text location checks rarely fire. A side-aware model (VLM) is needed. |
 | Duplicates only within one batch | duplicate_document 1/2 (CLM-HT-033) | A reused estimate is found only if both claims are in the same run. There is no persistent claim history. |
 | Amount padding below the trigger | CLM-HT-026 (fraud false negative) | A declared amount under 1.5× the estimate raises no signal. The payout is still capped at the estimate (C-05). |
@@ -21,13 +21,23 @@ What VeriClaim does not do well, or does not do yet. Numbers come from the **tes
 
 ## Not built yet
 
-- **No LLM layer.** `vericlaim/llm/` is an interface stub. LLM extraction, the letter
-  rewrite, regeneration counts and LLM cost are not measured; the 2 LLM-failure holdout
-  cases cannot be simulated.
-- **Trained YOLO model pending** (Colab). Every metric is measured with the heuristic image
-  backend. VehiDE mAP will be measured on VehiDE's own val split, not on claim photos.
-- **Letter** is a fixed template per outcome (FR/EN Phase 12 is not done).
-- **Demo UI** in progress (`app/`, branch `feature/demo`).
+- **LLM layer built, not measured with a real model.** Without an API key in the team's
+  environment, the Anthropic path is tested with a fake client only. What is measured: the
+  fallback paths (invalid JSON, outage) on the 2 LLM holdout cases, through fault-injection
+  providers. LLM extraction accuracy (e.g. on the unlabelled table estimate HT-043), letter
+  rewrite quality and real token cost are not measured.
+- **Vision on claim photos is not measured.** The trained YOLO-seg model scores mask mAP50
+  0.396 / mAP50-95 0.215 on VehiDE's val split (real photos), weakest on dents (0.20) and
+  scratches (0.21). On the synthetic SVG claim images it detects nothing (image damage 3/50),
+  a domain gap: the benchmark's drawings are not photos. The reported pipeline metrics
+  therefore use the heuristic. Decisions are the same with either backend, because rule 4
+  checks that a usable image exists, not that it shows the declared damage.
+- **Letter**: the clause explanations are written by hand for the 5 clauses of the synthetic
+  contract. Another contract needs new texts (an unknown clause gets a generic "see your
+  contract" line). The rewrite check compares amounts, clause ids and claim id, not meaning.
+- **Demo**: damage boxes are not drawn. The image evidence keeps only the frame third
+  (left / center / right), so the demo outlines that third, not a box. Counterfactuals are
+  a fixed list of 3 what-ifs, not a search.
 - No persistence (Supabase) and no external tracing (Langfuse). The trace is in the JSON
   output only.
 

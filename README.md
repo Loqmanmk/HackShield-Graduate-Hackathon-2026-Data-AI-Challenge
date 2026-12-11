@@ -8,7 +8,7 @@ be audited:
 - a **route**: `automatic` / `human_review` / `fraud_review`
 - an explainable **fraud-risk score** with the signals behind it (a risk, never a verdict)
 - **citations**: every evidence id and contract clause (`C-01` … `C-05`) used, each checked to exist
-- a **confidence**, a per-step **trace** (latency, errors) and a **draft letter**
+- a **confidence**, a per-step **trace** (latency, errors) and a **draft letter** in French and English
 
 The whole pipeline runs **offline, with no API key**. Orchestration is plain Python with fixed
 steps. The arbiter is **blind**: it sees only the validated `EvidenceStore`, never the raw files.
@@ -63,7 +63,7 @@ flowchart LR
 | Contract agent | `vericlaim/agents/contract_agent.py` | `ev-contract-c-01` … `c-05`, ranked by BM25 |
 | Arbiter | `vericlaim/arbiter.py` | `Decision`; reads only the `EvidenceStore` |
 | Citations | `vericlaim/citations.py` | rejects any decision that cites an id missing from the store |
-| Letter | `vericlaim/letter.py` | template letter, accusatory-wording guard |
+| Letter | `vericlaim/letter.py` | FR + EN letter per outcome, cited clauses restated in plain language, never names fraud; an optional rewrite is kept only if amounts, clauses and claim id are unchanged |
 
 Arbiter rules, first match wins. Each branch carries its own citations:
 
@@ -80,7 +80,7 @@ arbiter's imports and its signature. It also re-runs the decision after the raw 
 
 More detail: [docs/architecture.md](docs/architecture.md) (design patterns, evidence ids),
 [docs/decisions.md](docs/decisions.md) (why rules, why BM25, thresholds), and
-[docs/limits.md](docs/limits.md).
+[docs/limits.md](docs/limits.md). The project report (draft): [docs/report-draft.md](docs/report-draft.md).
 
 ## Install
 
@@ -121,10 +121,28 @@ Use `--policies` / `--contract` to point elsewhere.
 
 ## Run with an LLM
 
-**Not available yet.** `vericlaim/llm/` holds only the `LLMProvider` interface stubs. No LLM is
-called anywhere, and every number below comes from the offline path. When the LLM layer lands,
-it will be optional and sit behind that interface. Its outputs will be parsed with Pydantic,
-retried at most twice, and replaced by the local path on failure.
+Optional. The default (`LLM_PROVIDER=none`) calls nothing, and every reported number comes
+from that offline path. To enable Claude:
+
+```bash
+pip install -e ".[llm]"
+ant auth login                     # or set ANTHROPIC_API_KEY in .env
+# .env: LLM_PROVIDER=anthropic, LLM_MODEL=claude-opus-5-5 (default)
+python -m vericlaim batch data/synthetic-dataset/claims.json --out results/
+```
+
+The LLM is used for two things only, and never decides anything:
+
+| Use | When | Guard |
+|---|---|---|
+| Estimate extraction | only for fields the regex rules **missed** (unlabelled tables, odd wording) | the LLM returns the exact source line and fragment; the line must exist in the document and our own rule parser must read the value from the fragment, so it cannot invent an amount or a date. LLM-located fields get confidence 0.8 and extractor `document_agent/llm` |
+| Letter rewrite | every letter, if `llm_rewrite_letters` | kept only with the same claim id, amounts, clause ids, no forbidden word (Phase 12 check) |
+
+Every call uses structured outputs and is validated with Pydantic. An invalid answer is
+retried at most twice, with the reason; then the local path is used. An outage is not retried.
+Each claim's trace records `llm_calls`, `llm_regenerations`, `llm_fallbacks`, tokens and
+`llm_cost_eur` (token prices in `config.py`). Design: `vericlaim/llm/` (provider Strategy,
+`NullProvider`, Anthropic adapter, structured calls), `vericlaim/agents/llm_extractor.py`.
 
 ## Image model: VehiDE
 
@@ -135,28 +153,49 @@ Apache 2.0 license.
 [Kaggle page](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection),
 download steps in [data/vehide/README.md](data/vehide/README.md). Images and weights are never committed.
 
-1. Open [training/vehide_train.ipynb](training/vehide_train.ipynb) in Google Colab (T4 GPU).
-   Add the Colab secret `KAGGLE_API_TOKEN`, or `KAGGLE_USERNAME` + `KAGGLE_KEY`, and enable
-   notebook access. Then use `Run all`: about 2–2.5 h for 40 epochs.
-2. Put `vehide-best.pt` in `models/` (gitignored) and `vision_metrics.json` in `results/`.
-3. `pip install -e ".[vision]"`, then run with `VERICLAIM_IMAGE_BACKEND=yolo`.
-   If the weights are missing, the agent falls back to the heuristic and records
-   `fallback_reason` in each evidence.
+Two ways to train (same conversion, hyper-parameters and output files):
 
-<!-- TODO(YOLO): fill in when Colab training finishes ─────────────────────────── -->
-> **🚧 PLACEHOLDER: trained YOLO model results (training in progress on Colab)**
->
-> | Metric (VehiDE val split) | Value |
-> |---|---|
-> | mAP50 (mask) | _TBD_ |
-> | mAP50-95 (mask) | _TBD_ |
-> | Per-class mAP50 | _TBD (see `results/vision_metrics.json`)_ |
-> | Epochs / image size / base model | _TBD_ |
-> | Inference latency per image (CPU) | _TBD_ |
->
-> - Weights: `models/vehide-best.pt`, _where to download them: TBD_
-> - Pipeline metrics with `VERICLAIM_IMAGE_BACKEND=yolo`: _TBD (re-run `python -m vericlaim eval`)_
-<!-- /TODO(YOLO) ─────────────────────────────────────────────────────────────── -->
+- **Local GPU** (what we used): `pip install -e ".[vision]"` with a CUDA build of PyTorch, a
+  Kaggle token (`KAGGLE_API_TOKEN`), then
+  `python -I training/train_vehide_local.py all` (download with the Kaggle CLI first, see
+  [data/vehide/README.md](data/vehide/README.md)).
+- **Colab**: open [training/vehide_train.ipynb](training/vehide_train.ipynb) (T4 GPU), add the
+  Colab secret `KAGGLE_API_TOKEN`, `Run all`.
+
+Both write `models/vehide-best.pt` (gitignored) and `results/vision_metrics.json`. Run the
+pipeline with it: `VERICLAIM_IMAGE_BACKEND=yolo`. If the weights are missing, the agent falls
+back to the heuristic and records `fallback_reason` in each evidence.
+
+**Trained model** (YOLOv8n-seg, 25 epochs, 640 px, batch 16, seed 42; 87.6 min on a Quadro
+RTX 4000, Ultralytics 8.4.234). Measured on VehiDE's own **val** split (2,324 real photos,
+6,035 instances, never seen in training):
+
+| VehiDE val | Precision | Recall | mAP50 | mAP50-95 |
+|---|---|---|---|---|
+| Mask | 0.513 | 0.408 | **0.396** | **0.215** |
+| Box | 0.526 | 0.436 | 0.436 | 0.269 |
+
+| Class | Mask mAP50 | Mask mAP50-95 |
+|---|---|---|
+| broken_glass (`vo_kinh`) | 0.706 | 0.451 |
+| missing_part (`mat_bo_phan`) | 0.601 | 0.388 |
+| puncture (`thung`) | 0.423 | 0.229 |
+| broken_lamp (`be_den`) | 0.378 | 0.177 |
+| tear (`rach`) | 0.254 | 0.106 |
+| scratch (`tray_son`) | 0.214 | 0.078 |
+| dent (`mop_lom`) | 0.199 | 0.077 |
+
+Inference: 3.7 ms per image on the GPU (+3.4 ms pre/post-processing). Plots:
+`results/plots/vision-confusion-matrix.png`, `vision-mask-pr-curve.png`. The sample-prediction
+image (`vision-sample-predictions.png`) stays local: real photos with visible licence plates.
+
+**On the claim images it does not help, and we kept the heuristic as default.** With
+`VERICLAIM_IMAGE_BACKEND=yolo` ([results/yolo/metrics.md](results/yolo/metrics.md)), decisions
+are identical (test decision + route 90.0 %, same 6 errors), but image-damage reading drops
+from 49/50 to **3/50**: the model finds no damage on the synthetic SVG drawings, which look
+nothing like VehiDE photos (domain gap). It is the backend for real photos; the synthetic
+benchmark cannot measure it. The weights (7 MB) are not committed; ask the team for
+`vehide-best.pt` or retrain with the script above.
 
 Design and limits of the image agent: [ADR 0005](docs/decisions/0005-image-agent.md).
 
@@ -175,6 +214,19 @@ heuristic image backend). All 4 match the expected results.
 Full output with evidences, trace and letter: [results/example-decision.json](results/example-decision.json)
 and `results/CLM-SYN-00*.json`.
 
+**Supplied sample claim** (`data/sample-claim/claim.json`, CLM-DEMO-001):
+
+```bash
+python -m vericlaim run data/sample-claim/claim.json --out results/ \
+  --contract data/synthetic-dataset/contracts/auto-policy-synthetic.md \
+  --policies data/synthetic-dataset/policies.json
+```
+
+Result: `undetermined` / `human_review`, citing C-03 ([results/CLM-DEMO-001.json](results/CLM-DEMO-001.json)).
+Its policy `POL-SYN-001` is not in the supplied `policies.json`, and the policy embedded in the
+claim has no dates, coverage key or deductible, so no rule can confirm coverage. The pipeline
+does not guess: it reports `invalid_input` and asks for a human review.
+
 ## Key metrics
 
 Measured offline with the heuristic image backend. The **test** set (seed 2027, 60 cases) was
@@ -191,44 +243,59 @@ confusion matrices and examples: [results/metrics.md](results/metrics.md), plots
 | Fraud flag precision / recall / F1 | 90.0 % / 69.2 % / 78.3 % | 100 % / 100 % / 100 % |
 | Human-review rate (expected) | 51.7 % (58.3 %) | 50.0 % (50.0 %) |
 | Extraction field accuracy (micro) | 98.4 % | n/a |
-| Output schema errors / LLM regenerations | 0 / 0 | 0 / 0 |
+| Output schema errors / LLM regenerations | 0 / 4 (simulated invalid-JSON LLM) | 0 / 0 |
 | Latency per claim, mean / p95 | 62.9 / 78.2 ms | 82.8 / 114.1 ms |
 | Cost per claim | 0 EUR (no paid API) | 0 EUR |
 
 Accuracy by difficulty on test: easy 100 % (34), borderline 94.1 % (17), hard 44.4 % (9).
-All 19 simulated degradations were routed correctly: 18 missing, corrupt, blurred or
-unsupported estimates or images, plus 1 run with the YOLO weights missing. The 2 LLM-failure
-cases (invalid JSON, LLM unavailable) cannot be simulated until the LLM layer exists.
+All 21 simulated degradations were routed correctly: 18 missing, corrupt, blurred or
+unsupported estimates or images, 1 run with the YOLO weights missing, and the 2 LLM faults
+(invalid JSON: retried twice then the template letter is used; LLM unavailable: no retry,
+template used). The LLM never changes a decision.
 
 ## Demo (Streamlit)
 
-<!-- TODO(DEMO): fill in when feature/demo is merged ──────────────────────────── -->
-> **🚧 PLACEHOLDER: Streamlit demo (in progress on branch `feature/demo`, `app/`)**
->
-> ```bash
-> pip install -e ".[app]"
-> streamlit run app/streamlit_app.py
-> ```
->
-> | Scenario | Claim | What to show |
-> |---|---|---|
-> | Normal case | _TBD_ | _TBD_ |
-> | Suspicious case | _TBD_ | _TBD_ |
-> | Degraded case | _TBD_ | _TBD_ |
->
-> _Screenshots: TBD (`docs/img/…`)_
-<!-- /TODO(DEMO) ─────────────────────────────────────────────────────────────── -->
+```bash
+pip install -e ".[app]"
+streamlit run app/streamlit_app.py
+```
+
+The demo runs the real offline pipeline. `app/demo_service.py` computes everything the UI shows
+(tested in `tests/test_demo_service.py`), and `app/streamlit_app.py` only lays it out. The core
+package never imports the UI. Pick a case from the 4 public cases or either holdout set (the
+expected decision is shown next to the result), or upload a claim JSON with its attachments.
+
+| Tab | What it shows |
+|---|---|
+| Decision | decision, route, eligible amount, confidence, ground truth; clickable citations open the evidence or the clause text; draft letter; **"What would change the decision?"** re-runs what-ifs (consistent estimate, declared = estimate amount, date inside the policy) and lists those that change the outcome |
+| Evidence | each image **as the model saw it** (SVG text stripped, detected frame third outlined); every evidence card with id, source, confidence, extractor; consistency issues |
+| Fraud risk | waterfall of signal weights up to the score, review threshold line, reasons and evidence ids |
+| Pipeline | per-step status, latency and error of the fixed pipeline |
+| Perturbation lab | remove the estimate, shift the incident date +1 year, corrupt the image, inject an invented citation: before/after table of the decision |
+| Blind arbiter | decides from copies of the files, deletes them, re-runs the arbiter on the store alone: same decision |
+| Metrics | `results/metrics.md` headline + plots |
+
+Edits always work on a temporary copy; the original files are never touched.
+
+| Scenario | Claim | What to show |
+|---|---|---|
+| Normal case | CLM-SYN-001 | Covered, automatic, 1850 − 300 = 1550 EUR; click C-05 to see the deductible clause |
+| Suspicious case | CLM-SYN-003 | Fraud-risk review; waterfall 0.35 + 0.35 + 0.15 + 0.15 → 1.00 over the 0.25 threshold; what-if "consistent estimate" → covered |
+| Degraded case | CLM-SYN-002 | No estimate → human review (C-03), risk `unknown`, not fraud; what-if "consistent estimate" → covered. Or any case + "Corrupt the image" |
 
 ## Limits (short)
 
-- The vision is weak without YOLO. The heuristic cannot tell an intact car from a damaged one
-  reliably (image_content cases: 0/2 on test). It also knows no vehicle side, so image-vs-text
+- Vision: the default heuristic cannot tell an intact red car from a damaged one
+  (image_content cases: 0/2 on test). The trained YOLO model (mask mAP50 0.40 on real VehiDE
+  photos) finds no damage on the synthetic SVG drawings, so on this benchmark neither backend
+  stops an intact photo from being paid. Neither knows the vehicle side, so image-vs-text
   location checks rarely fire.
 - Duplicate estimates are detected within one batch only. There is no claim history store.
-- Extraction is regex-based (labelled FR/EN lines). There is no OCR and no LLM extractor yet.
+- Extraction is regex-based (labelled FR/EN lines), with an optional LLM for missing fields
+  that was not measured with a real model. There is no OCR.
 - All data is synthetic, and the holdout was written by the team that wrote the rules. Expect
   lower real-world performance.
-- No LLM layer yet, and the letter is a fixed template per outcome.
+- No LLM layer yet: the letter rewrite hook exists and is validated, but nothing calls an LLM.
 
 Full list with the measured cases: [docs/limits.md](docs/limits.md).
 
@@ -241,20 +308,20 @@ eval/                 holdout generator, evaluation runner, metrics, plots
 tests/                pytest suite (fast; heavy model tests marked slow)
 training/             VehiDE YOLO-seg Colab notebook
 results/              public-case outputs, metrics.json/.md, plots
-docs/                 architecture, decisions (+ ADRs in docs/decisions/), limits, report notes
+docs/                 architecture, decisions (+ ADRs in docs/decisions/), limits, report notes, report draft
 contracts/            EvidenceStore JSON schema (extended additively, ADR 0001)
 data/                 synthetic claims, policies, contract; VehiDE download instructions
-app/                  Streamlit demo (in progress)
+app/                  Streamlit demo (UI + tested demo service)
 ```
 
 ## Team
 
-<!-- TODO(TEAM): fill in -->
-| Name | Role | GitHub |
-|---|---|---|
-| _TBD_ | _TBD_ | _TBD_ |
-| _TBD_ | _TBD_ | _TBD_ |
-| _TBD_ | _TBD_ | _TBD_ |
+Team **NeuroLens** (branch `BRANCH_NeuroLens`).
+
+| Member |
+|---|
+| Loqman Makouri |
+| Rida Darrai |
 
 ## Data and security
 
