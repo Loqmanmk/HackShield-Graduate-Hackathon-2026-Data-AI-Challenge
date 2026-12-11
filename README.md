@@ -1,124 +1,265 @@
-# VeriClaim Hackathon
+# VeriClaim: traceable automobile-claim triage
 
-VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+VeriClaim reads an automobile insurance claim file: the claim form (JSON), damage images, a
+repair estimate (TXT/PDF), the policy and the contract clauses. It returns a decision that can
+be audited:
 
-Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+- a **decision**: `covered` / `not_covered` / `undetermined`
+- a **route**: `automatic` / `human_review` / `fraud_review`
+- an explainable **fraud-risk score** with the signals behind it (a risk, never a verdict)
+- **citations**: every evidence id and contract clause (`C-01` … `C-05`) used, each checked to exist
+- a **confidence**, a per-step **trace** (latency, errors) and a **draft letter**
 
-## Demarrage rapide
+The whole pipeline runs **offline, with no API key**. Orchestration is plain Python with fixed
+steps. The arbiter is **blind**: it sees only the validated `EvidenceStore`, never the raw files.
 
-1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
-2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
-3. Executer la chaine sur [data/sample-claim](data/sample-claim/).
-4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
-5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
-6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
-7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
-8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
+> HackShield Graduate Hackathon 2026, Data & AI Challenge. The organizers' starter docs (in
+> French) are kept: [BRIEF.md](BRIEF.md), [ARCHITECTURE.md](ARCHITECTURE.md),
+> [EVALUATION.md](EVALUATION.md), [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md),
+> [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md), [SUBMISSION.md](SUBMISSION.md),
+> [COLLABORATION.md](COLLABORATION.md), [DATASETS.md](DATASETS.md).
 
-## Installation (equipe)
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph RAW["Raw claim file (paths, bytes)"]
+        F[claim form JSON]
+        P[policy]
+        D[estimate TXT/PDF]
+        I[damage images]
+        K[contract clauses .md]
+    end
+
+    F & P & D & I --> IN[intake<br/>validate + resolve + sha256]
+    IN --> FA[form agent]
+    IN --> DA[document agent<br/>regex extractor]
+    IN --> AA[attachment agent]
+    IN --> IA[image agent<br/>pixels only]
+    FA & DA & AA & IA --> CO[consistency<br/>cross-modal checks]
+    CO --> FR[fraud<br/>weighted signals]
+    K --> CA[contract agent<br/>BM25 ranking]
+    FR --> CA
+    CA --> ES[(EvidenceStore<br/>validated, frozen)]
+    FA & DA & AA & IA & CO & FR --> ES
+
+    ES --> AR{{blind arbiter<br/>7 ordered rules}}
+    AR --> CV[citations validator]
+    CV -->|valid| LE[draft letter]
+    CV -->|invalid id| RJ[REJECTED<br/>citation_invalid → human_review]
+    LE --> OUT[Decision + Trace + letter<br/>results/CLAIM_ID.json]
+
+    RAW -. no access .-x AR
+```
+
+| Step | Module | Produces |
+|---|---|---|
+| Intake | `vericlaim/intake.py` | validated `Claim` + `Policy`, attachments classified by type, `invalid_input` on bad input (never raises) |
+| Form agent | `vericlaim/agents/form_agent.py` | `ev-form-*`, `ev-policy-*` |
+| Document agent | `vericlaim/agents/document_agent.py` | `ev-pdf-estimate-amount / -date / -zone / -reference` |
+| Image agent | `vericlaim/agents/image_agent.py` | `ev-img-<file>-quality`, `-damage` (from pixels; SVG text is stripped before rendering) |
+| Consistency | `vericlaim/consistency.py` | `consistent` / `ambiguous` / `inconsistent` + issues |
+| Fraud | `vericlaim/fraud.py` | score in [0, 1], level, signal list (id, weight, evidence ids, reason) |
+| Contract agent | `vericlaim/agents/contract_agent.py` | `ev-contract-c-01` … `c-05`, ranked by BM25 |
+| Arbiter | `vericlaim/arbiter.py` | `Decision`; reads only the `EvidenceStore` |
+| Citations | `vericlaim/citations.py` | rejects any decision that cites an id missing from the store |
+| Letter | `vericlaim/letter.py` | template letter, accusatory-wording guard |
+
+Arbiter rules, first match wins. Each branch carries its own citations:
+
+1. Store invalid or required evidence unreadable → `undetermined`, `human_review` (C-03)
+2. Incident date outside the policy dates → `not_covered` (C-01)
+3. Incident type not covered by the policy → `not_covered` (C-02)
+4. Required evidence missing (estimate or image) → `undetermined`, `human_review` (C-03)
+5. Fraud score ≥ 0.25 or sources inconsistent → `undetermined`, `fraud_review` (C-01, C-04)
+6. Low confidence or ambiguous sources → `human_review`
+7. Otherwise → `covered`, `automatic`, eligible = min(estimate, declared) − deductible (C-01, C-05)
+
+The blind-arbiter guarantee is a test, not a promise. `tests/test_arbiter_blind.py` checks the
+arbiter's imports and its signature. It also re-runs the decision after the raw files are deleted.
+
+More detail: [docs/architecture.md](docs/architecture.md) (design patterns, evidence ids),
+[docs/decisions.md](docs/decisions.md) (why rules, why BM25, thresholds), and
+[docs/limits.md](docs/limits.md).
+
+## Install
+
+Python 3.11+.
 
 ```bash
-python -m venv .venv && .venv\Scripts\activate   # Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev]"                          # pdfplumber est une dependance de base
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"            # core + tests/lint (pdfplumber is a core dependency)
+pip install -e ".[eval]"           # matplotlib, for the evaluation plots
+pip install -e ".[vision]"         # Ultralytics + cairosvg, for the YOLO image backend
 pytest -q
 ```
 
-## Executer VeriClaim (hors ligne, sans cle API)
+## Run (offline, no API key)
+
+No `.env` is needed. Every setting has a default in `vericlaim/config.py`. To override one, set
+it as `VERICLAIM_<NAME>`, for example `VERICLAIM_IMAGE_BACKEND=yolo`. See [.env.example](.env.example).
 
 ```bash
-python -m vericlaim batch data/synthetic-dataset/claims.json --out results/   # 4 cas publics
-python -m vericlaim run data/synthetic-dataset/claims.json --index 2           # un seul dossier
-python -m eval.retrieval_eval                                                 # recall@k des clauses
-python -m eval.make_holdout --out eval/holdout --seed 2026                    # validation (60 cas)
-python -m eval.make_holdout --out eval/holdout_test --seed 2027 --role test   # test (60 cas, jamais utilise pour regler)
-python -m vericlaim batch eval/holdout/claims.json --out results/holdout/     # executer le holdout
-pip install -e ".[eval]"                                                      # matplotlib (graphiques)
-python -m vericlaim eval --out results/metrics.json                          # metriques validation + test + publics
+# the 4 public cases -> results/<claim_id>.json + results/example-decision.json + summary table
+python -m vericlaim batch data/synthetic-dataset/claims.json --out results/
+
+# one claim
+python -m vericlaim run data/synthetic-dataset/claims.json --index 2
+
+# evaluation: validation (seed 2026) + test (seed 2027) + public cases
+python -m eval.make_holdout --out eval/holdout --seed 2026
+python -m eval.make_holdout --out eval/holdout_test --seed 2027 --role test
+python -m vericlaim eval --out results/metrics.json   # also metrics.md, plots/, report notes
+
+# clause-retrieval recall@k
+python -m eval.retrieval_eval
 ```
 
-`eval` ecrit `results/metrics.json`, `results/metrics.md` (tableaux, matrices de confusion,
-balayage du seuil fraude, exemples corrects / erreurs / faux positifs / faux negatifs avec leur
-raison) et `results/plots/*.png`, et met a jour le bloc genere de `docs/report-notes.md`.
-Definitions des metriques : `docs/decisions/0007-evaluation-protocol.md`. Le seuil de revue
-fraude (0.25) est choisi sur la validation (seed 2026) ; les chiffres finaux sont ceux du
-test (seed 2027) : `docs/decisions/0008-fraud-threshold-selection.md`.
+Policies and the contract are read next to the claims file (`policies.json`, `contracts/*.md`).
+Use `--policies` / `--contract` to point elsewhere.
 
-`batch` ecrit `results/<claim_id>.json` (decision + trace par etape, EvidenceStore, projet de
-lettre), `results/example-decision.json` et affiche un tableau recapitulatif. Les polices et le
-contrat sont lus a cote du fichier de dossiers (`policies.json`, `contracts/*.md`), sinon
-`--policies` / `--contract`. Regles de l'arbitre : `docs/decisions/0004-arbiter-rules-and-confidence.md`.
+## Run with an LLM
 
-### Agent image (vision sur les pixels)
+**Not available yet.** `vericlaim/llm/` holds only the `LLMProvider` interface stubs. No LLM is
+called anywhere, and every number below comes from the offline path. When the LLM layer lands,
+it will be optional and sit behind that interface. Its outputs will be parsed with Pydantic,
+retried at most twice, and replaced by the local path on failure.
 
-Par defaut, le backend `heuristic` tourne hors ligne. Il est volontairement faible et
-etiquete `weak`. Les textes `<title>/<desc>/<text>` des SVG sont retires avant le rendu et ne
-servent jamais de prediction. Pour le modele YOLO-seg entraine sur VehiDE :
+## Image model: VehiDE
 
-1. Ouvrir `training/vehide_train.ipynb` dans Google Colab (GPU T4). Ajouter les secrets Colab
-   `KAGGLE_USERNAME` et `KAGGLE_KEY`, puis `Run all` (~2-2.5 h pour 40 epoques).
-2. Placer `vehide-best.pt` dans `models/` (ignore par git) et `vision_metrics.json` dans `results/`.
-3. `pip install -e ".[vision]"`, puis lancer avec `VERICLAIM_IMAGE_BACKEND=yolo`.
-   Sans poids, l'agent retombe sur l'heuristique et l'indique dans chaque preuve
-   (`fallback_reason`). Choix et limites : `docs/decisions/0005-image-agent.md`.
+The default `heuristic` image backend runs offline. It is deliberately weak and labelled
+`weak` in every evidence it writes. For real photos the image agent uses a YOLO segmentation
+model trained on **VehiDE**: about 13,945 images and 32,000+ annotated damage instances,
+Apache 2.0 license.
+[Kaggle page](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection),
+download steps in [data/vehide/README.md](data/vehide/README.md). Images and weights are never committed.
 
-`data/sample-claim/repair-estimate.pdf` est un PDF **synthetique** genere a partir de
-`repair-estimate.txt` : `python -m eval.synth_pdf data/sample-claim/repair-estimate.txt data/sample-claim/repair-estimate.pdf`.
+1. Open [training/vehide_train.ipynb](training/vehide_train.ipynb) in Google Colab (T4 GPU).
+   Add the Colab secret `KAGGLE_API_TOKEN`, or `KAGGLE_USERNAME` + `KAGGLE_KEY`, and enable
+   notebook access. Then use `Run all`: about 2–2.5 h for 40 epochs.
+2. Put `vehide-best.pt` in `models/` (gitignored) and `vision_metrics.json` in `results/`.
+3. `pip install -e ".[vision]"`, then run with `VERICLAIM_IMAGE_BACKEND=yolo`.
+   If the weights are missing, the agent falls back to the heuristic and records
+   `fallback_reason` in each evidence.
 
-## Travail demande aux equipes
+<!-- TODO(YOLO): fill in when Colab training finishes ─────────────────────────── -->
+> **🚧 PLACEHOLDER: trained YOLO model results (training in progress on Colab)**
+>
+> | Metric (VehiDE val split) | Value |
+> |---|---|
+> | mAP50 (mask) | _TBD_ |
+> | mAP50-95 (mask) | _TBD_ |
+> | Per-class mAP50 | _TBD (see `results/vision_metrics.json`)_ |
+> | Epochs / image size / base model | _TBD_ |
+> | Inference latency per image (CPU) | _TBD_ |
+>
+> - Weights: `models/vehide-best.pt`, _where to download them: TBD_
+> - Pipeline metrics with `VERICLAIM_IMAGE_BACKEND=yolo`: _TBD (re-run `python -m vericlaim eval`)_
+<!-- /TODO(YOLO) ─────────────────────────────────────────────────────────────── -->
 
-Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
+Design and limits of the image agent: [ADR 0005](docs/decisions/0005-image-agent.md).
 
-Le prototype doit au minimum :
+## Results: the 4 public cases
 
-- recevoir et valider un dossier de sinistre ;
-- analyser au moins deux modalites, par exemple formulaire + image ou formulaire + document ;
-- produire des conclusions structurees dans l'EvidenceStore ;
-- rechercher les clauses pertinentes du contrat et citer les preuves utilisees ;
-- calculer un score de risque de fraude avec des signaux explicables ;
-- prendre une decision ou orienter le dossier vers une revue humaine ;
-- gerer au moins un fichier manquant, une information contradictoire ou une sortie invalide ;
-- fournir une demonstration, des tests et des mesures ;
-- documenter les choix techniques, les limites, la latence et le cout estime.
+Command: `python -m vericlaim batch data/synthetic-dataset/claims.json --out results/` (offline,
+heuristic image backend). All 4 match the expected results.
 
-Les equipes peuvent choisir le niveau de base, intermediaire ou avance decrit dans [BRIEF.md](BRIEF.md). Elles doivent privilegier une chaine complete et mesuree plutot qu'une couverture superficielle de toutes les modalites.
+| Claim | Decision | Route | Fraud risk (score) | Eligible | Clauses cited | Why |
+|---|---|---|---|---|---|---|
+| CLM-SYN-001 | covered | automatic | low (0.15) | 1550 EUR | C-01, C-05 | Collision within the policy dates; 1850 − 300 deductible |
+| CLM-SYN-002 | undetermined | human_review | unknown (0.00) | – | C-03 | No repair estimate: missing evidence, not fraud |
+| CLM-SYN-003 | undetermined | fraud_review | high (1.00) | – | C-01, C-04 | Declared 9800 vs estimate 1850; estimate dated before the incident; hedged description |
+| CLM-SYN-004 | not_covered | automatic | low (0.00) | – | C-02 | Mechanical failure; the policy covers only third-party liability |
 
-## Dataset principal recommande
+Full output with evidences, trace and letter: [results/example-decision.json](results/example-decision.json)
+and `results/CLM-SYN-00*.json`.
 
-Le projet recommande **VehiDE** pour l'analyse des dommages automobiles. Il contient environ 13 945 photos haute resolution et plus de 32 000 instances annotees. La page du dataset indique une licence Apache 2.0. Les instructions de telechargement reproductibles sont dans [data/vehide/README.md](data/vehide/README.md).
+## Key metrics
 
-Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque equipe les telecharge localement.
+Measured offline with the heuristic image backend. The **test** set (seed 2027, 60 cases) was
+never used for any choice. The fraud threshold 0.25 was selected on the separate validation
+set (seed 2026) ([ADR 0008](docs/decisions/0008-fraud-threshold-selection.md)). Full tables,
+confusion matrices and examples: [results/metrics.md](results/metrics.md), plots in
+[results/plots/](results/plots/).
 
-Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
+| Metric | Test (60) | Public (4) |
+|---|---|---|
+| Decision accuracy | 93.3 % | 100 % |
+| Decision + route accuracy | 90.0 % | 100 % |
+| Invalid-citation rate | **0.0 %** | **0.0 %** |
+| Fraud flag precision / recall / F1 | 90.0 % / 69.2 % / 78.3 % | 100 % / 100 % / 100 % |
+| Human-review rate (expected) | 51.7 % (58.3 %) | 50.0 % (50.0 %) |
+| Extraction field accuracy (micro) | 98.4 % | n/a |
+| Output schema errors / LLM regenerations | 0 / 0 | 0 / 0 |
+| Latency per claim, mean / p95 | 62.9 / 78.2 ms | 82.8 / 114.1 ms |
+| Cost per claim | 0 EUR (no paid API) | 0 EUR |
 
+Accuracy by difficulty on test: easy 100 % (34), borderline 94.1 % (17), hard 44.4 % (9).
+All 19 simulated degradations were routed correctly: 18 missing, corrupt, blurred or
+unsupported estimates or images, plus 1 run with the YOLO weights missing. The 2 LLM-failure
+cases (invalid JSON, LLM unavailable) cannot be simulated until the LLM layer exists.
 
+## Demo (Streamlit)
 
-## Principes non negociables
+<!-- TODO(DEMO): fill in when feature/demo is merged ──────────────────────────── -->
+> **🚧 PLACEHOLDER: Streamlit demo (in progress on branch `feature/demo`, `app/`)**
+>
+> ```bash
+> pip install -e ".[app]"
+> streamlit run app/streamlit_app.py
+> ```
+>
+> | Scenario | Claim | What to show |
+> |---|---|---|
+> | Normal case | _TBD_ | _TBD_ |
+> | Suspicious case | _TBD_ | _TBD_ |
+> | Degraded case | _TBD_ | _TBD_ |
+>
+> _Screenshots: TBD (`docs/img/…`)_
+<!-- /TODO(DEMO) ─────────────────────────────────────────────────────────────── -->
 
-- Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
-- L'arbitre ne lit que l'EvidenceStore, jamais les pieces brutes.
-- Toute affirmation de decision doit citer un `evidence_id` existant.
-- Une sortie invalide doit etre rejetee explicitement et rester observable.
-- Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
+## Limits (short)
 
-## Structure
+- The vision is weak without YOLO. The heuristic cannot tell an intact car from a damaged one
+  reliably (image_content cases: 0/2 on test). It also knows no vehicle side, so image-vs-text
+  location checks rarely fire.
+- Duplicate estimates are detected within one batch only. There is no claim history store.
+- Extraction is regex-based (labelled FR/EN lines). There is no OCR and no LLM extractor yet.
+- All data is synthetic, and the holdout was written by the team that wrote the rules. Expect
+  lower real-world performance.
+- No LLM layer yet, and the letter is a fixed template per outcome.
+
+Full list with the measured cases: [docs/limits.md](docs/limits.md).
+
+## Repository layout
 
 ```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+vericlaim/            core package (intake, agents/, vision/, consistency, fraud, arbiter,
+                      citations, letter, orchestrator, cli, config)
+eval/                 holdout generator, evaluation runner, metrics, plots
+tests/                pytest suite (fast; heavy model tests marked slow)
+training/             VehiDE YOLO-seg Colab notebook
+results/              public-case outputs, metrics.json/.md, plots
+docs/                 architecture, decisions (+ ADRs in docs/decisions/), limits, report notes
+contracts/            EvidenceStore JSON schema (extended additively, ADR 0001)
+data/                 synthetic claims, policies, contract; VehiDE download instructions
+app/                  Streamlit demo (in progress)
 ```
 
-## Services optionnels
+## Team
 
-Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+<!-- TODO(TEAM): fill in -->
+| Name | Role | GitHub |
+|---|---|---|
+| _TBD_ | _TBD_ | _TBD_ |
+| _TBD_ | _TBD_ | _TBD_ |
+| _TBD_ | _TBD_ | _TBD_ |
 
-## Licence des donnees
+## Data and security
 
-Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+- All claim data in this repository is **synthetic**. No real personal data is included.
+- VehiDE images and model weights are downloaded locally and never committed (`.gitignore`).
+- Secrets belong in a local `.env` (gitignored). The pipeline needs none of them.
+- Data licenses: VehiDE is Apache 2.0, as stated on its Kaggle page. The synthetic dataset and
+  sample claim come from the organizers' starter kit.

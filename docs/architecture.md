@@ -1,7 +1,72 @@
 # VeriClaim architecture
 
-Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file records what is
-**implemented** and the design choices behind it.
+This file records what is **implemented** and the design choices behind it. The target
+architecture from the organizers is in [ARCHITECTURE.md](../ARCHITECTURE.md). Why each choice was
+made: [decisions.md](decisions.md). What it cannot do: [limits.md](limits.md).
+
+## Pipeline overview
+
+```mermaid
+flowchart LR
+    subgraph RAW["Raw claim file (paths, bytes)"]
+        F[claim form JSON]
+        P[policy]
+        D[estimate TXT/PDF]
+        I[damage images]
+        K[contract clauses .md]
+    end
+
+    F & P & D & I --> IN[intake<br/>validate + resolve + sha256]
+    IN --> FA[form agent]
+    IN --> DA[document agent<br/>regex extractor]
+    IN --> AA[attachment agent]
+    IN --> IA[image agent<br/>pixels only]
+    FA & DA & AA & IA --> CO[consistency<br/>cross-modal checks]
+    CO --> FR[fraud<br/>weighted signals]
+    K --> CA[contract agent<br/>BM25 ranking]
+    FR --> CA
+    CA --> ES[(EvidenceStore<br/>validated, frozen)]
+    FA & DA & AA & IA & CO & FR --> ES
+
+    ES --> AR{{blind arbiter<br/>7 ordered rules}}
+    AR --> CV[citations validator]
+    CV -->|valid| LE[draft letter]
+    CV -->|invalid id| RJ[REJECTED<br/>citation_invalid → human_review]
+    LE --> OUT[Decision + Trace + letter<br/>results/CLAIM_ID.json]
+
+    RAW -. no access .-x AR
+```
+
+`orchestrator.Pipeline` runs these steps in a fixed order. No LLM ever chooses which step runs.
+
+| # | Step | Input | Output | Error states it can raise |
+|---|---|---|---|---|
+| 0 | `intake` | claims file, policies, attachment paths | `ClaimContext` (claim + policy + classified attachments + sha256) | `invalid_input` (bad JSON, missing policy, file not found, unsupported type) |
+| 1 | extraction agents (`form`, `document`, `attachment`, `image`) | `ClaimContext` | evidences (`ev-form-*`, `ev-policy-*`, `ev-pdf-*`, `ev-img-*`) | `extraction_failed`, `low_quality` (each agent catches its own exceptions) |
+| 2 | `consistency` | evidences | status + issues | none: nothing comparable means `ambiguous` |
+| 3 | `fraud` | evidences + consistency | score, level, signals | none: no estimate means risk `unknown` |
+| 4 | `contract_agent` | evidences + issues + signal ids (`RetrievalInput`) | `ev-contract-c-01…05`, BM25-ranked | none |
+| 5 | `EvidenceStore` | everything above | validated, frozen store (referential integrity) | `invalid_input` |
+| 6 | `arbiter` | **store + settings only** | `Decision` | `needs_human_review` |
+| 7 | `citations` | decision + store | accepted, or a new rejected decision | `citation_invalid` → human_review |
+| 8 | `letter` | decision | draft text, wording-checked | none (`LetterError` on accusatory wording) |
+
+Each step is timed into the `Trace` (`latency_ms`, errors). A failed step pushes the claim
+towards human review instead of crashing the batch.
+
+### Blind-arbiter guarantee
+`arbiter.decide(store, settings)` receives no paths and imports no loader.
+`tests/test_arbiter_blind.py` proves this four ways: the allowed-imports graph, no file-access
+calls in the arbiter's modules, the `decide` signature, and the same decision after the raw
+attachment files are deleted.
+
+### Offline and degraded behaviour
+- No `.env` and no API key are needed. All defaults live in `config.py` (env prefix
+  `VERICLAIM_`). Cost per claim: 0 EUR.
+- `VERICLAIM_IMAGE_BACKEND=yolo` without weights falls back to the heuristic and records
+  `fallback_reason` in each image evidence.
+- Missing evidence → rule 4 (C-03, risk `unknown`), never fraud. Unusable evidence → rule 1.
+  All 19 simulated degradations on the test set were routed correctly (`results/metrics.md`).
 
 ## Status
 | Module | State |
@@ -33,7 +98,7 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 | `arbiter.py` | done — BLIND: 7 ordered rule objects over the `EvidenceStore`, confidence = weakest cited evidence (ADR 0004) |
 | `citations.py` | done — existence + support checks; invalid → new rejected decision, `citation_invalid`, human_review |
 | `orchestrator.py` | done — `Pipeline`: agents → consistency → fraud → retrieval → store → arbiter → citations → letter; per-step `Trace`; degraded paths; agent registry |
-| `letter.py` | started — deterministic template per outcome, accusatory-wording guard (full letter: Phase 12) |
+| `letter.py` | started — deterministic English template per outcome, accusatory-wording guard (FR/EN letter + optional LLM rewrite: Phase 12, not done) |
 | `cli.py` | done — `run` / `batch` → `results/<claim_id>.json`, `example-decision.json`, summary table |
 | `eval/retrieval_eval.py` | done — recall@1/3/5 of `required_citations`, on the real pipeline, with and without Phase 5 findings → `results/retrieval.json` |
 | `eval/synth_pdf.py` | done — deterministic dependency-free text-PDF writer for fixtures/holdout |
@@ -45,6 +110,8 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 | `eval/truth.py`, `eval/runner.py` | done — one `CaseTruth` for both sets (adapter); runs a set as one batch, re-runs it for each applicable runtime simulation (`SIMULATIONS` registry) |
 | `eval/metrics.py`, `eval/scoring.py` | done — pure maths (accuracy, confusion, P/R/F1, sweep, p95); one scoring function per metric section |
 | `eval/examples.py`, `eval/report.py`, `eval/plots.py` | done — examples with reasons; markdown tables; matplotlib PNGs (optional `eval` extra, Agg) |
+| `llm/provider.py`, `llm/structured.py` | **stubs**: docstrings only; no LLM path exists yet (Phase 8) |
+| `app/streamlit_app.py` | in progress on branch `feature/demo` (not documented here until merged) |
 | others | stubs |
 
 ### Evidence ids produced so far

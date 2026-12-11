@@ -23,7 +23,12 @@ dist/
 data/vehide/*
 !data/vehide/README.md
 *.pt
+*.pth
+*.onnx
+*.safetensors
 models/
+kaggle.json
+*.pem
 runs/
 results/tmp/
 
