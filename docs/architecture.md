@@ -38,7 +38,11 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 | `eval/retrieval_eval.py` | done — recall@1/3/5 of `required_citations`, on the real pipeline, with and without Phase 5 findings → `results/retrieval.json` |
 | `eval/synth_pdf.py` | done — deterministic dependency-free text-PDF writer for fixtures/holdout |
 | `eval/make_holdout.py` | done — seeded holdout generator: 60 cases (scenario registry + perturbation operators), hand-written labels, manifest hashes (ADR 0006) |
-| `eval/holdout_labels.py` | done — `HoldoutLabel` schema + `load_labels`, used by Phase 10 |
+| `eval/holdout_labels.py` | done — `HoldoutLabel` schema (+ `ExpectedFields` extraction truth, generator v2) + `load_labels` |
+| `eval/evaluate.py` | done — Phase 10 entry point (`python -m eval.evaluate` / `python -m vericlaim eval`): holdout + public metrics → `results/metrics.json`, `metrics.md`, `plots/`, report-notes block (ADR 0007) |
+| `eval/truth.py`, `eval/runner.py` | done — one `CaseTruth` for both sets (adapter); runs a set as one batch, re-runs it for each applicable runtime simulation (`SIMULATIONS` registry) |
+| `eval/metrics.py`, `eval/scoring.py` | done — pure maths (accuracy, confusion, P/R/F1, sweep, p95); one scoring function per metric section |
+| `eval/examples.py`, `eval/report.py`, `eval/plots.py` | done — examples with reasons; markdown tables; matplotlib PNGs (optional `eval` extra, Agg) |
 | others | stubs |
 
 ### Evidence ids produced so far
@@ -66,4 +70,6 @@ Patterns are used only where they make the code clearer. Planned entries are mar
 | **Factory + Registry** | `orchestrator.EXTRACTION_AGENTS` + `Settings.extraction_agents`, `build_default_pipeline`; `vision.backends.IMAGE_BACKENDS` + `build_backend` (providers: planned) | Open/Closed: the image agent was a registry entry, not an orchestrator edit; a new image backend is one more entry. |
 | **Specification / Rule objects** | `consistency.py` checks, `fraud.py` signal rules (`SIGNAL_RULES`, `DEFAULT_CHECKS`) | Each check/signal is a small class tested alone; adding one is a registry entry (Open/Closed). |
 | **Specification + Chain of Responsibility** | `arbiter.RULES` (`applies` / `result`) | Each rule is a small, independently tested class; ordered list, first match wins; each verdict carries its own citations. |
+| **Adapter** (evaluation) | `eval/truth.py` (`from_label`, `from_public` → `CaseTruth`), `eval/plots.py` (only module importing matplotlib) | One scoring path for two ground-truth formats; plots are optional and skipped without matplotlib. |
+| **Registry** (evaluation) | `eval/runner.SIMULATIONS` | A runtime degradation is one entry (Settings override); one not reproducible yet maps to None and is reported, not faked. |
 | **Pipeline** | `orchestrator.Pipeline` | Deterministic fixed steps; each step timed into the `Trace`; a failed step degrades the claim towards review instead of crashing the batch. Retries come with the LLM layer. |

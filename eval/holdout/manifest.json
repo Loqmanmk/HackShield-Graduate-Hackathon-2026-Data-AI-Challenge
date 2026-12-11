@@ -1,5 +1,5 @@
 {
-  "generator_version": "1",
+  "generator_version": "2",
   "seed": 2026,
   "cases": 60,
   "sha256": {
@@ -117,8 +117,8 @@
     "attachments/CLM-HO-060/estimate.pdf": "daf42b9b943d9e45671bdce848bcc568a90cd0da7cb54de312e92422713b89ad",
     "claims.json": "adfbeffe579e49a66bc63f06a0be88e10b90a7261fdb023922848bff08aa973c",
     "contracts/auto-policy-synthetic.md": "15416552dc8be7a37df9050a4774c3445b5caedd4727353c1066ea6f1fd57500",
-    "labels.json": "39e4e0b939db42219a645ef1914b48844b7b439d38e1ffcdb2498c9618da1982",
+    "labels.json": "31d1149a44b203ca8124400ecb58091e12bdfbecf292de9f0ad71fc5da2b5e5d",
     "policies.json": "7ec05ec2a9d4609ae2ecd169aa847585f7a8148cdf66aaabfc85c5f350089e23",
-    "README.md": "c7079fe6afb249a863c161ddf691610606dc8e6fa16585cff7972bfe22e570e5"
+    "README.md": "9a34cdc467c5c7f7b84125d5a63f4418c4544b304dc17f6f6089173593b75353"
   }
 }

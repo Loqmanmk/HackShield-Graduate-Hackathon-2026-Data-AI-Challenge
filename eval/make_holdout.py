@@ -33,10 +33,11 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from eval.holdout_labels import HoldoutLabel
+from eval.holdout_labels import ExpectedFields, HoldoutLabel
 from eval.synth_pdf import text_pdf_bytes
 
-GENERATOR_VERSION = "1"
+GENERATOR_VERSION = "2"
+"""v2: labels carry `expected_fields` (extraction truth); attachment bytes unchanged."""
 DEFAULT_SEED = 2026
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "data" / "synthetic-dataset" / "contracts" / "auto-policy-synthetic.md"
@@ -719,8 +720,39 @@ def claim_record(case: Case, names: Sequence[str]) -> dict[str, Any]:
 
 
 def label_record(case: Case) -> dict[str, Any]:
-    label = HoldoutLabel.model_validate({"claim_id": case.claim_id, **case.label})
+    fields = expected_fields(case)
+    label = HoldoutLabel.model_validate(
+        {"claim_id": case.claim_id, **case.label, "expected_fields": fields}
+    )
     return label.model_dump(mode="json")
+
+
+IMAGE_DAMAGE_TRUTH: dict[str, bool | None] = {
+    "damage": True, "intact": False, "red_car": False, "metadata_trap": False,
+    "blank": None, "blurred": None, "heic": None,
+}  # fmt: skip
+"""Damage drawn per image kind; None = no damage reading is expected (unusable image)."""
+
+
+def expected_fields(case: Case) -> ExpectedFields:
+    """The truth printed in the files, read from the specs that wrote them."""
+    images = tuple(IMAGE_DAMAGE_TRUTH[image.kind] for image in case.images)
+    spec = case.estimate
+    if spec is None or spec.raw is not None:
+        return ExpectedFields(image_damage=images)
+    return ExpectedFields(
+        estimate_amount_eur=spec.amount, estimate_date=spec.issued,
+        estimate_reference=spec.reference, estimate_zone=_printed_zone(spec), image_damage=images,
+    )  # fmt: skip
+
+
+def _printed_zone(spec: EstimateSpec) -> str | None:
+    """The zone line of `estimate_lines`: none in the table layout."""
+    if spec.style.startswith("fr"):
+        return spec.zone_fr
+    if spec.style.startswith("en"):
+        return spec.zone_en
+    return None
 
 
 # ------------------------------------------------------------------------- output

@@ -31,7 +31,14 @@ python -m vericlaim run data/synthetic-dataset/claims.json --index 2           #
 python -m eval.retrieval_eval                                                 # recall@k des clauses
 python -m eval.make_holdout --out eval/holdout --seed 2026                    # holdout (60 cas, etiquetes)
 python -m vericlaim batch eval/holdout/claims.json --out results/holdout/     # executer le holdout
+pip install -e ".[eval]"                                                      # matplotlib (graphiques)
+python -m vericlaim eval --cases eval/holdout --out results/metrics.json      # metriques holdout + publics
 ```
+
+`eval` ecrit `results/metrics.json`, `results/metrics.md` (tableaux, matrices de confusion,
+balayage du seuil fraude, exemples corrects / erreurs / faux positifs / faux negatifs avec leur
+raison) et `results/plots/*.png`, et met a jour le bloc genere de `docs/report-notes.md`.
+Definitions des metriques : `docs/decisions/0007-evaluation-protocol.md`.
 
 `batch` ecrit `results/<claim_id>.json` (decision + trace par etape, EvidenceStore, projet de
 lettre), `results/example-decision.json` et affiche un tableau recapitulatif. Les polices et le

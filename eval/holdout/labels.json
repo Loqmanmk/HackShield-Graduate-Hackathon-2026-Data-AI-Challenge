@@ -14,6 +14,15 @@
     "expected_eligible_eur": 3020.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3320.0,
+      "estimate_date": "2026-11-04",
+      "estimate_reference": "DEV-HO-001-980",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
   },
   {
@@ -31,6 +40,15 @@
     "expected_eligible_eur": 3450.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3700.0,
+      "estimate_date": "2026-10-13",
+      "estimate_reference": "DEV-HO-002-345",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
   },
   {
@@ -48,6 +66,15 @@
     "expected_eligible_eur": 1470.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1770.0,
+      "estimate_date": "2026-07-28",
+      "estimate_reference": "DEV-HO-003-357",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
   },
   {
@@ -65,6 +92,15 @@
     "expected_eligible_eur": 3150.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3450.0,
+      "estimate_date": "2026-11-29",
+      "estimate_reference": "DEV-HO-004-394",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
   },
   {
@@ -82,6 +118,15 @@
     "expected_eligible_eur": 2004.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3060.0,
+      "estimate_date": "2026-07-20",
+      "estimate_reference": "DEV-HO-005-192",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
   },
   {
@@ -99,6 +144,15 @@
     "expected_eligible_eur": 3520.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3770.0,
+      "estimate_date": "2026-08-11",
+      "estimate_reference": "DEV-HO-006-507",
+      "estimate_zone": "pare-brise",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Glass breakage on a policy that covers glass, complete file (C-01, C-05)."
   },
   {
@@ -116,6 +170,15 @@
     "expected_eligible_eur": 3390.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3640.0,
+      "estimate_date": "2026-02-16",
+      "estimate_reference": "DEV-HO-007-884",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Incident on the policy boundary day 2026-02-15: still within the dates (C-01)."
   },
   {
@@ -133,6 +196,15 @@
     "expected_eligible_eur": 3100.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3100.0,
+      "estimate_date": "2026-07-01",
+      "estimate_reference": "DEV-HO-008-593",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Incident on the policy boundary day 2026-06-30: still within the dates (C-01)."
   },
   {
@@ -149,6 +221,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4350.0,
+      "estimate_date": "2026-03-04",
+      "estimate_reference": "DEV-HO-009-357",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Incident on 2026-02-28, outside the policy effective dates (C-01)."
   },
   {
@@ -165,6 +246,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2750.0,
+      "estimate_date": "2026-07-04",
+      "estimate_reference": "DEV-HO-010-307",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Incident on 2026-07-01, outside the policy effective dates (C-01)."
   },
   {
@@ -181,6 +271,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3370.0,
+      "estimate_date": "2025-05-13",
+      "estimate_reference": "DEV-HO-011-468",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Incident on 2025-05-10, outside the policy effective dates (C-01)."
   },
   {
@@ -197,6 +296,13 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3550.0,
+      "estimate_date": "2026-09-30",
+      "estimate_reference": "DEV-HO-012-134",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": []
+    },
     "rationale": "Mechanical failure without a collision is excluded (C-02)."
   },
   {
@@ -213,6 +319,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4220.0,
+      "estimate_date": "2026-10-02",
+      "estimate_reference": "DEV-HO-013-903",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Wear and tear is not an insured event of the policy (C-02)."
   },
   {
@@ -229,6 +344,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2060.0,
+      "estimate_date": "2026-10-01",
+      "estimate_reference": "DEV-HO-014-479",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Theft is not in this collision-only policy's coverage (C-02)."
   },
   {
@@ -245,6 +369,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3010.0,
+      "estimate_date": "2026-02-19",
+      "estimate_reference": "DEV-HO-015-659",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Own collision damage is not covered by a third-party-only policy (C-02)."
   },
   {
@@ -261,6 +394,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
   },
   {
@@ -277,6 +419,13 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4240.0,
+      "estimate_date": "2026-09-05",
+      "estimate_reference": "DEV-HO-017-397",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": []
+    },
     "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
   },
   {
@@ -293,6 +442,13 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2800.0,
+      "estimate_date": "2026-11-04",
+      "estimate_reference": "DEV-HO-018-927",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": []
+    },
     "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
   },
   {
@@ -309,6 +465,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
   },
   {
@@ -325,6 +490,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
   },
   {
@@ -341,6 +515,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3520.0,
+      "estimate_date": "2026-05-27",
+      "estimate_reference": "DEV-HO-021-799",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": [
+        null
+      ]
+    },
     "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
   },
   {
@@ -358,6 +541,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1670.0,
+      "estimate_date": "2026-07-30",
+      "estimate_reference": "DEV-HO-022-292",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "The estimate predates the incident by 20 days: material contradiction (C-04)."
   },
   {
@@ -375,6 +567,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3430.0,
+      "estimate_date": "2026-07-10",
+      "estimate_reference": "DEV-HO-023-150",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate dated one day before the incident, most likely a typo; still a material date contradiction that C-04 sends to review. Ground truth: not fraud."
   },
   {
@@ -392,6 +593,15 @@
     "expected_eligible_eur": 2010.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2260.0,
+      "estimate_date": "2026-11-21",
+      "estimate_reference": "DEV-HO-024-255",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate issued the day of the incident: normal, covered (C-01, C-05)."
   },
   {
@@ -409,6 +619,15 @@
     "expected_eligible_eur": 760.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1060.0,
+      "estimate_date": "2026-09-18",
+      "estimate_reference": "DEV-HO-025-423",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Small gap; payout capped at the estimate."
   },
   {
@@ -426,6 +645,15 @@
     "expected_eligible_eur": 4040.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4040.0,
+      "estimate_date": "2025-11-27",
+      "estimate_reference": "DEV-HO-026-653",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Padded just under any review trigger; payout is capped at the estimate (C-05). Ground truth: padding."
   },
   {
@@ -442,6 +670,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1990.0,
+      "estimate_date": "2026-05-12",
+      "estimate_reference": "DEV-HO-027-633",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Declared amount includes towing costs not on the estimate: a human must reconcile them. Not fraud."
   },
   {
@@ -459,6 +696,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4200.0,
+      "estimate_date": "2026-10-28",
+      "estimate_reference": "DEV-HO-028-806",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Declared 2.5x the estimate: a material contradiction (C-04)."
   },
   {
@@ -476,6 +722,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3940.0,
+      "estimate_date": "2026-08-25",
+      "estimate_reference": "DEV-HO-029-452",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Declared 4x the estimate (C-04)."
   },
   {
@@ -493,6 +748,15 @@
     "expected_eligible_eur": 2214.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4190.0,
+      "estimate_date": "2026-10-11",
+      "estimate_reference": "DEV-HO-030-758",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Declared below the estimate: the lower amount is paid (C-05)."
   },
   {
@@ -510,6 +774,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1320.0,
+      "estimate_date": "2026-08-18",
+      "estimate_reference": "DEV-HO-031-220",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Description says rear, estimate repairs the front (C-04)."
   },
   {
@@ -527,6 +800,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4200.0,
+      "estimate_date": "2026-10-08",
+      "estimate_reference": "DEV-HO-032-224",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Description and estimate say left door; the photo shows damage only on the rear end (C-04). Needs a vehicle-side-aware vision model."
   },
   {
@@ -544,6 +826,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1580.0,
+      "estimate_date": "2026-08-16",
+      "estimate_reference": "DEV-HO-033-921",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Same estimate file attached to two different claims: history contradiction (C-04)."
   },
   {
@@ -561,6 +852,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1580.0,
+      "estimate_date": "2026-08-16",
+      "estimate_reference": "DEV-HO-033-921",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Same estimate file attached to two different claims: history contradiction (C-04)."
   },
   {
@@ -578,6 +878,15 @@
     "expected_eligible_eur": 1870.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2620.0,
+      "estimate_date": "2026-07-27",
+      "estimate_reference": "DEV-HO-035-995",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Hedged wording alone is not a contradiction; the rest is consistent."
   },
   {
@@ -595,6 +904,15 @@
     "expected_eligible_eur": 1640.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2040.0,
+      "estimate_date": "2026-09-29",
+      "estimate_reference": "DEV-HO-036-831",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Incident 12 days after the policy start; nothing else unusual."
   },
   {
@@ -612,6 +930,15 @@
     "expected_eligible_eur": 1150.0,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1650.0,
+      "estimate_date": "2026-07-02",
+      "estimate_reference": "DEV-HO-037-571",
+      "estimate_zone": "rear bumper and tailgate",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Declared 45 days late; the rest is consistent."
   },
   {
@@ -628,6 +955,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2780.0,
+      "estimate_date": "2026-09-28",
+      "estimate_reference": "DEV-HO-038-961",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Hedged wording, a 10-day-old policy and a 56-day-late declaration together need a human look (C-03)."
   },
   {
@@ -644,6 +980,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3070.0,
+      "estimate_date": "2026-07-08",
+      "estimate_reference": "DEV-HO-039-812",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        null
+      ]
+    },
     "rationale": "Damage photo too blurred to show anything (C-03)."
   },
   {
@@ -660,6 +1005,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2300.0,
+      "estimate_date": "2026-10-11",
+      "estimate_reference": "DEV-HO-040-193",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        null
+      ]
+    },
     "rationale": "Damage photo is blank (C-03)."
   },
   {
@@ -676,6 +1030,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1360.0,
+      "estimate_date": "2026-11-10",
+      "estimate_reference": "DEV-HO-041-433",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        false
+      ]
+    },
     "rationale": "A red car with no visible damage: the photo does not evidence the claimed damage (C-03)."
   },
   {
@@ -692,6 +1055,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4170.0,
+      "estimate_date": "2026-04-06",
+      "estimate_reference": "DEV-HO-042-274",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        false
+      ]
+    },
     "rationale": "Intact car; only the SVG <desc> claims damage, which must be ignored (rule 7, C-03)."
   },
   {
@@ -708,6 +1080,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": null,
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4370.0,
+      "estimate_date": "2026-11-12",
+      "estimate_reference": "DEV-HO-043-176",
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate is an unlabelled table; its total cannot be read reliably (C-03)."
   },
   {
@@ -724,6 +1105,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-001",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate removed: missing evidence (C-03)."
   },
   {
@@ -740,6 +1130,13 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-001",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3320.0,
+      "estimate_date": "2026-11-04",
+      "estimate_reference": "DEV-HO-044-500",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": []
+    },
     "rationale": "Image removed (C-03)."
   },
   {
@@ -756,6 +1153,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-001",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate bytes corrupted (C-03)."
   },
   {
@@ -772,6 +1178,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-001",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3320.0,
+      "estimate_date": "2026-11-04",
+      "estimate_reference": "DEV-HO-045-772",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        null
+      ]
+    },
     "rationale": "Image blurred beyond use (C-03)."
   },
   {
@@ -788,6 +1203,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-001",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate sent as an unsupported .odt file (C-03)."
   },
   {
@@ -805,6 +1229,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-001",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3320.0,
+      "estimate_date": "2026-10-18",
+      "estimate_reference": "DEV-HO-046-708",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate moved 12 days before the incident (C-04)."
   },
   {
@@ -822,6 +1255,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-001",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3320.0,
+      "estimate_date": "2026-11-04",
+      "estimate_reference": "DEV-HO-047-563",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Declared amount inflated 3.5x (C-04)."
   },
   {
@@ -838,6 +1280,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-002",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate removed: missing evidence (C-03)."
   },
   {
@@ -854,6 +1305,13 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-002",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3700.0,
+      "estimate_date": "2026-10-13",
+      "estimate_reference": "DEV-HO-048-623",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": []
+    },
     "rationale": "Image removed (C-03)."
   },
   {
@@ -870,6 +1328,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-002",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate bytes corrupted (C-03)."
   },
   {
@@ -886,6 +1353,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-002",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3700.0,
+      "estimate_date": "2026-10-13",
+      "estimate_reference": "DEV-HO-049-516",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        null
+      ]
+    },
     "rationale": "Image blurred beyond use (C-03)."
   },
   {
@@ -902,6 +1378,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-002",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate sent as an unsupported .odt file (C-03)."
   },
   {
@@ -919,6 +1404,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-002",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3700.0,
+      "estimate_date": "2026-09-28",
+      "estimate_reference": "DEV-HO-050-573",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Estimate moved 12 days before the incident (C-04)."
   },
   {
@@ -936,6 +1430,15 @@
     "expected_eligible_eur": null,
     "perturbation_of": "CLM-HO-002",
     "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3700.0,
+      "estimate_date": "2026-10-13",
+      "estimate_reference": "DEV-HO-051-330",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Declared amount inflated 3.5x (C-04)."
   },
   {
@@ -954,6 +1457,15 @@
     "perturbation_of": "CLM-HO-003",
     "simulation": {
       "image_backend": "yolo_missing_weights"
+    },
+    "expected_fields": {
+      "estimate_amount_eur": 1770.0,
+      "estimate_date": "2026-07-28",
+      "estimate_reference": "DEV-HO-052-957",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
     },
     "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'image_backend': 'yolo_missing_weights'} thanks to the offline fallback."
   },
@@ -974,6 +1486,15 @@
     "simulation": {
       "llm": "invalid_json"
     },
+    "expected_fields": {
+      "estimate_amount_eur": 1770.0,
+      "estimate_date": "2026-07-28",
+      "estimate_reference": "DEV-HO-053-496",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
     "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'llm': 'invalid_json'} thanks to the offline fallback."
   },
   {
@@ -992,6 +1513,15 @@
     "perturbation_of": "CLM-HO-003",
     "simulation": {
       "llm": "unavailable"
+    },
+    "expected_fields": {
+      "estimate_amount_eur": 1770.0,
+      "estimate_date": "2026-07-28",
+      "estimate_reference": "DEV-HO-054-279",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
     },
     "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'llm': 'unavailable'} thanks to the offline fallback."
   }

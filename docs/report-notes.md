@@ -104,6 +104,14 @@
     labels disagree with our own thresholds on purpose (×2.5 → fraud_review, duplicate
     estimate → fraud_review) so that Phase 10 measures the gap instead of hiding it.
 
+- Phase 10 (ADR 0007): the evaluation only measures. Thresholds stay as configured, and the
+  fraud threshold sweep is informational. Fraud truth = the injected pattern (`suspicious`),
+  reported for two flags: score >= 0.60, and route = fraud_review (what the system acts on).
+  Extraction truth is copied into the labels from the generator's own specs (generator v2;
+  attachment bytes byte-identical to v1, only labels.json/README/manifest changed). The LLM
+  simulations are reported `simulation_applied = false` until Phase 8: never counted as
+  tested fallbacks.
+
 ## Numbers measured
 - Phase 2: document fields extracted exactly on both sample estimate formats (TXT and PDF:
   amount, currency, date, zone, reference — 5/5 each). Latency on the dev cases: form agent
@@ -156,6 +164,45 @@
   damaged. The pipeline smoke run on the holdout has no crash and 0 invalid citations.
   Accuracy is not looked at before Phase 10. Test suite: 363 tests, ~20 s.
 
+- Phase 10, holdout (60 cases, offline, heuristic image backend; full tables in
+  `results/metrics.md`, generated block at the end of this file):
+  - Decision accuracy 91.7 %, decision + route 88.3 % (easy 34/34, borderline 16/17,
+    hard 3/9). Invalid citations 0/60 (also re-checked with `citations.validate`). Eligible
+    amount exact on 18/18 expected-covered cases. Public set: 4/4 on every metric.
+  - Routing: automatic P 83 % / R 100 %, human_review P 91 % / R 91 %, fraud_review
+    **P 100 % / R 58 %**. The system errs towards paying automatically on the hard
+    contradiction cases. It never sends a clean claim to fraud review.
+  - The 7 decision/route errors are all labelled hard or borderline, and each has a known
+    cause. Duplicate estimate ×2 (HO-033/034): the signal is only 0.15 and the store does
+    not treat it as a contradiction. Image-only location contradiction (HO-032): the
+    heuristic backend gives no vehicle side. Red car and metadata trap (HO-041/042): the
+    image counts as "provided" and an intact photo does not block payment. ×2.5
+    over-declaration (HO-028): below the 3.0 "inconsistent" ratio, so it goes to
+    human_review, not fraud_review. Description-vs-estimate zone (HO-031): flagged
+    ambiguous → human_review, not fraud_review.
+  - Fraud flag by score: **recall 0 %**. The holdout scores top out at 0.40, under the 0.60
+    threshold: single strong signals weigh 0.35 and rarely combine. The fraud_review routes
+    that do happen come from the consistency audit (inconsistent → rule 5). Flag by route:
+    P 85.7 % / R 46.2 % / F1 60 %. Its one "false positive" is HO-023: a one-day estimate
+    typo, labelled not suspicious but expected in fraud review. The sweep peaks at
+    threshold 0.15 (P 69 % / R 85 % / F1 76 %) and has P 89 % / R 62 % at 0.20. These are
+    informational only (see Limits).
+  - Extraction field accuracy (micro) 98.4 %: amount, date and reference 50/51 (the only
+    miss is the unlabelled table estimate HO-043), zone 50/50, image damage 49/50 (the red
+    car is read as damaged).
+  - Robustness: 60/60 decisions, 0 output schema errors, 0 rejected outputs,
+    0 LLM regenerations (no LLM). 5 inputs rejected as `invalid_input` (missing or
+    unsupported attachments), 4 `extraction_failed`, 4 `low_quality`. When an image,
+    document or model is unavailable (9 + 9 + 3 cases), the expected route is reached in
+    100 % of cases. The YOLO-missing-weights simulation really runs and falls back to the
+    heuristic with the same decision. The 2 LLM simulations are not applicable yet.
+  - Latency per claim: mean ~160–220 ms, p95 ~210–400 ms, varying between runs on the
+    same laptop. The image agent is ~90 % of it (SVG render), every other step < 2 ms.
+    Failure rate is 0 % for every step (degradations are recorded as errors, not as
+    failed steps). Cost: 0 EUR/claim (no API call).
+  - Full evaluation run ~25 s. Test suite: 388 tests (+1 slow), ~45 s (the +9 s is the end-to-end
+    evaluation test).
+
 ## Errors seen
 - Phase 1: the first contract round-trip failed because an optional `source_ref=None` was
   dumped as `null`, which the contract rejects. Fixed with `exclude_none` on the contract dump;
@@ -173,6 +220,10 @@
   moved back; git status was clean and all 352 tests passed again.
 - Phase 9: an SVG `feGaussianBlur` blurs with resvg (sharpness 0.4) but cairosvg ignores
   filters, so the holdout's blurred images are Pillow PNGs (renderer-independent).
+
+- Phase 10: the first version counted intake `invalid_input` (missing or unsupported files)
+  as "schema errors" (5). Those are input rejections, so the metrics now report them apart
+  from output schema errors (0).
 
 ## Limits
 - Citation *existence* is not checked by the schema (format only); citations.py will check it.
@@ -216,3 +267,40 @@
   independent of tuning, but not of our assumptions: the formats (labelled FR/EN estimates,
   side-view SVGs with red damage) look like the dev set. The real-world error rate will be
   higher. The LLM-simulation cases cannot exercise an LLM until Phase 8 exists.
+
+- Phase 10: the fraud score alone flags nothing on the holdout (max 0.40 < 0.60). The sweep
+  suggests ~0.15–0.20, but that was measured on the holdout. Changing the threshold from it
+  would turn the holdout into a tuning set, so the threshold stays. A move to 0.20–0.35 is
+  a candidate decision for the team, and would need a fresh holdout (new seed) to measure it.
+- Phase 10: 13 suspicious cases and 12 expected fraud_review cases is small. One case moves
+  recall by about 8 points.
+- Phase 10: no LLM path was exercised (Phase 8 not built). Regenerations, LLM cost and the
+  invalid-JSON fallback are 0 / not applicable, not measured.
+- Phase 10: an intact or unrelated photo does not stop an automatic payment (HO-041/042):
+  rule 4 checks that an image exists and is usable, not that it shows the declared damage.
+
+<!-- phase10-metrics:start (generated by eval/evaluate.py) -->
+
+## Phase 10 metrics (measured, offline, heuristic image backend)
+
+| Metric | holdout | public |
+|---|---|---|
+| Claims | 60 | 4 |
+| Decision accuracy | 91.7 % | 100.0 % |
+| Decision + route accuracy | 88.3 % | 100.0 % |
+| Route accuracy | 88.3 % | 100.0 % |
+| Human-review rate (expected) | 50.0 % (58.3 %) | 50.0 % (50.0 %) |
+| Invalid-citation rate | 0.0 % | 0.0 % |
+| Citations support the conclusion | 88.3 % | 100.0 % |
+| Fraud flag by score (P / R / F1) | n/a / 0.0 % / n/a | 100.0 % / 100.0 % / 100.0 % |
+| Fraud flag by route (P / R / F1) | 85.7 % / 46.2 % / 60.0 % | 100.0 % / 100.0 % / 100.0 % |
+| Eligible amount exact | 100.0 % | n/a |
+| Extraction field accuracy (micro) | 98.4 % | n/a |
+| Output schema errors / LLM regenerations | 0 / 0 | 0 / 0 |
+| Inputs rejected (invalid_input) | 5 | 0 |
+| Latency per claim mean / p95 | 217.1 / 403.7 ms | 254.4 / 428.0 ms |
+| Cost per claim | 0.0000 EUR | 0.0000 EUR |
+
+Holdout decision/route errors: CLM-HO-028, CLM-HO-031, CLM-HO-032, CLM-HO-033, CLM-HO-034, CLM-HO-041, CLM-HO-042. Details, confusion matrices, sweep and examples with reasons: `results/metrics.md`; raw numbers: `results/metrics.json`.
+
+<!-- phase10-metrics:end -->

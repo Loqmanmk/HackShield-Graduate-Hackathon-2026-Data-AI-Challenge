@@ -5,8 +5,12 @@
 - ``batch <claims.json> --out results/``: every claim of the file (cross-claim checks on),
   one ``<claim_id>.json`` each, plus ``example-decision.json`` and a summary table.
 
+- ``eval [--cases eval/holdout] [--out results/metrics.json]``: metrics on the holdout and
+  the public set (delegates to ``eval/evaluate.py``, imported only for this command, so the
+  library never depends on the evaluation code).
+
 The policies and contract default to the files next to the claims file (``policies.json``,
-``contracts/*.md``). The ``eval`` subcommand arrives with the evaluation phase.
+``contracts/*.md``).
 This is the only module that prints: library code logs.
 """
 
@@ -37,7 +41,11 @@ _UNSAFE_FILENAME_RE = re.compile(r"[^A-Za-z0-9_.-]+")
 
 def main(argv: Sequence[str] | None = None) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
-    args = _parser().parse_args(argv)
+    args, extra = _parser().parse_known_args(argv)
+    if args.command == "eval":
+        return _eval(extra)
+    if extra:
+        _parser().error(f"unrecognized arguments: {' '.join(extra)}")
     policies = args.policies or _default_policies(args.claims)
     try:
         pipeline = build_default_pipeline(
@@ -62,7 +70,17 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("--out", type=Path, required=name == "batch")
         if name == "run":
             command.add_argument("--index", type=int, default=0, help="claim position")
+    commands.add_parser(
+        "eval", help="metrics on holdout + public set (see python -m eval.evaluate --help)"
+    )
     return parser
+
+
+def _eval(argv: list[str]) -> int:
+    """Lazy import: `eval/` is a dev tool beside the package, not part of it."""
+    from eval.evaluate import main as evaluate_main
+
+    return evaluate_main(argv)
 
 
 def _run(

@@ -123,3 +123,22 @@ def test_pipeline_runs_the_whole_holdout_with_zero_invalid_citations(holdout: Pa
     assert len(results) == len(contexts)
     states = [e.state.value for r in results for e in r.decision.errors]
     assert "citation_invalid" not in states
+
+
+def test_expected_fields_describe_the_written_files(holdout: Path) -> None:
+    """Extraction truth (Phase 10): one image entry per image, estimate truth only if readable."""
+    labels = load_labels(holdout / "labels.json")
+    for claim in _json(holdout / "claims.json"):  # type: ignore[union-attr]
+        fields = labels[claim["claim_id"]].expected_fields
+        assert fields is not None
+        names = [Path(p).name for p in claim["attachments"] if (holdout / p).is_file()]
+        images = [n for n in names if not n.startswith("estimate")]
+        assert len(fields.image_damage) == len(images), claim["claim_id"]
+        readable = any(n in ("estimate.txt", "estimate.pdf") for n in names)
+        if fields.estimate_amount_eur is not None:
+            assert readable, claim["claim_id"]
+        if "estimate.txt" in names and fields.estimate_reference is not None:
+            text = (holdout / "attachments" / claim["claim_id"] / "estimate.txt").read_text(
+                encoding="utf-8"
+            )
+            assert fields.estimate_reference in text

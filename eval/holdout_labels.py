@@ -8,6 +8,7 @@ would only measure the pipeline against itself.
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 from typing import Any, Literal
 
@@ -18,6 +19,25 @@ DecisionLabel = Literal["covered", "not_covered", "undetermined"]
 RouteLabel = Literal["automatic", "human_review", "fraud_review"]
 FraudRiskLabel = Literal["low", "medium", "high", "unknown"]
 ClauseId = Literal["C-01", "C-02", "C-03", "C-04", "C-05"]
+
+
+class ExpectedFields(BaseModel):
+    """What is really written in the generated attachments: the truth for extraction accuracy.
+
+    Copied from the generator's own specs, so it states the file content, not a pipeline
+    reading. A field is None when the file does not carry it (no estimate, corrupt or
+    unsupported bytes, a table layout without a zone line): such a field is not scored.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    estimate_amount_eur: float | None = Field(default=None, ge=0)
+    estimate_date: date | None = None
+    estimate_reference: str | None = None
+    estimate_zone: str | None = None
+    """The zone wording exactly as printed in the estimate (FR or EN)."""
+    image_damage: tuple[bool | None, ...] = ()
+    """Per image, in attachment order: damage drawn or not; None when unscorable (blur, HEIC)."""
 
 
 class HoldoutLabel(BaseModel):
@@ -39,6 +59,8 @@ class HoldoutLabel(BaseModel):
     perturbation_of: str | None = None
     simulation: dict[str, str] | None = None
     """Degraded-runtime condition to apply at evaluation time (model or LLM unavailable)."""
+    expected_fields: ExpectedFields | None = None
+    """Extraction ground truth (generator v2+)."""
     rationale: str = Field(min_length=10)
 
     @model_validator(mode="after")
