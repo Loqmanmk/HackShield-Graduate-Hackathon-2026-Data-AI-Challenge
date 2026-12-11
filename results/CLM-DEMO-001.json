@@ -1,0 +1,522 @@
+{
+  "decision": {
+    "claim_id": "CLM-DEMO-001",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-03"
+    ],
+    "confidence": 1.0,
+    "needs_human_review": true,
+    "explanation": "The claim cannot be assessed automatically: the incident type is missing; the policy start date is missing; the policy end date is missing; the policy coverage is missing; the policy deductible is missing. A human review is required (C-03).",
+    "status": "accepted",
+    "errors": [
+      {
+        "step": "intake",
+        "state": "invalid_input",
+        "message": "policy POL-SYN-001 not found (policies.json)",
+        "details": {}
+      }
+    ],
+    "trace": {
+      "claim_id": "CLM-DEMO-001",
+      "steps": [
+        {
+          "step": "form_agent",
+          "status": "ok",
+          "latency_ms": 0.10999999358318746,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "document_agent",
+          "status": "ok",
+          "latency_ms": 0.7872999995015562,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "attachment_agent",
+          "status": "ok",
+          "latency_ms": 0.04859999171458185,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "image_agent",
+          "status": "ok",
+          "latency_ms": 435.9900000272319,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "consistency",
+          "status": "ok",
+          "latency_ms": 0.1810000103432685,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "fraud",
+          "status": "ok",
+          "latency_ms": 0.287900009425357,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "contract_agent",
+          "status": "ok",
+          "latency_ms": 0.5636999849230051,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "evidence_store",
+          "status": "ok",
+          "latency_ms": 0.030499999411404133,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "arbiter",
+          "status": "ok",
+          "latency_ms": 0.12450001668184996,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "citations",
+          "status": "ok",
+          "latency_ms": 0.01270000939257443,
+          "error": null,
+          "retries": 0
+        },
+        {
+          "step": "letter",
+          "status": "ok",
+          "latency_ms": 0.11399999493733048,
+          "error": null,
+          "retries": 0
+        }
+      ],
+      "llm_regenerations": 0,
+      "llm_calls": 0,
+      "llm_fallbacks": 0,
+      "llm_input_tokens": 0,
+      "llm_output_tokens": 0,
+      "llm_cost_eur": 0.0
+    }
+  },
+  "letter": "Subject: your claim CLM-DEMO-001\n\nDear policyholder,\n\nYour file is not complete yet: some documents are missing or could not be read. A claims handler will tell you which ones to send.\n\nContract clauses applied:\n- C-03: the file must include a description of the incident and reasonable evidence of the damage, such as photos and a repair estimate.\n\nKind regards,\nClaims department",
+  "letters": {
+    "en": "Subject: your claim CLM-DEMO-001\n\nDear policyholder,\n\nYour file is not complete yet: some documents are missing or could not be read. A claims handler will tell you which ones to send.\n\nContract clauses applied:\n- C-03: the file must include a description of the incident and reasonable evidence of the damage, such as photos and a repair estimate.\n\nKind regards,\nClaims department",
+    "fr": "Objet : votre sinistre CLM-DEMO-001\n\nMadame, Monsieur,\n\nVotre dossier n'est pas encore complet : certaines pièces manquent ou n'ont pas pu être lues. Un gestionnaire vous indiquera lesquelles transmettre.\n\nClauses du contrat appliquées :\n- C-03 : le dossier doit contenir une description du sinistre et des justificatifs raisonnables des dommages, comme des photos et un devis de réparation.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService sinistres"
+  },
+  "evidence_store": {
+    "claim_id": "CLM-DEMO-001",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "source_ref": "claim.json#/incident/date",
+        "claim": "Declared incident date is 2026-11-17.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-11-17"
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.10999999358318746
+      },
+      {
+        "evidence_id": "ev-form-incident-description",
+        "source_type": "form",
+        "source_ref": "claim.json#/incident/description",
+        "claim": "Declared incident description: \"Choc lateral gauche lors d'une manoeuvre de stationnement.\".",
+        "confidence": 1.0,
+        "attributes": {
+          "description": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+          "word_count": 8
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.10999999358318746
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "source_ref": "claim.json#/estimated_amount_eur",
+        "claim": "Declared claimed amount is 1850 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 1850.0
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.10999999358318746
+      },
+      {
+        "evidence_id": "ev-form-declaration-delay",
+        "source_type": "form",
+        "source_ref": "claim.json#/declared_at",
+        "claim": "Claim declared on 2026-11-18, 1 day(s) after the incident.",
+        "confidence": 1.0,
+        "attributes": {
+          "declared_at": "2026-11-18T09:30:00+00:00",
+          "delay_days": 1
+        },
+        "extractor": "form_agent",
+        "latency_ms": 0.10999999358318746
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-document",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt",
+        "claim": "Repair estimate repair-estimate.txt was read (1 page(s), 166 chars).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "repair-estimate.txt",
+          "sha256": "490d89f63885bc4236071b5000667a1e3bbd11e0a3cb1e3133f9274ba3d898db",
+          "pages": 1,
+          "chars": 166,
+          "method": "text"
+        },
+        "extractor": "document_agent",
+        "latency_ms": 0.7872999995015562
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-amount",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt#Montant total TTC",
+        "claim": "Repair estimate total is 1850 EUR.",
+        "confidence": 0.95,
+        "attributes": {
+          "amount": 1850.0,
+          "currency": "EUR",
+          "amount_eur": 1850.0
+        },
+        "extractor": "document_agent",
+        "latency_ms": 0.7872999995015562
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-date",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt#Date du devis",
+        "claim": "Repair estimate is dated 2026-11-18.",
+        "confidence": 0.95,
+        "attributes": {
+          "estimate_date": "2026-11-18"
+        },
+        "extractor": "document_agent",
+        "latency_ms": 0.7872999995015562
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-zone",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt#Zone",
+        "claim": "Repair estimate lists the damaged zone: aile avant gauche et portiere avant gauche.",
+        "confidence": 0.95,
+        "attributes": {
+          "zone": "aile avant gauche et portiere avant gauche",
+          "zone_tags": [
+            "front",
+            "left",
+            "side"
+          ]
+        },
+        "extractor": "document_agent",
+        "latency_ms": 0.7872999995015562
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-reference",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt#Reference",
+        "claim": "Repair estimate reference is DEV-001.",
+        "confidence": 0.95,
+        "attributes": {
+          "reference": "DEV-001"
+        },
+        "extractor": "document_agent",
+        "latency_ms": 0.7872999995015562
+      },
+      {
+        "evidence_id": "ev-img-damage-left-side-attachment",
+        "source_type": "image",
+        "source_ref": "damage-left-side.svg",
+        "claim": "Damage image damage-left-side.svg was provided (file present, content not analysed).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-left-side.svg",
+          "sha256": "03aa8c99f0cdc1b504bebef5ece87b74e827a89b36994b53ad68b03324c00b06",
+          "analysed": false
+        },
+        "extractor": "attachment_agent",
+        "latency_ms": 0.04859999171458185
+      },
+      {
+        "evidence_id": "ev-img-damage-front-bumper-attachment",
+        "source_type": "image",
+        "source_ref": "damage-front-bumper.svg",
+        "claim": "Damage image damage-front-bumper.svg was provided (file present, content not analysed).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-front-bumper.svg",
+          "sha256": "474c3c984703798205b19d533a532ead61afa0fde90762547bf572d9c10ea06d",
+          "analysed": false
+        },
+        "extractor": "attachment_agent",
+        "latency_ms": 0.04859999171458185
+      },
+      {
+        "evidence_id": "ev-img-damage-rear-view-attachment",
+        "source_type": "image",
+        "source_ref": "damage-rear-view.svg",
+        "claim": "Damage image damage-rear-view.svg was provided (file present, content not analysed).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-rear-view.svg",
+          "sha256": "b59875bd4460195214d7c8d02b4fbe3e450360cc0a663cff3b20fcff01ea76de",
+          "analysed": false
+        },
+        "extractor": "attachment_agent",
+        "latency_ms": 0.04859999171458185
+      },
+      {
+        "evidence_id": "ev-img-damage-left-side-quality",
+        "source_type": "image",
+        "source_ref": "damage-left-side.svg",
+        "claim": "Image damage-left-side.svg is usable for analysis (1200x700 px, sharp enough, not empty).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-left-side.svg",
+          "width": 1200,
+          "height": 700,
+          "contrast": 49.68,
+          "sharpness": 607.08,
+          "renderer": "resvg",
+          "usable": true,
+          "source_metadata": {
+            "title": "Illustration synthetique d'un dommage lateral",
+            "desc": "Vehicule vu de cote avec une zone rouge sur la portiere avant gauche.",
+            "note": "SVG title/desc, logged for audit only; never used for prediction (rule 7)."
+          }
+        },
+        "extractor": "image_agent",
+        "latency_ms": 435.9900000272319
+      },
+      {
+        "evidence_id": "ev-img-damage-left-side-damage",
+        "source_type": "image",
+        "source_ref": "damage-left-side.svg",
+        "claim": "Pixel analysis of damage-left-side.svg (heuristic backend, weak) found minor damage (type: unknown) in the center of the frame.",
+        "confidence": 0.35,
+        "attributes": {
+          "damage_present": true,
+          "damage_types": [
+            "unknown"
+          ],
+          "severity": "minor",
+          "frame_region": "center",
+          "confidence": 0.35,
+          "backend": "heuristic",
+          "weak": true,
+          "detections": 0,
+          "fallback_reason": null,
+          "file": "damage-left-side.svg"
+        },
+        "extractor": "image_agent/heuristic",
+        "latency_ms": 435.9900000272319
+      },
+      {
+        "evidence_id": "ev-img-damage-front-bumper-quality",
+        "source_type": "image",
+        "source_ref": "damage-front-bumper.svg",
+        "claim": "Image damage-front-bumper.svg is usable for analysis (1200x700 px, sharp enough, not empty).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-front-bumper.svg",
+          "width": 1200,
+          "height": 700,
+          "contrast": 42.91,
+          "sharpness": 317.56,
+          "renderer": "resvg",
+          "usable": true,
+          "source_metadata": {
+            "title": "Vue avant synthetique sans dommage notable",
+            "desc": "Vehicule vu de face avec un pare-chocs intact.",
+            "note": "SVG title/desc, logged for audit only; never used for prediction (rule 7)."
+          }
+        },
+        "extractor": "image_agent",
+        "latency_ms": 435.9900000272319
+      },
+      {
+        "evidence_id": "ev-img-damage-front-bumper-damage",
+        "source_type": "image",
+        "source_ref": "damage-front-bumper.svg",
+        "claim": "Pixel analysis of damage-front-bumper.svg (heuristic backend, weak) found no visible damage.",
+        "confidence": 0.35,
+        "attributes": {
+          "damage_present": false,
+          "damage_types": [],
+          "severity": "none",
+          "frame_region": null,
+          "confidence": 0.35,
+          "backend": "heuristic",
+          "weak": true,
+          "detections": 0,
+          "fallback_reason": null,
+          "file": "damage-front-bumper.svg"
+        },
+        "extractor": "image_agent/heuristic",
+        "latency_ms": 435.9900000272319
+      },
+      {
+        "evidence_id": "ev-img-damage-rear-view-quality",
+        "source_type": "image",
+        "source_ref": "damage-rear-view.svg",
+        "claim": "Image damage-rear-view.svg is usable for analysis (1200x700 px, sharp enough, not empty).",
+        "confidence": 1.0,
+        "attributes": {
+          "file": "damage-rear-view.svg",
+          "width": 1200,
+          "height": 700,
+          "contrast": 39.91,
+          "sharpness": 361.8,
+          "renderer": "resvg",
+          "usable": true,
+          "source_metadata": {
+            "title": "Vue arriere synthetique sans dommage notable",
+            "desc": "Vehicule vu de l'arriere avec une carrosserie intacte.",
+            "note": "SVG title/desc, logged for audit only; never used for prediction (rule 7)."
+          }
+        },
+        "extractor": "image_agent",
+        "latency_ms": 435.9900000272319
+      },
+      {
+        "evidence_id": "ev-img-damage-rear-view-damage",
+        "source_type": "image",
+        "source_ref": "damage-rear-view.svg",
+        "claim": "Pixel analysis of damage-rear-view.svg (heuristic backend, weak) found no visible damage.",
+        "confidence": 0.35,
+        "attributes": {
+          "damage_present": false,
+          "damage_types": [],
+          "severity": "none",
+          "frame_region": null,
+          "confidence": 0.35,
+          "backend": "heuristic",
+          "weak": true,
+          "detections": 0,
+          "fallback_reason": null,
+          "file": "damage-rear-view.svg"
+        },
+        "extractor": "image_agent/heuristic",
+        "latency_ms": 435.9900000272319
+      },
+      {
+        "evidence_id": "ev-contract-c-01",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-01",
+        "claim": "Clause C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+          "retrieval_rank": 3,
+          "retrieval_score": 0.0,
+          "retrieved": true,
+          "query": "Choc lateral gauche lors d'une manoeuvre de stationnement. repair amount deductible"
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.5636999849230051
+      },
+      {
+        "evidence_id": "ev-contract-c-02",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-02",
+        "claim": "Clause C-02 (Mechanical failure): Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-02",
+          "title": "Mechanical failure",
+          "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+          "retrieval_rank": 4,
+          "retrieval_score": 0.0,
+          "retrieved": false,
+          "query": "Choc lateral gauche lors d'une manoeuvre de stationnement. repair amount deductible"
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.5636999849230051
+      },
+      {
+        "evidence_id": "ev-contract-c-03",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-03",
+        "claim": "Clause C-03 (Evidence requirement): The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+          "retrieval_rank": 5,
+          "retrieval_score": 0.0,
+          "retrieved": false,
+          "query": "Choc lateral gauche lors d'une manoeuvre de stationnement. repair amount deductible"
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.5636999849230051
+      },
+      {
+        "evidence_id": "ev-contract-c-04",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-04",
+        "claim": "Clause C-04 (Fraud review): Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+          "retrieval_rank": 2,
+          "retrieval_score": 0.286,
+          "retrieved": true,
+          "query": "Choc lateral gauche lors d'une manoeuvre de stationnement. repair amount deductible"
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.5636999849230051
+      },
+      {
+        "evidence_id": "ev-contract-c-05",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#clause-c-05",
+        "claim": "Clause C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+          "retrieval_rank": 1,
+          "retrieval_score": 3.4016,
+          "retrieved": true,
+          "query": "Choc lateral gauche lors d'une manoeuvre de stationnement. repair amount deductible"
+        },
+        "extractor": "contract_agent",
+        "latency_ms": 0.5636999849230051
+      }
+    ],
+    "fraud": {
+      "score": 0.0,
+      "signals": [],
+      "risk_level": "low",
+      "signal_details": []
+    },
+    "consistency": {
+      "status": "consistent",
+      "issues": []
+    }
+  }
+}

@@ -24,85 +24,94 @@
         {
           "step": "form_agent",
           "status": "ok",
-          "latency_ms": 0.06979999307077378,
+          "latency_ms": 0.0914999982342124,
           "error": null,
           "retries": 0
         },
         {
           "step": "document_agent",
           "status": "ok",
-          "latency_ms": 0.006200003554113209,
+          "latency_ms": 0.007700000423938036,
           "error": null,
           "retries": 0
         },
         {
           "step": "attachment_agent",
           "status": "ok",
-          "latency_ms": 0.025600005756132305,
+          "latency_ms": 0.03350002225488424,
           "error": null,
           "retries": 0
         },
         {
           "step": "image_agent",
           "status": "ok",
-          "latency_ms": 114.77780000132043,
+          "latency_ms": 154.09110000473447,
           "error": null,
           "retries": 0
         },
         {
           "step": "consistency",
           "status": "ok",
-          "latency_ms": 0.0357000099029392,
+          "latency_ms": 0.14200000441633165,
           "error": null,
           "retries": 0
         },
         {
           "step": "fraud",
           "status": "ok",
-          "latency_ms": 0.042400002712383866,
+          "latency_ms": 0.11470000026747584,
           "error": null,
           "retries": 0
         },
         {
           "step": "contract_agent",
           "status": "ok",
-          "latency_ms": 0.23999999393709004,
+          "latency_ms": 0.6183000223245472,
           "error": null,
           "retries": 0
         },
         {
           "step": "evidence_store",
           "status": "ok",
-          "latency_ms": 0.011499985703267157,
+          "latency_ms": 0.03229998401366174,
           "error": null,
           "retries": 0
         },
         {
           "step": "arbiter",
           "status": "ok",
-          "latency_ms": 0.08079998951870948,
+          "latency_ms": 0.19650001195259392,
           "error": null,
           "retries": 0
         },
         {
           "step": "citations",
           "status": "ok",
-          "latency_ms": 0.006999995093792677,
+          "latency_ms": 0.018399994587525725,
           "error": null,
           "retries": 0
         },
         {
           "step": "letter",
           "status": "ok",
-          "latency_ms": 0.01790000533219427,
+          "latency_ms": 0.18119998276233673,
           "error": null,
           "retries": 0
         }
       ],
-      "llm_regenerations": 0
+      "llm_regenerations": 0,
+      "llm_calls": 0,
+      "llm_fallbacks": 0,
+      "llm_input_tokens": 0,
+      "llm_output_tokens": 0,
+      "llm_cost_eur": 0.0
     }
   },
-  "letter": "Subject: your claim CLM-SYN-002\n\nDear policyholder,\n\nYour file needs a review by a claims handler before a decision can be made. If a document is missing, we will ask you for it.\n\nContract clauses applied: C-03.\n\nKind regards,\nClaims department",
+  "letter": "Subject: your claim CLM-SYN-002\n\nDear policyholder,\n\nYour file is not complete yet: some documents are missing or could not be read. A claims handler will tell you which ones to send.\n\nContract clauses applied:\n- C-03: the file must include a description of the incident and reasonable evidence of the damage, such as photos and a repair estimate.\n\nKind regards,\nClaims department",
+  "letters": {
+    "en": "Subject: your claim CLM-SYN-002\n\nDear policyholder,\n\nYour file is not complete yet: some documents are missing or could not be read. A claims handler will tell you which ones to send.\n\nContract clauses applied:\n- C-03: the file must include a description of the incident and reasonable evidence of the damage, such as photos and a repair estimate.\n\nKind regards,\nClaims department",
+    "fr": "Objet : votre sinistre CLM-SYN-002\n\nMadame, Monsieur,\n\nVotre dossier n'est pas encore complet : certaines pièces manquent ou n'ont pas pu être lues. Un gestionnaire vous indiquera lesquelles transmettre.\n\nClauses du contrat appliquées :\n- C-03 : le dossier doit contenir une description du sinistre et des justificatifs raisonnables des dommages, comme des photos et un devis de réparation.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService sinistres"
+  },
   "evidence_store": {
     "claim_id": "CLM-SYN-002",
     "domain": "auto",
@@ -117,7 +126,7 @@
           "incident_date": "2026-11-20"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06979999307077378
+        "latency_ms": 0.0914999982342124
       },
       {
         "evidence_id": "ev-form-incident-description",
@@ -130,7 +139,7 @@
           "word_count": 5
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06979999307077378
+        "latency_ms": 0.0914999982342124
       },
       {
         "evidence_id": "ev-form-incident-type",
@@ -142,7 +151,7 @@
           "incident_type": "collision"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06979999307077378
+        "latency_ms": 0.0914999982342124
       },
       {
         "evidence_id": "ev-form-declared-amount",
@@ -154,7 +163,7 @@
           "amount_eur": 4200.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06979999307077378
+        "latency_ms": 0.0914999982342124
       },
       {
         "evidence_id": "ev-policy-dates",
@@ -168,7 +177,7 @@
           "effective_to": "2026-12-31"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06979999307077378
+        "latency_ms": 0.0914999982342124
       },
       {
         "evidence_id": "ev-policy-coverage",
@@ -185,7 +194,7 @@
           ]
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06979999307077378
+        "latency_ms": 0.0914999982342124
       },
       {
         "evidence_id": "ev-policy-deductible",
@@ -198,7 +207,7 @@
           "deductible_eur": 500.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.06979999307077378
+        "latency_ms": 0.0914999982342124
       },
       {
         "evidence_id": "ev-img-damage-front-bumper-attachment",
@@ -212,7 +221,7 @@
           "analysed": false
         },
         "extractor": "attachment_agent",
-        "latency_ms": 0.025600005756132305
+        "latency_ms": 0.03350002225488424
       },
       {
         "evidence_id": "ev-img-damage-front-bumper-quality",
@@ -235,7 +244,7 @@
           }
         },
         "extractor": "image_agent",
-        "latency_ms": 114.77780000132043
+        "latency_ms": 154.09110000473447
       },
       {
         "evidence_id": "ev-img-damage-front-bumper-damage",
@@ -256,7 +265,7 @@
           "file": "damage-front-bumper.svg"
         },
         "extractor": "image_agent/heuristic",
-        "latency_ms": 114.77780000132043
+        "latency_ms": 154.09110000473447
       },
       {
         "evidence_id": "ev-contract-c-01",
@@ -274,7 +283,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.23999999393709004
+        "latency_ms": 0.6183000223245472
       },
       {
         "evidence_id": "ev-contract-c-02",
@@ -292,7 +301,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.23999999393709004
+        "latency_ms": 0.6183000223245472
       },
       {
         "evidence_id": "ev-contract-c-03",
@@ -310,7 +319,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.23999999393709004
+        "latency_ms": 0.6183000223245472
       },
       {
         "evidence_id": "ev-contract-c-04",
@@ -328,7 +337,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.23999999393709004
+        "latency_ms": 0.6183000223245472
       },
       {
         "evidence_id": "ev-contract-c-05",
@@ -346,7 +355,7 @@
           "query": "collision Front impact at low speed. missing evidence review Nothing could be cross-checked: the sources needed for a comparison are missing."
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.23999999393709004
+        "latency_ms": 0.6183000223245472
       }
     ],
     "fraud": {

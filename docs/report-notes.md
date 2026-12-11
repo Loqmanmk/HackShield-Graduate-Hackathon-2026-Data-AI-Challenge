@@ -354,6 +354,132 @@
     for future commits);
   - `.gitignore` hardened: `*.pth`, `*.onnx`, `*.safetensors`, `kaggle.json`, `*.pem`.
 
+## Phase 11: Streamlit demo (2026-12-11)
+- `app/demo_service.py` (UI-free, 15 tests in `tests/test_demo_service.py`) + `app/streamlit_app.py`
+  (layout only). Run: `pip install -e ".[app]"` then `streamlit run app/streamlit_app.py`.
+- Tabs: Decision (clickable citations, letter, counterfactuals), Evidence (image as the model saw
+  it, SVG text stripped), Fraud risk (waterfall + threshold), Pipeline (per-step latency),
+  Perturbation lab, Blind arbiter, Metrics.
+- Perturbations re-run the real pipeline on a temporary copy of the claim, batched with the claims
+  that share a document hash, so the duplicate signal is kept. Measured: 0.26 s per edit on the
+  test holdout; loading the whole 60-case test set once: 5.4 s (cached afterwards).
+- Observed on the public cases (offline, heuristic backend):
+  - remove estimate: CLM-SYN-001 covered → undetermined / human_review, C-03, risk unknown;
+    CLM-SYN-003 fraud_review → human_review (missing evidence is checked before fraud, rule 4 < 5).
+  - shift date +1 year: every case → not_covered (C-01).
+  - corrupt image: CLM-SYN-001/002/003 → human_review (unreadable evidence, rule 1, comes before
+    fraud); CLM-SYN-004 stays not_covered (C-02 exclusion first).
+  - invented citation: always rejected (`citation_invalid`, human_review), never repaired.
+  - blind proof: same decision on all 4 cases after the copied raw files are deleted.
+  - counterfactuals: CLM-SYN-002 and CLM-SYN-003 → covered with a consistent estimate;
+    CLM-SYN-004 none (the incident type is excluded); CLM-SYN-001 none (already covered).
+- Limit: the image evidence stores only the frame third, so the demo outlines a third, not
+  damage boxes.
+
+## Phase 12: decision letter FR/EN (2026-12-11)
+- `letter.py`: one template per language (`en`, `fr`) and per outcome: covered (eligible amount
+  after deductible), not covered, fraud review (described as "documents do not match each
+  other"), missing documents (C-03), other review, rejected (no outcome, no amount, no clauses,
+  because its citations failed validation).
+- Each cited clause is restated in plain language; C-04 says "a routine check, not an
+  accusation". The letter guard is stricter than the decision explanation: the words
+  "fraud"/"fraude" are banned in letters, not only accusations.
+- Optional rewrite (Phase 8 will plug an LLM in): `LetterRewriter` protocol, `NullRewriter`
+  default. A rewrite is kept only if claim id, euro amounts (format-insensitive: "1550 EUR" =
+  "1 550,00 €"), clause ids and wording rules are unchanged and it is ≤ 3× longer; a crash
+  or a failed check falls back to the template and logs the reason.
+- Output: `letter` (first of `letter_languages`, default en) + `letters` {en, fr} in every
+  `results/<claim>.json`; demo shows both. Tests: 33 in `tests/test_letter.py` + 3 in
+  `tests/test_orchestrator.py` (both languages, unfaithful rewrite discarded, faithful kept).
+
+## Phase 14: report draft + fresh-clone check (2026-12-11)
+- `docs/report-draft.md`: all sections of the PROMPTS.md list + answers to the 5 defence
+  questions. Placeholders left: team table, demo screenshots, YOLO results.
+- Fresh clone of `BRANCH_NeuroLens` from GitHub (commit 168022b) + the uncommitted Phase 11/12
+  changes applied, new venv (Python 3.12.6), `pip install -e ".[dev,app]"`, no `.env`.
+- **Bug found by the clean copy:** 1 test failed (`test_committed_sample_pdf_matches_its_txt_source`).
+  Cause: with `core.autocrlf=true` (Windows), git treated our pure-ASCII generated PDFs as text
+  and rewrote `\n` → `\r\n` on checkout. That breaks PDF byte offsets and the holdout
+  manifest hashes. 48 tracked PDFs were affected (sample + both holdouts). Our own working
+  copy was fine only because the PDFs were written by the generator, never checked out.
+  Fix: `.gitattributes` marks `*.pdf` (and image/office/weight formats) as `binary`. The index
+  already held the right bytes, so no history change was needed.
+- After the fix, in the clean copy: 445 passed, 1 skipped (matplotlib: `eval` extra not
+  installed), 30 s; batch on the 4 public cases = expected results, letters en + fr;
+  `streamlit run app/streamlit_app.py` starts, health check `ok`, page renders CLM-SYN-001.
+
+## Phase 8: optional LLM layer (2026-12-11)
+- `vericlaim/llm/`: `LLMProvider` protocol; `NullProvider` (default, offline); `AnthropicProvider`
+  (official SDK adapter, structured outputs `output_config.format`, effort `low`, default model
+  `claude-opus-5-5`, set by `LLM_PROVIDER` / `LLM_MODEL` in `.env`); fault-injection providers
+  `simulated_invalid_json` / `simulated_unavailable` for the evaluation.
+- `complete_structured`: Pydantic validation + optional semantic check; at most 2 regenerations,
+  each with the rejection reason in the prompt; an outage is not retried; then the local path.
+  `UsageMeter` counts calls, regenerations, fallbacks, tokens; each claim's trace gets its share
+  (`llm_calls`, `llm_regenerations`, `llm_fallbacks`, tokens, `llm_cost_eur`).
+- Extraction (`agents/llm_extractor.py`): regex first; the LLM is asked only for the fields the
+  rules missed. It must return the exact source line and fragment: the line must exist in the
+  document, the fragment must be in the line, and our own rule parser must read the value.
+  So it cannot invent an amount or a date (tested: an invented "Total TTC: 9800 EUR" line is
+  rejected 3 times, then the rule result is kept). LLM-located fields: confidence 0.8, extractor
+  `document_agent/llm`.
+- Letter: `LLMLetterRewriter`, re-validated by `letter.finalize_letter` (Phase 12).
+- Measured (fault injection, offline): the 2 LLM holdout cases now run for real. Test set: 6 LLM
+  calls, 4 regenerations, 4 fallbacks, same decisions (decision + route 90.0 %, unchanged),
+  0 EUR. Not measured: a real model (no API key in the team environment), so LLM extraction
+  accuracy on HT-043 and real token cost are unknown.
+- Error seen: the first evaluation priced the fault-injection provider's made-up token counts at
+  Claude rates (0.0001 EUR/claim). A simulation calls no paid API, so it now reports 0 tokens.
+- Tests: 22 in `tests/test_llm.py` (retry/fallback/regeneration counts, outage, semantic check,
+  config retries, cost formula, SDK adapter with a fake client, extraction guard, rule-first,
+  broken LLM never changes decisions, API key never shown).
+
+## Phase 7 completed: VehiDE YOLO-seg trained locally (2026-12-11)
+- `training/train_vehide_local.py`: local twin of the Colab notebook (same VIA -> YOLO-seg
+  conversion, hyper-parameters, `vision_metrics.json` shape). Windows changes: hard links instead
+  of symlinks, `if __name__ == "__main__"` guard for dataloader workers, RAM image cache.
+- Setup: Quadro RTX 4000 8 GB, PyTorch 2.11 + CUDA 12.8, Ultralytics 8.4.234, Kaggle CLI 2.2.5.
+  VehiDE: 13,945 photos; train 11,621 images / 30,046 instances, val 2,324 / 6,035; 7 classes.
+  Ultralytics flagged 2 val labels as corrupt and skipped them.
+- Training: YOLOv8n-seg, 25 epochs, 640 px, batch 16, seed 42, 87.6 min. Epoch time ~10 min
+  while the test suite shared the CPU, ~3.5 min alone (GPU-bound, ~90 % utilisation, 3.5 GB).
+  Mask mAP50 per epoch: 0.15 (1), 0.23 (5), 0.32 (10), 0.35 (14), 0.38 (20), still rising.
+- **VehiDE val (final, best.pt):** mask P 0.513 / R 0.408 / mAP50 0.396 / mAP50-95 0.215;
+  box mAP50 0.436 / mAP50-95 0.269. Best: broken glass 0.706, missing part 0.601; worst: dent
+  0.199, scratch 0.214 (mask mAP50). Inference 3.7 ms/image on GPU.
+- **Pipeline with `image_backend=yolo`** (`results/yolo/metrics.md`): decisions identical to the
+  heuristic (test decision + route 90.0 %, same 6 errors); image-damage reading 3/50 (heuristic
+  49/50); extraction micro accuracy 80.2 % (heuristic 98.4 %); image agent 78.5 ms mean on CPU.
+  Cause: domain gap. The model, trained on real photos, detects nothing on the synthetic SVG
+  drawings (flat car + red patch). Decision: keep `heuristic` as default for the benchmark;
+  `yolo` is the backend for real photos. Neither backend fixes HT-041/042: rule 4 checks that a
+  usable image exists, not what it shows (a "no damage seen -> review" rule is future work, to be
+  measured on real photos first).
+- Errors seen: the evaluation report printed "heuristic image backend" even for the YOLO run
+  (hard-coded label). The backend and LLM provider now come from the settings, in the metrics
+  header and the notes block.
+
+## Phase 14 re-check after Phases 7 and 8 (2026-12-11, 17:10)
+- Fresh clone of `BRANCH_NeuroLens` + all uncommitted changes, new venv, `.[dev,app]` only, no
+  `.env`, no `models/`, no VehiDE data (repository 4.6 MB): 465 passed, 3 skipped (matplotlib,
+  anthropic: optional extras not installed); batch = expected results on the 4 public cases;
+  Streamlit starts and renders. The PDF test fails only until `.gitattributes` is committed
+  (in the simulation it arrives after checkout); with it, it passes.
+- Local, full environment: 468 passed + the slow YOLO test (real weights) passed; ruff, mypy clean.
+- `results/plots/vision-sample-predictions.png` is gitignored: real VehiDE photos with a
+  readable licence plate. Only aggregate vision plots are committed.
+
+## Submission check against the organizers' email (2026-12-11)
+- Required: fork + `BRANCH_<Squad-Name>` branch, README, test results for the supplied synthetic
+  cases, **PDF report** with 13 listed sections. Central repo checked: unchanged since our fork
+  (3 commits, all in our history). Our repo is a public fork of
+  `BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge`.
+- Added the supplied sample claim result (`results/CLM-DEMO-001.json`: human_review, C-03,
+  its policy is not in `policies.json`).
+- PDF: `docs/build_report_pdf.py` (markdown-it -> HTML, mermaid.js, headless Edge) builds
+  `docs/VeriClaim-report.pdf` from `docs/report-draft.md`, with 4 demo screenshots
+  (`docs/img/`) and 5 plots in Appendix B. Re-run it after editing the Markdown.
+
 <!-- phase10-metrics:start (generated by eval/evaluate.py) -->
 
 ## Phase 10 metrics (measured, offline, heuristic image backend)
@@ -373,9 +499,9 @@ Final numbers = **test** column (seed 2027, never used for any choice). The frau
 | Fraud flag by route (P / R / F1) | 88.9 % / 61.5 % / 72.7 % | 90.0 % / 69.2 % / 78.3 % | 100.0 % / 100.0 % / 100.0 % |
 | Eligible amount exact | 100.0 % | 100.0 % | n/a |
 | Extraction field accuracy (micro) | 98.4 % | 98.4 % | n/a |
-| Output schema errors / LLM regenerations | 0 / 0 | 0 / 0 | 0 / 0 |
+| Output schema errors / LLM regenerations | 0 / 4 | 0 / 4 | 0 / 0 |
 | Inputs rejected (invalid_input) | 5 | 5 | 0 |
-| Latency per claim mean / p95 | 64.5 / 86.4 ms | 62.9 / 78.2 ms | 82.8 / 114.1 ms |
+| Latency per claim mean / p95 | 73.8 / 91.6 ms | 72.7 / 92.2 ms | 98.0 / 139.4 ms |
 | Cost per claim | 0.0000 EUR | 0.0000 EUR | 0.0000 EUR |
 
 Decision/route errors: test CLM-HT-028, CLM-HT-032, CLM-HT-033, CLM-HT-038, CLM-HT-041, CLM-HT-042; validation CLM-HO-028, CLM-HO-032, CLM-HO-033, CLM-HO-034, CLM-HO-038, CLM-HO-041, CLM-HO-042. Details, confusion matrices, sweep and examples with reasons: `results/metrics.md`; raw numbers: `results/metrics.json`.

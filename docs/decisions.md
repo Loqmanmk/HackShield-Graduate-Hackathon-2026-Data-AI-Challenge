@@ -85,10 +85,22 @@ reports its choice next to the configured value, so any drift is visible.
   "vision" output. The offline heuristic is labelled `weak`. YOLO-seg trained on VehiDE is
   the real backend, and if its weights are missing the agent falls back to the heuristic and
   records why.
+- **The heuristic stays the default image backend; YOLO is for real photos.** The VehiDE
+  model (mask mAP50 0.396 on real photos) finds no damage on the benchmark's SVG drawings
+  (3/50), while decisions are identical with both backends. Reporting the benchmark with YOLO
+  would make the image evidence worse without changing any decision.
 - **Fraud is a risk, never a verdict.** Signal reasons state facts. Decisions and letters
   use "fraud-risk signals require review" (C-04), and a lexical guard in `schemas.py` /
-  `letter.py` rejects accusatory wording.
+  `letter.py` rejects accusatory wording. The claimant letter is stricter: it never uses the
+  word "fraud"/"fraude" at all and calls C-04 "a routine check, not an accusation".
+- **Letter rewrite is validated, not trusted.** An optional rewriter (the LLM) may only
+  rephrase: same claim id, same euro amounts, same clause ids, no forbidden word, at most 3×
+  longer. Otherwise the template is sent and the reason is logged.
 - **Exposure gate** (ADR 0003): when the incident type is definitely not covered, nothing
   can be paid, so the fraud score is 0. The signals stay visible, marked informational.
-- **Offline first.** No step needs an API key, and the LLM layer is an optional interface
-  (not implemented yet). Cost per claim is 0 EUR.
+- **Offline first, LLM optional and untrusted.** No step needs an API key (default
+  `LLM_PROVIDER=none`, cost 0 EUR). With a provider, the LLM only (a) locates estimate fields
+  the rules missed: it returns the source line and fragment, which must exist in the
+  document, and our rule parsers read the value; and (b) rephrases the letter, re-validated.
+  At most 2 regenerations with feedback, then the local path; an outage is not retried.
+  Default model `claude-opus-5-5` at low effort; the model is one setting (`LLM_MODEL`).

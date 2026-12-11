@@ -32,85 +32,94 @@
         {
           "step": "form_agent",
           "status": "ok",
-          "latency_ms": 0.1066999975591898,
+          "latency_ms": 0.13039997429586947,
           "error": null,
           "retries": 0
         },
         {
           "step": "document_agent",
           "status": "ok",
-          "latency_ms": 0.7160000095609576,
+          "latency_ms": 1.079599984223023,
           "error": null,
           "retries": 0
         },
         {
           "step": "attachment_agent",
           "status": "ok",
-          "latency_ms": 0.026699999580159783,
+          "latency_ms": 0.07430001278407872,
           "error": null,
           "retries": 0
         },
         {
           "step": "image_agent",
           "status": "ok",
-          "latency_ms": 120.44319999404252,
+          "latency_ms": 174.1187000006903,
           "error": null,
           "retries": 0
         },
         {
           "step": "consistency",
           "status": "ok",
-          "latency_ms": 0.10830000974237919,
+          "latency_ms": 0.24870000197552145,
           "error": null,
           "retries": 0
         },
         {
           "step": "fraud",
           "status": "ok",
-          "latency_ms": 0.195699991309084,
+          "latency_ms": 0.534099992364645,
           "error": null,
           "retries": 0
         },
         {
           "step": "contract_agent",
           "status": "ok",
-          "latency_ms": 0.3426000039326027,
+          "latency_ms": 0.7502000080421567,
           "error": null,
           "retries": 0
         },
         {
           "step": "evidence_store",
           "status": "ok",
-          "latency_ms": 0.021500003640539944,
+          "latency_ms": 0.051000009989365935,
           "error": null,
           "retries": 0
         },
         {
           "step": "arbiter",
           "status": "ok",
-          "latency_ms": 0.1601000112714246,
+          "latency_ms": 0.49249999574385583,
           "error": null,
           "retries": 0
         },
         {
           "step": "citations",
           "status": "ok",
-          "latency_ms": 0.014599994756281376,
+          "latency_ms": 0.07229999755509198,
           "error": null,
           "retries": 0
         },
         {
           "step": "letter",
           "status": "ok",
-          "latency_ms": 0.020699997548945248,
+          "latency_ms": 0.2720000047702342,
           "error": null,
           "retries": 0
         }
       ],
-      "llm_regenerations": 0
+      "llm_regenerations": 0,
+      "llm_calls": 0,
+      "llm_fallbacks": 0,
+      "llm_input_tokens": 0,
+      "llm_output_tokens": 0,
+      "llm_cost_eur": 0.0
     }
   },
-  "letter": "Subject: your claim CLM-SYN-001\n\nDear policyholder,\n\nWe are pleased to confirm that your claim is covered. The eligible amount, after the policy deductible, is 1550 EUR.\n\nContract clauses applied: C-01, C-05.\n\nKind regards,\nClaims department",
+  "letter": "Subject: your claim CLM-SYN-001\n\nDear policyholder,\n\nWe are pleased to confirm that your claim is covered. The eligible amount, after the deductible of your policy, is 1550 EUR.\n\nContract clauses applied:\n- C-01: collision damage is covered when it happens within your policy dates and matches the event you declared.\n- C-05: the deductible stated in your policy is subtracted from the eligible repair amount.\n\nKind regards,\nClaims department",
+  "letters": {
+    "en": "Subject: your claim CLM-SYN-001\n\nDear policyholder,\n\nWe are pleased to confirm that your claim is covered. The eligible amount, after the deductible of your policy, is 1550 EUR.\n\nContract clauses applied:\n- C-01: collision damage is covered when it happens within your policy dates and matches the event you declared.\n- C-05: the deductible stated in your policy is subtracted from the eligible repair amount.\n\nKind regards,\nClaims department",
+    "fr": "Objet : votre sinistre CLM-SYN-001\n\nMadame, Monsieur,\n\nNous avons le plaisir de vous confirmer la prise en charge de votre sinistre. Le montant éligible, après déduction de la franchise prévue par votre contrat, s'élève à 1550 EUR.\n\nClauses du contrat appliquées :\n- C-01 : les dommages de collision sont couverts lorsqu'ils surviennent pendant la période de validité de votre contrat et correspondent à l'événement déclaré.\n- C-05 : la franchise prévue par votre contrat est déduite du montant de réparation éligible.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService sinistres"
+  },
   "evidence_store": {
     "claim_id": "CLM-SYN-001",
     "domain": "auto",
@@ -125,7 +134,7 @@
           "incident_date": "2026-11-17"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.1066999975591898
+        "latency_ms": 0.13039997429586947
       },
       {
         "evidence_id": "ev-form-incident-description",
@@ -138,7 +147,7 @@
           "word_count": 4
         },
         "extractor": "form_agent",
-        "latency_ms": 0.1066999975591898
+        "latency_ms": 0.13039997429586947
       },
       {
         "evidence_id": "ev-form-incident-type",
@@ -150,7 +159,7 @@
           "incident_type": "collision"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.1066999975591898
+        "latency_ms": 0.13039997429586947
       },
       {
         "evidence_id": "ev-form-declared-amount",
@@ -162,7 +171,7 @@
           "amount_eur": 1850.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.1066999975591898
+        "latency_ms": 0.13039997429586947
       },
       {
         "evidence_id": "ev-policy-dates",
@@ -176,7 +185,7 @@
           "effective_to": "2026-12-31"
         },
         "extractor": "form_agent",
-        "latency_ms": 0.1066999975591898
+        "latency_ms": 0.13039997429586947
       },
       {
         "evidence_id": "ev-policy-coverage",
@@ -193,7 +202,7 @@
           ]
         },
         "extractor": "form_agent",
-        "latency_ms": 0.1066999975591898
+        "latency_ms": 0.13039997429586947
       },
       {
         "evidence_id": "ev-policy-deductible",
@@ -206,7 +215,7 @@
           "deductible_eur": 300.0
         },
         "extractor": "form_agent",
-        "latency_ms": 0.1066999975591898
+        "latency_ms": 0.13039997429586947
       },
       {
         "evidence_id": "ev-pdf-estimate-document",
@@ -222,7 +231,7 @@
           "method": "text"
         },
         "extractor": "document_agent",
-        "latency_ms": 0.7160000095609576
+        "latency_ms": 1.079599984223023
       },
       {
         "evidence_id": "ev-pdf-estimate-amount",
@@ -236,7 +245,7 @@
           "amount_eur": 1850.0
         },
         "extractor": "document_agent",
-        "latency_ms": 0.7160000095609576
+        "latency_ms": 1.079599984223023
       },
       {
         "evidence_id": "ev-pdf-estimate-date",
@@ -248,7 +257,7 @@
           "estimate_date": "2026-11-18"
         },
         "extractor": "document_agent",
-        "latency_ms": 0.7160000095609576
+        "latency_ms": 1.079599984223023
       },
       {
         "evidence_id": "ev-pdf-estimate-zone",
@@ -265,7 +274,7 @@
           ]
         },
         "extractor": "document_agent",
-        "latency_ms": 0.7160000095609576
+        "latency_ms": 1.079599984223023
       },
       {
         "evidence_id": "ev-pdf-estimate-reference",
@@ -277,7 +286,7 @@
           "reference": "DEV-001"
         },
         "extractor": "document_agent",
-        "latency_ms": 0.7160000095609576
+        "latency_ms": 1.079599984223023
       },
       {
         "evidence_id": "ev-img-damage-left-side-attachment",
@@ -291,7 +300,7 @@
           "analysed": false
         },
         "extractor": "attachment_agent",
-        "latency_ms": 0.026699999580159783
+        "latency_ms": 0.07430001278407872
       },
       {
         "evidence_id": "ev-img-damage-left-side-quality",
@@ -314,7 +323,7 @@
           }
         },
         "extractor": "image_agent",
-        "latency_ms": 120.44319999404252
+        "latency_ms": 174.1187000006903
       },
       {
         "evidence_id": "ev-img-damage-left-side-damage",
@@ -337,7 +346,7 @@
           "file": "damage-left-side.svg"
         },
         "extractor": "image_agent/heuristic",
-        "latency_ms": 120.44319999404252
+        "latency_ms": 174.1187000006903
       },
       {
         "evidence_id": "ev-contract-c-01",
@@ -355,7 +364,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.3426000039326027
+        "latency_ms": 0.7502000080421567
       },
       {
         "evidence_id": "ev-contract-c-02",
@@ -373,7 +382,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.3426000039326027
+        "latency_ms": 0.7502000080421567
       },
       {
         "evidence_id": "ev-contract-c-03",
@@ -391,7 +400,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.3426000039326027
+        "latency_ms": 0.7502000080421567
       },
       {
         "evidence_id": "ev-contract-c-04",
@@ -409,7 +418,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.3426000039326027
+        "latency_ms": 0.7502000080421567
       },
       {
         "evidence_id": "ev-contract-c-05",
@@ -427,7 +436,7 @@
           "query": "collision Lateral impact while parking. repair amount deductible duplicate_document"
         },
         "extractor": "contract_agent",
-        "latency_ms": 0.3426000039326027
+        "latency_ms": 0.7502000080421567
       }
     ],
     "fraud": {

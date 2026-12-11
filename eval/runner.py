@@ -30,8 +30,9 @@ SIMULATIONS: dict[str, SettingsOverride | None] = {
     "image_backend=yolo_missing_weights": lambda s: s.model_copy(
         update={"image_backend": "yolo", "image_yolo_weights": MISSING_WEIGHTS}
     ),
-    "llm=invalid_json": None,  # the LLM layer (Phase 8) does not exist yet
-    "llm=unavailable": None,
+    # Fault-injection providers (vericlaim/llm/provider.py): no network, deterministic.
+    "llm=invalid_json": lambda s: s.model_copy(update={"llm_provider": "simulated_invalid_json"}),
+    "llm=unavailable": lambda s: s.model_copy(update={"llm_provider": "simulated_unavailable"}),
 }
 
 

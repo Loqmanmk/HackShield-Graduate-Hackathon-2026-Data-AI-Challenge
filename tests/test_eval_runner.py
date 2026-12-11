@@ -19,8 +19,11 @@ def test_missing_weights_simulation_selects_yolo_with_absent_weights() -> None:
     assert not Path(MISSING_WEIGHTS).exists()
 
 
-def test_llm_simulations_are_not_applicable_before_the_llm_layer() -> None:
-    assert simulation_override("llm=invalid_json") is None
+def test_llm_simulations_select_the_fault_injection_providers() -> None:
+    invalid = simulation_override("llm=invalid_json")
+    outage = simulation_override("llm=unavailable")
+    assert invalid is not None and invalid(Settings()).llm_provider == "simulated_invalid_json"
+    assert outage is not None and outage(Settings()).llm_provider == "simulated_unavailable"
     assert simulation_override("no-such=thing") is None
     assert simulation_override(None) is None
 

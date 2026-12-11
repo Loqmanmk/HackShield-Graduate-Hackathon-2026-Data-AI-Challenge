@@ -1,1 +1,1 @@
-"""Optional LLM layer behind an interface; the pipeline works fully offline without it."""
+"""Optional LLM layer: providers, validated structured calls, usage metering (Phase 8)."""

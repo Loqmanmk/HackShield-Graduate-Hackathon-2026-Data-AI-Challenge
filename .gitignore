@@ -36,3 +36,6 @@ results/tmp/
 CLAUDE.md
 PROMPTS.md
 .claude/
+
+# Real VehiDE photos (licence plates visible): generated locally, never committed
+results/plots/vision-sample-predictions.png

@@ -11,7 +11,7 @@ from vericlaim.agents.base import BaseAgent, Extraction
 from vericlaim.config import Settings
 from vericlaim.errors import ErrorState
 from vericlaim.intake import ClaimContext, load_claim, load_claims
-from vericlaim.letter import draft_letter
+from vericlaim.letter import LETTER_FORBIDDEN_RE, draft_letter
 from vericlaim.orchestrator import (
     EXTRACTION_AGENTS,
     PIPELINE_STEPS,
@@ -132,3 +132,33 @@ def test_letters_are_drafted_and_never_accusatory(pipeline: Pipeline) -> None:
         assert result.letter == draft_letter(result.decision)
         assert result.decision.claim_id in result.letter
         assert not ACCUSATORY_RE.search(result.letter)
+        assert set(result.letters) == {"en", "fr"}
+        assert result.letters["fr"] == draft_letter(result.decision, "fr")
+        assert all(not LETTER_FORBIDDEN_RE.search(text) for text in result.letters.values())
+
+
+class _PaddingRewriter:
+    """A rewrite that invents an amount: it must be discarded, the template kept."""
+
+    def rewrite(self, letter: str, language: str) -> str:
+        return letter + "\nGoodwill gesture: 200 EUR."
+
+
+class _PoliteRewriter:
+    def rewrite(self, letter: str, language: str) -> str:
+        return letter.replace("Kind regards", "Best regards")
+
+
+def test_an_unfaithful_letter_rewrite_falls_back_to_the_template() -> None:
+    default = build_default_pipeline(CONTRACT, Settings())
+    padded = Pipeline(default.agents, default.contract_agent, Settings(), _PaddingRewriter())
+    result = padded.run_claim(load_claim(CLAIMS, POLICIES, index=0))
+    assert result.letter == draft_letter(result.decision, "en")
+    assert "200 EUR" not in (result.letter or "")
+
+
+def test_a_faithful_letter_rewrite_is_used() -> None:
+    default = build_default_pipeline(CONTRACT, Settings())
+    polite = Pipeline(default.agents, default.contract_agent, Settings(), _PoliteRewriter())
+    result = polite.run_claim(load_claim(CLAIMS, POLICIES, index=0))
+    assert "Best regards" in (result.letter or "")

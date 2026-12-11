@@ -4,6 +4,7 @@
     "fraud_band_medium": 0.2,
     "arbiter_min_confidence": 0.7,
     "image_backend": "heuristic",
+    "llm_provider": "none",
     "amount_ratio_mild": 1.5,
     "amount_ratio_strong": 3.0
   },
@@ -509,77 +510,82 @@
         },
         "input_rejections": 5,
         "output_schema_errors": 0,
-        "llm_regenerations": 0,
-        "llm_calls": 0
+        "llm_regenerations": 4,
+        "llm_calls": 6,
+        "llm_fallbacks": 4
       },
       "latency": {
         "per_claim_ms": {
-          "mean": 64.53763666407515,
-          "p95": 86.36785497001256,
-          "max": 191.4981999725569
+          "mean": 73.83820166966568,
+          "p95": 91.56782502686838,
+          "max": 210.86770005058497
         },
         "per_step_ms": {
           "form_agent": {
-            "mean": 0.08173833290735881,
-            "p95": 0.1566400096635334,
+            "mean": 0.09204500044385593,
+            "p95": 0.17252500110771504,
             "failure_rate": 0.0
           },
           "document_agent": {
-            "mean": 4.661761665920494,
-            "p95": 8.223735004139598,
+            "mean": 5.024351664663603,
+            "p95": 8.86875499709276,
             "failure_rate": 0.0
           },
           "attachment_agent": {
-            "mean": 0.02031666711748888,
-            "p95": 0.0254850019700825,
+            "mean": 0.023675000799509387,
+            "p95": 0.03150500706396997,
             "failure_rate": 0.0
           },
           "image_agent": {
-            "mean": 59.250929999446576,
-            "p95": 75.95490000167047,
+            "mean": 68.01036499964539,
+            "p95": 87.67360499041388,
             "failure_rate": 0.0
           },
           "consistency": {
-            "mean": 0.07836666554794647,
-            "p95": 0.09736999563756396,
+            "mean": 0.09268833479533593,
+            "p95": 0.14502999692922458,
             "failure_rate": 0.0
           },
           "fraud": {
-            "mean": 0.07686333386421514,
-            "p95": 0.10001500486396253,
+            "mean": 0.08718999840008716,
+            "p95": 0.11654500849544998,
             "failure_rate": 0.0
           },
           "contract_agent": {
-            "mean": 0.22804499991858998,
-            "p95": 0.29132000490790233,
+            "mean": 0.2562666670807327,
+            "p95": 0.33387500880053267,
             "failure_rate": 0.0
           },
           "evidence_store": {
-            "mean": 0.015168333144780869,
-            "p95": 0.016874995344551266,
+            "mean": 0.017018333892337978,
+            "p95": 0.019054996664635823,
             "failure_rate": 0.0
           },
           "arbiter": {
-            "mean": 0.09785999936866574,
-            "p95": 0.1397999993059784,
+            "mean": 0.11021500201119731,
+            "p95": 0.15729999286122612,
             "failure_rate": 0.0
           },
           "citations": {
-            "mean": 0.008186664975558719,
-            "p95": 0.010409991955384612,
+            "mean": 0.00944666729386275,
+            "p95": 0.012704980326816434,
             "failure_rate": 0.0
           },
           "letter": {
-            "mean": 0.01840000186348334,
-            "p95": 0.020624996977858245,
+            "mean": 0.11494000063976273,
+            "p95": 0.16270999039988923,
             "failure_rate": 0.0
           }
         }
       },
       "cost": {
-        "llm_calls_per_claim": 0.0,
+        "llm_calls_per_claim": 0.1,
+        "llm_tokens": {
+          "input": 0,
+          "output": 0
+        },
         "eur_per_claim": 0.0,
-        "formula": "llm_calls * eur_per_llm_call / claims (local CPU time not priced)"
+        "formula": "sum over claims of tokens x model price (config), / claims"
       },
       "degradation": {
         "cases": [
@@ -820,7 +826,7 @@
             "claim_id": "CLM-HO-059",
             "component": "model",
             "condition": "llm=invalid_json",
-            "simulation_applied": false,
+            "simulation_applied": true,
             "fallback_observed": null,
             "expected_route": "automatic",
             "route": "automatic",
@@ -831,7 +837,7 @@
             "claim_id": "CLM-HO-060",
             "component": "model",
             "condition": "llm=unavailable",
-            "simulation_applied": false,
+            "simulation_applied": true,
             "fallback_observed": null,
             "expected_route": "automatic",
             "route": "automatic",
@@ -1635,77 +1641,82 @@
         },
         "input_rejections": 5,
         "output_schema_errors": 0,
-        "llm_regenerations": 0,
-        "llm_calls": 0
+        "llm_regenerations": 4,
+        "llm_calls": 6,
+        "llm_fallbacks": 4
       },
       "latency": {
         "per_claim_ms": {
-          "mean": 62.88308833415309,
-          "p95": 78.24135499904514,
-          "max": 99.67820002930239
+          "mean": 72.66441499668872,
+          "p95": 92.18504505697634,
+          "max": 122.24119991878979
         },
         "per_step_ms": {
           "form_agent": {
-            "mean": 0.0783833328265852,
-            "p95": 0.1511199952801689,
+            "mean": 0.09474166727159172,
+            "p95": 0.16926000535022445,
             "failure_rate": 0.0
           },
           "document_agent": {
-            "mean": 3.1636366657039616,
-            "p95": 7.348805003857706,
+            "mean": 3.9829349974752404,
+            "p95": 8.560285017301794,
             "failure_rate": 0.0
           },
           "attachment_agent": {
-            "mean": 0.019733332737814635,
-            "p95": 0.022814999101683497,
+            "mean": 0.025441668306787808,
+            "p95": 0.04322000750107689,
             "failure_rate": 0.0
           },
           "image_agent": {
-            "mean": 58.51368333339148,
-            "p95": 72.560830002476,
+            "mean": 67.87729666587741,
+            "p95": 88.58345500048016,
             "failure_rate": 0.0
           },
           "consistency": {
-            "mean": 0.080898333787142,
-            "p95": 0.11219999578315765,
+            "mean": 0.0859183327217276,
+            "p95": 0.12231500004418194,
             "failure_rate": 0.0
           },
           "fraud": {
-            "mean": 0.6224266682693269,
-            "p95": 0.10476999668753705,
+            "mean": 0.08028999776191388,
+            "p95": 0.10958001366816458,
             "failure_rate": 0.0
           },
           "contract_agent": {
-            "mean": 0.2654466673751206,
-            "p95": 0.3311650034447666,
+            "mean": 0.24051000267112008,
+            "p95": 0.32900999503908673,
             "failure_rate": 0.0
           },
           "evidence_store": {
-            "mean": 0.015548334098032987,
-            "p95": 0.02101999853039159,
+            "mean": 0.015729998024956632,
+            "p95": 0.019120000069960952,
             "failure_rate": 0.0
           },
           "arbiter": {
-            "mean": 0.09646333322355834,
-            "p95": 0.13707000980502926,
+            "mean": 0.13983166912415376,
+            "p95": 0.1470300034270621,
             "failure_rate": 0.0
           },
           "citations": {
-            "mean": 0.008241665879419694,
-            "p95": 0.010899996414082125,
+            "mean": 0.00875499778582404,
+            "p95": 0.011419999646022914,
             "failure_rate": 0.0
           },
           "letter": {
-            "mean": 0.01862666686065495,
-            "p95": 0.024614998255856335,
+            "mean": 0.11296499966798972,
+            "p95": 0.11866999702760947,
             "failure_rate": 0.0
           }
         }
       },
       "cost": {
-        "llm_calls_per_claim": 0.0,
+        "llm_calls_per_claim": 0.1,
+        "llm_tokens": {
+          "input": 0,
+          "output": 0
+        },
         "eur_per_claim": 0.0,
-        "formula": "llm_calls * eur_per_llm_call / claims (local CPU time not priced)"
+        "formula": "sum over claims of tokens x model price (config), / claims"
       },
       "degradation": {
         "cases": [
@@ -1946,7 +1957,7 @@
             "claim_id": "CLM-HT-059",
             "component": "model",
             "condition": "llm=invalid_json",
-            "simulation_applied": false,
+            "simulation_applied": true,
             "fallback_observed": null,
             "expected_route": "automatic",
             "route": "automatic",
@@ -1957,7 +1968,7 @@
             "claim_id": "CLM-HT-060",
             "component": "model",
             "condition": "llm=unavailable",
-            "simulation_applied": false,
+            "simulation_applied": true,
             "fallback_observed": null,
             "expected_route": "automatic",
             "route": "automatic",
@@ -2517,76 +2528,81 @@
         "input_rejections": 0,
         "output_schema_errors": 0,
         "llm_regenerations": 0,
-        "llm_calls": 0
+        "llm_calls": 0,
+        "llm_fallbacks": 0
       },
       "latency": {
         "per_claim_ms": {
-          "mean": 82.8213750210125,
-          "p95": 114.11052999901585,
-          "max": 114.59169999579899
+          "mean": 98.03095000097528,
+          "p95": 139.36032002529828,
+          "max": 141.22260003932752
         },
         "per_step_ms": {
           "form_agent": {
-            "mean": 0.054450007155537605,
-            "p95": 0.05682501068804413,
+            "mean": 0.06549999670824036,
+            "p95": 0.0678049967973493,
             "failure_rate": 0.0
           },
           "document_agent": {
-            "mean": 0.4197000016574748,
-            "p95": 0.638325003819773,
+            "mean": 0.5040749965701252,
+            "p95": 0.7883800062700175,
             "failure_rate": 0.0
           },
           "attachment_agent": {
-            "mean": 0.017400001524947584,
-            "p95": 0.021879996347706765,
+            "mean": 0.020525003492366523,
+            "p95": 0.0246850133407861,
             "failure_rate": 0.0
           },
           "image_agent": {
-            "mean": 81.7571500010672,
-            "p95": 113.55454500662745,
+            "mean": 96.65849999873899,
+            "p95": 138.56111001223326,
             "failure_rate": 0.0
           },
           "consistency": {
-            "mean": 0.06585000301129185,
-            "p95": 0.08376499972655438,
+            "mean": 0.07520000508520752,
+            "p95": 0.09798000246519223,
             "failure_rate": 0.0
           },
           "fraud": {
-            "mean": 0.07189999814727344,
-            "p95": 0.09183499932987615,
+            "mean": 0.08527499448973686,
+            "p95": 0.10877499735215679,
             "failure_rate": 0.0
           },
           "contract_agent": {
-            "mean": 0.29992500276421197,
-            "p95": 0.4286900060833432,
+            "mean": 0.40235000051325187,
+            "p95": 0.7027949832263403,
             "failure_rate": 0.0
           },
           "evidence_store": {
-            "mean": 0.014199998986441642,
-            "p95": 0.016799999139038846,
+            "mean": 0.016299993149004877,
+            "p95": 0.018909998470917344,
             "failure_rate": 0.0
           },
           "arbiter": {
-            "mean": 0.09455000326852314,
-            "p95": 0.12184999868622981,
+            "mean": 0.105950006400235,
+            "p95": 0.13744500320171937,
             "failure_rate": 0.0
           },
           "citations": {
-            "mean": 0.00799999907030724,
-            "p95": 0.0105149949376937,
+            "mean": 0.009249997674487531,
+            "p95": 0.011945003643631935,
             "failure_rate": 0.0
           },
           "letter": {
-            "mean": 0.01825000435928814,
-            "p95": 0.019280003471067175,
+            "mean": 0.08802500815363601,
+            "p95": 0.10549500148044899,
             "failure_rate": 0.0
           }
         }
       },
       "cost": {
         "llm_calls_per_claim": 0.0,
+        "llm_tokens": {
+          "input": 0,
+          "output": 0
+        },
         "eur_per_claim": 0.0,
-        "formula": "llm_calls * eur_per_llm_call / claims (local CPU time not priced)"
+        "formula": "sum over claims of tokens x model price (config), / claims"
       },
       "degradation": {
         "cases": [],

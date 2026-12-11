@@ -49,7 +49,7 @@ flowchart LR
 | 5 | `EvidenceStore` | everything above | validated, frozen store (referential integrity) | `invalid_input` |
 | 6 | `arbiter` | **store + settings only** | `Decision` | `needs_human_review` |
 | 7 | `citations` | decision + store | accepted, or a new rejected decision | `citation_invalid` → human_review |
-| 8 | `letter` | decision | draft text, wording-checked | none (`LetterError` on accusatory wording) |
+| 8 | `letter` | decision | one letter per `letter_languages` (en, fr), wording-checked; optional rewrite re-validated | none (`LetterError` on forbidden wording; an unfaithful rewrite falls back to the template) |
 
 Each step is timed into the `Trace` (`latency_ms`, errors). A failed step pushes the claim
 towards human review instead of crashing the batch.
@@ -98,7 +98,7 @@ attachment files are deleted.
 | `arbiter.py` | done — BLIND: 7 ordered rule objects over the `EvidenceStore`, confidence = weakest cited evidence (ADR 0004) |
 | `citations.py` | done — existence + support checks; invalid → new rejected decision, `citation_invalid`, human_review |
 | `orchestrator.py` | done — `Pipeline`: agents → consistency → fraud → retrieval → store → arbiter → citations → letter; per-step `Trace`; degraded paths; agent registry |
-| `letter.py` | started — deterministic English template per outcome, accusatory-wording guard (FR/EN letter + optional LLM rewrite: Phase 12, not done) |
+| `letter.py` | done — FR/EN `LetterTemplate` per outcome (covered, not covered, fraud review, missing documents, review, rejected); each cited clause restated in plain language; stricter guard than the explanation (no 'fraud'/'fraude' word at all); `LetterRewriter` hook + `NullRewriter`; `validate_rewrite` keeps a rewrite only with the same claim id, amounts and clause ids |
 | `cli.py` | done — `run` / `batch` → `results/<claim_id>.json`, `example-decision.json`, summary table |
 | `eval/retrieval_eval.py` | done — recall@1/3/5 of `required_citations`, on the real pipeline, with and without Phase 5 findings → `results/retrieval.json` |
 | `eval/synth_pdf.py` | done — deterministic dependency-free text-PDF writer for fixtures/holdout |
@@ -110,8 +110,12 @@ attachment files are deleted.
 | `eval/truth.py`, `eval/runner.py` | done — one `CaseTruth` for both sets (adapter); runs a set as one batch, re-runs it for each applicable runtime simulation (`SIMULATIONS` registry) |
 | `eval/metrics.py`, `eval/scoring.py` | done — pure maths (accuracy, confusion, P/R/F1, sweep, p95); one scoring function per metric section |
 | `eval/examples.py`, `eval/report.py`, `eval/plots.py` | done — examples with reasons; markdown tables; matplotlib PNGs (optional `eval` extra, Agg) |
-| `llm/provider.py`, `llm/structured.py` | **stubs**: docstrings only; no LLM path exists yet (Phase 8) |
-| `app/streamlit_app.py` | in progress on branch `feature/demo` (not documented here until merged) |
+| `llm/provider.py` | done — `LLMProvider` protocol, `NullProvider` (offline default), `AnthropicProvider` (SDK adapter, structured outputs, low effort), fault-injection `InvalidJsonProvider` / `UnavailableProvider`, `PROVIDERS` registry; an unbuildable provider falls back to `NullProvider` |
+| `llm/structured.py` | done — `complete_structured`: Pydantic parse + optional semantic check, max `llm_max_retries` (2) regenerations with feedback, outage not retried; `UsageMeter` (calls, regenerations, fallbacks, tokens, cost) |
+| `agents/llm_extractor.py` | done — `RuleFirstExtractor` (regex, then LLM for missing fields only), `LLMEstimateExtractor` (LLM locates line + fragment; values re-parsed by `FIELD_PARSERS`) |
+| `llm/letter_rewriter.py` | done — `LLMLetterRewriter` (template returned unchanged on failure; `letter.finalize_letter` re-validates) |
+| `app/demo_service.py` | done — UI-free facade over the pipeline: case catalogue + ground truth, perturbations and counterfactual what-ifs as `ClaimEdit` strategies (temporary copies only), blind-arbiter proof, invented-citation injection, fraud waterfall data, model-view image |
+| `app/streamlit_app.py` | done — Streamlit layout only (7 tabs); imports `app.demo_service`, never decides anything |
 | others | stubs |
 
 ### Evidence ids produced so far
@@ -131,14 +135,16 @@ Patterns are used only where they make the code clearer. Planned entries are mar
 | **Value Object** | `schemas.py`: `Claim`, `Policy`, `Evidence`, `EvidenceStore`, `Decision`, … (`frozen=True`) | Nothing downstream can alter what an earlier step produced; the arbiter sees exactly what agents wrote; rejection derives a new `Decision` instead of mutating. `Trace` is the one deliberate exception (append-only log built by the orchestrator). |
 | **Invariants by construction** (one validator per rule) | `Decision` validators, `EvidenceStore._referential_integrity` | An invalid decision (automatic + review flag, covered without amount, accusatory wording, rejected without error state) cannot exist, so no later module has to re-check it. |
 | **Template Method** | `agents/base.py` `BaseAgent[Input].run()` → `_extract()` | Timing, attribution (`extractor`, `latency_ms`) and error capture written once; an agent exception becomes `extraction_failed`, never a crash. Generic over the input, so extraction agents (`ClaimContext`) and the contract agent (`RetrievalInput`, evidences only) share it. |
-| **Strategy** | `document_agent.EstimateExtractor` (`RegexEstimateExtractor` now, LLM later); `documents.SuffixDocumentReader` (reader per extension) | Swap the extraction method without touching the agent. |
+| **Strategy + Decorator** | `document_agent.EstimateExtractor`: `RegexEstimateExtractor`, wrapped by `llm_extractor.RuleFirstExtractor` (LLM fills gaps only); `documents.SuffixDocumentReader` (reader per extension) | Swap the extraction method without touching the agent. |
 | **Adapter** | `documents.PdfplumberReader` | pdfplumber imported in one place, lazily; all its failures become `DocumentReadError`. |
 | **Strategy + Adapter** | `retrieval.ClauseRetriever` → `BM25Retriever` (only module importing `rank_bm25`) | Retrieval method swappable (embeddings later) without touching the contract agent. |
-| **Strategy + Adapter** | `vision.backends.ImageBackend` (`HeuristicBackend`, `YoloBackend` over Ultralytics), `vision.raster.SvgRenderer` (cairosvg / resvg); LLM providers *(planned)* | Swap models without touching the agent; Ultralytics, cairosvg and resvg are imported only inside their adapter. |
-| **Null Object** | `HeuristicBackend` as the fallback of every image backend; `NullProvider` *(planned)* | Offline mode without `if backend is None`; the fallback is recorded on each prediction. |
+| **Strategy + Adapter** | `vision.backends.ImageBackend` (`HeuristicBackend`, `YoloBackend` over Ultralytics), `vision.raster.SvgRenderer` (cairosvg / resvg); `llm.provider.AnthropicProvider` (only module importing `anthropic`) | Swap models without touching the agent; Ultralytics, cairosvg and resvg are imported only inside their adapter. |
+| **Null Object** | `HeuristicBackend` as the fallback of every image backend; `llm.provider.NullProvider` (offline LLM) | Offline mode without `if backend is None`; the fallback is recorded on each prediction. |
 | **Factory + Registry** | `orchestrator.EXTRACTION_AGENTS` + `Settings.extraction_agents`, `build_default_pipeline`; `vision.backends.IMAGE_BACKENDS` + `build_backend` (providers: planned) | Open/Closed: the image agent was a registry entry, not an orchestrator edit; a new image backend is one more entry. |
 | **Specification / Rule objects** | `consistency.py` checks, `fraud.py` signal rules (`SIGNAL_RULES`, `DEFAULT_CHECKS`) | Each check/signal is a small class tested alone; adding one is a registry entry (Open/Closed). |
 | **Specification + Chain of Responsibility** | `arbiter.RULES` (`applies` / `result`) | Each rule is a small, independently tested class; ordered list, first match wins; each verdict carries its own citations. |
 | **Adapter** (evaluation) | `eval/truth.py` (`from_label`, `from_public` → `CaseTruth`), `eval/plots.py` (only module importing matplotlib) | One scoring path for two ground-truth formats; plots are optional and skipped without matplotlib. |
 | **Registry** (evaluation) | `eval/runner.SIMULATIONS` | A runtime degradation is one entry (Settings override); one not reproducible yet maps to None and is reported, not faked. |
-| **Pipeline** | `orchestrator.Pipeline` | Deterministic fixed steps; each step timed into the `Trace`; a failed step degrades the claim towards review instead of crashing the batch. Retries come with the LLM layer. |
+| **Facade + Strategy/Registry** (demo) | `app/demo_service.DemoService`; `ClaimEdit` in `PERTURBATIONS` / `COUNTERFACTUALS` | The UI calls a few methods and never touches intake or temp files; a new perturbation or what-if is one registry entry. Keeps the UI testable without Streamlit. |
+| **Strategy + Null Object** (letter) | `letter.LetterRewriter` injected into `Pipeline`, `NullRewriter` by default; templates as data (`TEMPLATES[language]`) | A rewrite model can be plugged in without touching the templates; its output is untrusted and re-validated, so a bad rewrite can only cost style, never a fact. A new language is one more template. |
+| **Pipeline** | `orchestrator.Pipeline` | Deterministic fixed steps; each step timed into the `Trace`; a failed step degrades the claim towards review instead of crashing the batch. Retries exist only around LLM answers (`llm/structured.py`), never around control steps. |
