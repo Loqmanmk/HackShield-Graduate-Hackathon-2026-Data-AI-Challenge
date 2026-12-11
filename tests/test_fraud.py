@@ -124,11 +124,24 @@ def test_score_is_clipped_weighted_sum() -> None:
 
 
 def test_bands() -> None:
-    assert assess(claim_evidences(declared=3000), S).risk_level == "low"  # 0.15
-    assert assess(claim_evidences(estimate_date="2026-11-10"), S).risk_level == "medium"  # 0.35
+    wide = Settings(fraud_band_medium=0.30, fraud_review_threshold=0.60)
+    assert assess(claim_evidences(declared=3000), wide).risk_level == "low"  # 0.15
+    one_strong = claim_evidences(estimate_date="2026-11-10")  # 0.35
+    assert assess(one_strong, wide).risk_level == "medium"
     two_strong = claim_evidences(declared=9800, estimate_date="2026-11-10")  # 0.70
-    assert assess(two_strong, S).risk_level == "high"
-    assert assess(two_strong, S).score >= S.fraud_review_threshold
+    assert assess(two_strong, wide).risk_level == "high"
+    assert assess(two_strong, wide).score >= wide.fraud_review_threshold
+
+
+def test_default_bands_adr_0008() -> None:
+    """Threshold 0.25: one weak signal stays low, one strong signal is already high."""
+    assert assess(claim_evidences(declared=3000), S).risk_level == "low"  # 0.15
+    assert assess(claim_evidences(estimate_date="2026-11-10"), S).risk_level == "high"  # 0.35
+
+
+def test_medium_band_must_be_below_the_review_threshold() -> None:
+    with pytest.raises(ValueError, match="fraud_band_medium"):
+        Settings(fraud_band_medium=0.30, fraud_review_threshold=0.25)
 
 
 def test_weights_come_from_config() -> None:

@@ -1,0 +1,6 @@
+DEVIS DE REPARATION - DOCUMENT SYNTHETIQUE
+Reference: DEV-HT-035-297
+Vehicule: modele fictif HO
+Zone: portiere avant gauche et aile avant gauche
+Montant total TTC: 3060 EUR
+Date du devis: 05/08/2026

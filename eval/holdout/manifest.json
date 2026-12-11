@@ -1,6 +1,7 @@
 {
   "generator_version": "2",
   "seed": 2026,
+  "role": "validation",
   "cases": 60,
   "sha256": {
     "attachments/CLM-HO-001/damage-1.svg": "eca05bca14a645761ec5b1be7b2ce5c6b10c5fa395aab57e9ce3983e86b16ecd",
@@ -119,6 +120,6 @@
     "contracts/auto-policy-synthetic.md": "15416552dc8be7a37df9050a4774c3445b5caedd4727353c1066ea6f1fd57500",
     "labels.json": "31d1149a44b203ca8124400ecb58091e12bdfbecf292de9f0ad71fc5da2b5e5d",
     "policies.json": "7ec05ec2a9d4609ae2ecd169aa847585f7a8148cdf66aaabfc85c5f350089e23",
-    "README.md": "9a34cdc467c5c7f7b84125d5a63f4418c4544b304dc17f6f6089173593b75353"
+    "README.md": "fe87760ae89545daaba1618892119e189578045fe81103b7c46e18b80fa0f2c1"
   }
 }

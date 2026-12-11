@@ -1,0 +1,6 @@
+DEVIS DEV-HT-043-505    18/03/2026
+Piece              | Qte | Prix
+Element carrosserie | 1   | 1084
+Peinture            | 1   | 723
+Main d'oeuvre       | 6h  | 603
+                          2410 EUR

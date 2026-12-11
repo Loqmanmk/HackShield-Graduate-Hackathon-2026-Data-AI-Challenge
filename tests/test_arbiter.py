@@ -218,9 +218,21 @@ def test_inconsistency_alone_goes_to_fraud_review_citing_the_issue_evidence() ->
     assert "ev-pdf-estimate-date" in decision.citations
 
 
+WIDE_BANDS = Settings(fraud_band_medium=0.30, fraud_review_threshold=0.60)
+"""Settings with a reachable medium band, to test the band logic independently of defaults."""
+
+
 def test_score_just_below_threshold_is_not_fraud_review() -> None:
-    decision = decide(_store(_normal(), score=0.59, risk="medium"), SETTINGS)
+    decision = decide(_store(_normal(), score=0.59, risk="medium"), WIDE_BANDS)
     assert decision.route == "human_review"
+
+
+def test_default_threshold_sends_a_single_location_mismatch_to_fraud_review() -> None:
+    """ADR 0008: threshold 0.25, so 0.25 is reviewed and 0.15 (one weak signal) is not."""
+    at = decide(_store(_normal(), score=0.25, risk="high"), SETTINGS)
+    below = decide(_store(_normal(), score=0.15, risk="low"), SETTINGS)
+    assert at.route == "fraud_review"
+    assert below.route == "automatic"
 
 
 # ------------------------------------------------------- rule 6: human review
@@ -244,8 +256,8 @@ def test_low_confidence_evidence_goes_to_human_review() -> None:
 
 def test_medium_risk_review_is_configurable() -> None:
     store = _store(_normal(), score=0.3, risk="medium")
-    assert decide(store, SETTINGS).route == "human_review"
-    relaxed = Settings(fraud_medium_requires_review=False)
+    assert decide(store, WIDE_BANDS).route == "human_review"
+    relaxed = WIDE_BANDS.model_copy(update={"fraud_medium_requires_review": False})
     assert decide(store, relaxed).decision == "covered"
 
 

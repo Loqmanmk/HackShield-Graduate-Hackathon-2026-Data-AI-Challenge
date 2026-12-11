@@ -1,6 +1,7 @@
 # ADR 0003 — Fraud-risk scoring, review threshold and exposure gate
 
-**Status:** accepted (phase 5) · **Code:** `vericlaim/fraud.py`, `vericlaim/consistency.py`,
+**Status:** accepted (phase 5); the threshold (0.60) and bands (0.30) are superseded by
+[ADR 0008](0008-fraud-threshold-selection.md): 0.25 and 0.20. · **Code:** `vericlaim/fraud.py`, `vericlaim/consistency.py`,
 `vericlaim/coverage.py` · **Tests:** `tests/test_fraud.py`, `tests/test_public_cases_fraud.py`
 
 ## Context

@@ -1,0 +1,6 @@
+DEVIS DE REPARATION - DOCUMENT SYNTHETIQUE
+Reference: DEV-HT-027-692
+Vehicule: modele fictif HO
+Zone: pare-choc avant et capot
+Montant total TTC: 1630 EUR
+Date du devis: 26/11/2026

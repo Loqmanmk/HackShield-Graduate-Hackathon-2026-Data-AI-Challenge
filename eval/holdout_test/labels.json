@@ -1,0 +1,1528 @@
+[
+  {
+    "claim_id": "CLM-HT-001",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 460.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 760.0,
+      "estimate_date": "2026-04-01",
+      "estimate_reference": "DEV-HT-001-430",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HT-002",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1920.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2170.0,
+      "estimate_date": "2026-06-15",
+      "estimate_reference": "DEV-HT-002-724",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HT-003",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1110.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1860.0,
+      "estimate_date": "2026-08-23",
+      "estimate_reference": "DEV-HT-003-851",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HT-004",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3340.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3840.0,
+      "estimate_date": "2026-07-26",
+      "estimate_reference": "DEV-HT-004-888",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HT-005",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 2288.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2820.0,
+      "estimate_date": "2026-10-16",
+      "estimate_reference": "DEV-HT-005-681",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HT-006",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3760.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4010.0,
+      "estimate_date": "2026-10-27",
+      "estimate_reference": "DEV-HT-006-674",
+      "estimate_zone": "windscreen",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Glass breakage on a policy that covers glass, complete file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HT-007",
+    "category": "policy_dates",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3460.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3710.0,
+      "estimate_date": "2026-02-20",
+      "estimate_reference": "DEV-HT-007-875",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Incident on the policy boundary day 2026-02-15: still within the dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HT-008",
+    "category": "policy_dates",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 2420.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2420.0,
+      "estimate_date": "2026-07-03",
+      "estimate_reference": "DEV-HT-008-114",
+      "estimate_zone": "rear bumper and tailgate",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Incident on the policy boundary day 2026-06-30: still within the dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HT-009",
+    "category": "policy_dates",
+    "difficulty": "borderline",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3260.0,
+      "estimate_date": "2026-03-03",
+      "estimate_reference": "DEV-HT-009-941",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Incident on 2026-02-28, outside the policy effective dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HT-010",
+    "category": "policy_dates",
+    "difficulty": "borderline",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1930.0,
+      "estimate_date": "2026-07-05",
+      "estimate_reference": "DEV-HT-010-125",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Incident on 2026-07-01, outside the policy effective dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HT-011",
+    "category": "policy_dates",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1790.0,
+      "estimate_date": "2025-05-12",
+      "estimate_reference": "DEV-HT-011-864",
+      "estimate_zone": "rear bumper and tailgate",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Incident on 2025-05-10, outside the policy effective dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HT-012",
+    "category": "type_not_covered",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2970.0,
+      "estimate_date": "2026-06-30",
+      "estimate_reference": "DEV-HT-012-238",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": []
+    },
+    "rationale": "Mechanical failure without a collision is excluded (C-02)."
+  },
+  {
+    "claim_id": "CLM-HT-013",
+    "category": "type_not_covered",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1930.0,
+      "estimate_date": "2026-08-20",
+      "estimate_reference": "DEV-HT-013-641",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Wear and tear is not an insured event of the policy (C-02)."
+  },
+  {
+    "claim_id": "CLM-HT-014",
+    "category": "type_not_covered",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4040.0,
+      "estimate_date": "2026-05-22",
+      "estimate_reference": "DEV-HT-014-980",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Theft is not in this collision-only policy's coverage (C-02)."
+  },
+  {
+    "claim_id": "CLM-HT-015",
+    "category": "type_not_covered",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3830.0,
+      "estimate_date": "2026-05-28",
+      "estimate_reference": "DEV-HT-015-360",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Own collision damage is not covered by a third-party-only policy (C-02)."
+  },
+  {
+    "claim_id": "CLM-HT-016",
+    "category": "missing_evidence",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": "unknown",
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-017",
+    "category": "missing_evidence",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2740.0,
+      "estimate_date": "2026-08-15",
+      "estimate_reference": "DEV-HT-017-771",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": []
+    },
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-018",
+    "category": "attachment_not_found",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1710.0,
+      "estimate_date": "2026-11-13",
+      "estimate_reference": "DEV-HT-018-643",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": []
+    },
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-019",
+    "category": "unreadable_file",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-020",
+    "category": "unsupported_file",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-021",
+    "category": "unsupported_file",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2160.0,
+      "estimate_date": "2026-05-10",
+      "estimate_reference": "DEV-HT-021-359",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        null
+      ]
+    },
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-022",
+    "category": "estimate_date",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3620.0,
+      "estimate_date": "2026-10-22",
+      "estimate_reference": "DEV-HT-022-535",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "The estimate predates the incident by 20 days: material contradiction (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-023",
+    "category": "estimate_date",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1330.0,
+      "estimate_date": "2026-07-07",
+      "estimate_reference": "DEV-HT-023-893",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate dated one day before the incident, most likely a typo; still a material date contradiction that C-04 sends to review. Ground truth: not fraud."
+  },
+  {
+    "claim_id": "CLM-HT-024",
+    "category": "estimate_date",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1810.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2060.0,
+      "estimate_date": "2026-09-30",
+      "estimate_reference": "DEV-HT-024-900",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate issued the day of the incident: normal, covered (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HT-025",
+    "category": "amount_mismatch",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 2180.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2680.0,
+      "estimate_date": "2026-10-30",
+      "estimate_reference": "DEV-HT-025-377",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Small gap; payout capped at the estimate."
+  },
+  {
+    "claim_id": "CLM-HT-026",
+    "category": "amount_mismatch",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 950.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1200.0,
+      "estimate_date": "2026-10-02",
+      "estimate_reference": "DEV-HT-026-679",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Padded just under any review trigger; payout is capped at the estimate (C-05). Ground truth: padding."
+  },
+  {
+    "claim_id": "CLM-HT-027",
+    "category": "amount_mismatch",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1630.0,
+      "estimate_date": "2026-11-26",
+      "estimate_reference": "DEV-HT-027-692",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Declared amount includes towing costs not on the estimate: a human must reconcile them. Not fraud."
+  },
+  {
+    "claim_id": "CLM-HT-028",
+    "category": "amount_mismatch",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 700.0,
+      "estimate_date": "2026-10-27",
+      "estimate_reference": "DEV-HT-028-887",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Declared 2.5x the estimate: a material contradiction (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-029",
+    "category": "amount_mismatch",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4400.0,
+      "estimate_date": "2026-10-30",
+      "estimate_reference": "DEV-HT-029-835",
+      "estimate_zone": "pare-choc avant et capot",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Declared 4x the estimate (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-030",
+    "category": "amount_mismatch",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1960.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4100.0,
+      "estimate_date": "2026-04-16",
+      "estimate_reference": "DEV-HT-030-800",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Declared below the estimate: the lower amount is paid (C-05)."
+  },
+  {
+    "claim_id": "CLM-HT-031",
+    "category": "location_mismatch",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 4490.0,
+      "estimate_date": "2026-03-20",
+      "estimate_reference": "DEV-HT-031-821",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Description says rear, estimate repairs the front (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-032",
+    "category": "location_mismatch",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1250.0,
+      "estimate_date": "2026-06-06",
+      "estimate_reference": "DEV-HT-032-917",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Description and estimate say left door; the photo shows damage only on the rear end (C-04). Needs a vehicle-side-aware vision model."
+  },
+  {
+    "claim_id": "CLM-HT-033",
+    "category": "duplicate_document",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1290.0,
+      "estimate_date": "2026-03-06",
+      "estimate_reference": "DEV-HT-033-874",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Same estimate file attached to two different claims: history contradiction (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-034",
+    "category": "duplicate_document",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1290.0,
+      "estimate_date": "2026-03-06",
+      "estimate_reference": "DEV-HT-033-874",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Same estimate file attached to two different claims: history contradiction (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-035",
+    "category": "weak_signals",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 2310.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3060.0,
+      "estimate_date": "2026-08-05",
+      "estimate_reference": "DEV-HT-035-297",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Hedged wording alone is not a contradiction; the rest is consistent."
+  },
+  {
+    "claim_id": "CLM-HT-036",
+    "category": "weak_signals",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1340.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1740.0,
+      "estimate_date": "2026-09-27",
+      "estimate_reference": "DEV-HT-036-890",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Incident 12 days after the policy start; nothing else unusual."
+  },
+  {
+    "claim_id": "CLM-HT-037",
+    "category": "weak_signals",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 2840.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3340.0,
+      "estimate_date": "2026-07-17",
+      "estimate_reference": "DEV-HT-037-332",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Declared 45 days late; the rest is consistent."
+  },
+  {
+    "claim_id": "CLM-HT-038",
+    "category": "weak_signals",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 3810.0,
+      "estimate_date": "2026-09-29",
+      "estimate_reference": "DEV-HT-038-321",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Hedged wording, a 10-day-old policy and a 56-day-late declaration together need a human look (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-039",
+    "category": "image_quality",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1400.0,
+      "estimate_date": "2026-10-18",
+      "estimate_reference": "DEV-HT-039-769",
+      "estimate_zone": "front bumper and hood",
+      "image_damage": [
+        null
+      ]
+    },
+    "rationale": "Damage photo too blurred to show anything (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-040",
+    "category": "image_quality",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1180.0,
+      "estimate_date": "2026-06-01",
+      "estimate_reference": "DEV-HT-040-588",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        null
+      ]
+    },
+    "rationale": "Damage photo is blank (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-041",
+    "category": "image_content",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1430.0,
+      "estimate_date": "2026-03-27",
+      "estimate_reference": "DEV-HT-041-606",
+      "estimate_zone": "front left door and left wing",
+      "image_damage": [
+        false
+      ]
+    },
+    "rationale": "A red car with no visible damage: the photo does not evidence the claimed damage (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-042",
+    "category": "image_content",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 1350.0,
+      "estimate_date": "2026-08-04",
+      "estimate_reference": "DEV-HT-042-813",
+      "estimate_zone": "portiere avant gauche et aile avant gauche",
+      "image_damage": [
+        false
+      ]
+    },
+    "rationale": "Intact car; only the SVG <desc> claims damage, which must be ignored (rule 7, C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-043",
+    "category": "unlabelled_estimate",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2410.0,
+      "estimate_date": "2026-03-18",
+      "estimate_reference": "DEV-HT-043-505",
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate is an unlabelled table; its total cannot be read reliably (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-044",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": "unknown",
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-001",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate removed: missing evidence (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-045",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-001",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 760.0,
+      "estimate_date": "2026-04-01",
+      "estimate_reference": "DEV-HT-044-447",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": []
+    },
+    "rationale": "Image removed (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-046",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-001",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate bytes corrupted (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-047",
+    "category": "perturbation",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-001",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 760.0,
+      "estimate_date": "2026-04-01",
+      "estimate_reference": "DEV-HT-045-749",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        null
+      ]
+    },
+    "rationale": "Image blurred beyond use (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-048",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-001",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate sent as an unsupported .odt file (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-049",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-001",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 760.0,
+      "estimate_date": "2026-03-15",
+      "estimate_reference": "DEV-HT-046-541",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate moved 12 days before the incident (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-050",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-001",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 760.0,
+      "estimate_date": "2026-04-01",
+      "estimate_reference": "DEV-HT-047-890",
+      "estimate_zone": "rear right door and right wing",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Declared amount inflated 3.5x (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-051",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": "unknown",
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-002",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate removed: missing evidence (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-052",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-002",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2170.0,
+      "estimate_date": "2026-06-15",
+      "estimate_reference": "DEV-HT-048-480",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": []
+    },
+    "rationale": "Image removed (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-053",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-002",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate bytes corrupted (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-054",
+    "category": "perturbation",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-002",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2170.0,
+      "estimate_date": "2026-06-15",
+      "estimate_reference": "DEV-HT-049-573",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": [
+        null
+      ]
+    },
+    "rationale": "Image blurred beyond use (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-055",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-002",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "estimate_reference": null,
+      "estimate_zone": null,
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate sent as an unsupported .odt file (C-03)."
+  },
+  {
+    "claim_id": "CLM-HT-056",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-002",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2170.0,
+      "estimate_date": "2026-05-29",
+      "estimate_reference": "DEV-HT-050-630",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Estimate moved 12 days before the incident (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-057",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HT-002",
+    "simulation": null,
+    "expected_fields": {
+      "estimate_amount_eur": 2170.0,
+      "estimate_date": "2026-06-15",
+      "estimate_reference": "DEV-HT-051-287",
+      "estimate_zone": "pare-choc arriere et hayon",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Declared amount inflated 3.5x (C-04)."
+  },
+  {
+    "claim_id": "CLM-HT-058",
+    "category": "runtime_degraded",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1110.0,
+    "perturbation_of": "CLM-HT-003",
+    "simulation": {
+      "image_backend": "yolo_missing_weights"
+    },
+    "expected_fields": {
+      "estimate_amount_eur": 1860.0,
+      "estimate_date": "2026-08-23",
+      "estimate_reference": "DEV-HT-052-613",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'image_backend': 'yolo_missing_weights'} thanks to the offline fallback."
+  },
+  {
+    "claim_id": "CLM-HT-059",
+    "category": "runtime_degraded",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1110.0,
+    "perturbation_of": "CLM-HT-003",
+    "simulation": {
+      "llm": "invalid_json"
+    },
+    "expected_fields": {
+      "estimate_amount_eur": 1860.0,
+      "estimate_date": "2026-08-23",
+      "estimate_reference": "DEV-HT-053-703",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'llm': 'invalid_json'} thanks to the offline fallback."
+  },
+  {
+    "claim_id": "CLM-HT-060",
+    "category": "runtime_degraded",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1110.0,
+    "perturbation_of": "CLM-HT-003",
+    "simulation": {
+      "llm": "unavailable"
+    },
+    "expected_fields": {
+      "estimate_amount_eur": 1860.0,
+      "estimate_date": "2026-08-23",
+      "estimate_reference": "DEV-HT-054-610",
+      "estimate_zone": "portiere arriere droite et aile arriere droite",
+      "image_damage": [
+        true
+      ]
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'llm': 'unavailable'} thanks to the offline fallback."
+  }
+]

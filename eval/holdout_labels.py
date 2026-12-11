@@ -45,7 +45,8 @@ class HoldoutLabel(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    claim_id: str = Field(pattern=r"^CLM-HO-\d{3}$")
+    claim_id: str = Field(pattern=r"^CLM-H[OT]-\d{3}$")
+    """HO = validation set (seed 2026), HT = test set (seed 2027): ADR 0008."""
     category: str = Field(min_length=1)
     difficulty: Difficulty
     expected_decision: DecisionLabel

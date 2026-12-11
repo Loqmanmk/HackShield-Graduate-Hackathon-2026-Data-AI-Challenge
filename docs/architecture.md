@@ -40,6 +40,8 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 | `eval/make_holdout.py` | done — seeded holdout generator: 60 cases (scenario registry + perturbation operators), hand-written labels, manifest hashes (ADR 0006) |
 | `eval/holdout_labels.py` | done — `HoldoutLabel` schema (+ `ExpectedFields` extraction truth, generator v2) + `load_labels` |
 | `eval/evaluate.py` | done — Phase 10 entry point (`python -m eval.evaluate` / `python -m vericlaim eval`): holdout + public metrics → `results/metrics.json`, `metrics.md`, `plots/`, report-notes block (ADR 0007) |
+| `eval/threshold.py` | done — fraud-threshold selection rule (best validation F1 keeping the public flags right, ties → higher), re-applied on each run (ADR 0008) |
+| `eval/holdout/`, `eval/holdout_test/` | validation set (seed 2026, `CLM-HO-*`) and test set (seed 2027, `CLM-HT-*`, never used for any choice) |
 | `eval/truth.py`, `eval/runner.py` | done — one `CaseTruth` for both sets (adapter); runs a set as one batch, re-runs it for each applicable runtime simulation (`SIMULATIONS` registry) |
 | `eval/metrics.py`, `eval/scoring.py` | done — pure maths (accuracy, confusion, P/R/F1, sweep, p95); one scoring function per metric section |
 | `eval/examples.py`, `eval/report.py`, `eval/plots.py` | done — examples with reasons; markdown tables; matplotlib PNGs (optional `eval` extra, Agg) |

@@ -1,0 +1,955 @@
+[
+  {
+    "claim_id": "CLM-HT-001",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-27",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 760,
+    "attachments": [
+      "attachments/CLM-HT-001/estimate.pdf",
+      "attachments/CLM-HT-001/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-002",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-06-10",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 2170,
+    "attachments": [
+      "attachments/CLM-HT-002/estimate.txt",
+      "attachments/CLM-HT-002/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-12T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-003",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-08-22",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 1860,
+    "attachments": [
+      "attachments/CLM-HT-003/estimate.pdf",
+      "attachments/CLM-HT-003/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-25T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-004",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-07-26",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 4224,
+    "attachments": [
+      "attachments/CLM-HT-004/estimate.txt",
+      "attachments/CLM-HT-004/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-07-28T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-005",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-10-13",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 2538,
+    "attachments": [
+      "attachments/CLM-HT-005/estimate.txt",
+      "attachments/CLM-HT-005/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-10-13T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-006",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-10-23",
+      "type": "glass_breakage",
+      "description": "Un gravillon projete par un camion a fissure le pare-brise sur l'autoroute."
+    },
+    "estimated_amount_eur": 4010,
+    "attachments": [
+      "attachments/CLM-HT-006/estimate.pdf",
+      "attachments/CLM-HT-006/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-10-23T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-007",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-02-15",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 3710,
+    "attachments": [
+      "attachments/CLM-HT-007/estimate.txt",
+      "attachments/CLM-HT-007/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-02-19T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-008",
+    "policy_id": "POL-HO-005",
+    "incident": {
+      "date": "2026-06-30",
+      "type": "collision",
+      "description": "Vehicule percute a l'arriere par un autre conducteur a un feu rouge."
+    },
+    "estimated_amount_eur": 2420,
+    "attachments": [
+      "attachments/CLM-HT-008/estimate.txt",
+      "attachments/CLM-HT-008/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-07-02T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-009",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-02-28",
+      "type": "collision",
+      "description": "Choc lateral sur la portiere gauche dans un parking."
+    },
+    "estimated_amount_eur": 3260,
+    "attachments": [
+      "attachments/CLM-HT-009/estimate.pdf",
+      "attachments/CLM-HT-009/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-03T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-010",
+    "policy_id": "POL-HO-005",
+    "incident": {
+      "date": "2026-07-01",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 1930,
+    "attachments": [
+      "attachments/CLM-HT-010/estimate.pdf",
+      "attachments/CLM-HT-010/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-07-05T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-011",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2025-05-10",
+      "type": "collision",
+      "description": "Vehicule percute a l'arriere par un autre conducteur a un feu rouge."
+    },
+    "estimated_amount_eur": 1790,
+    "attachments": [
+      "attachments/CLM-HT-011/estimate.txt",
+      "attachments/CLM-HT-011/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2025-05-13T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-012",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-06-25",
+      "type": "mechanical_failure",
+      "description": "The gearbox failed on the motorway, no impact."
+    },
+    "estimated_amount_eur": 2970,
+    "attachments": [
+      "attachments/CLM-HT-012/estimate.pdf"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-28T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-013",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-08-16",
+      "type": "wear_and_tear",
+      "description": "Usure normale des plaquettes et des disques de frein."
+    },
+    "estimated_amount_eur": 1930,
+    "attachments": [
+      "attachments/CLM-HT-013/estimate.pdf",
+      "attachments/CLM-HT-013/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-17T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-014",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-05-20",
+      "type": "theft",
+      "description": "The car was stolen from the street overnight and found."
+    },
+    "estimated_amount_eur": 4040,
+    "attachments": [
+      "attachments/CLM-HT-014/estimate.txt",
+      "attachments/CLM-HT-014/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-05-22T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-015",
+    "policy_id": "POL-HO-004",
+    "incident": {
+      "date": "2026-05-25",
+      "type": "collision",
+      "description": "Front impact against another car at a junction."
+    },
+    "estimated_amount_eur": 3830,
+    "attachments": [
+      "attachments/CLM-HT-015/estimate.pdf",
+      "attachments/CLM-HT-015/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-05-26T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-016",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-05-07",
+      "type": "collision",
+      "description": "Frottement du cote droit contre un mur en marche arriere."
+    },
+    "estimated_amount_eur": 770,
+    "attachments": [
+      "attachments/CLM-HT-016/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-05-09T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-017",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-08-15",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 2740,
+    "attachments": [
+      "attachments/CLM-HT-017/estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-18T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-018",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-11-10",
+      "type": "collision",
+      "description": "Low-speed front impact against a bollard while parking."
+    },
+    "estimated_amount_eur": 1710,
+    "attachments": [
+      "attachments/CLM-HT-018/estimate.pdf",
+      "attachments/CLM-HT-018/damage-1.jpg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-11-11T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-019",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-08-04",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 2830,
+    "attachments": [
+      "attachments/CLM-HT-019/estimate.pdf",
+      "attachments/CLM-HT-019/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-07T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-020",
+    "policy_id": "POL-HO-005",
+    "incident": {
+      "date": "2026-01-06",
+      "type": "collision",
+      "description": "Choc lateral sur la portiere gauche dans un parking."
+    },
+    "estimated_amount_eur": 810,
+    "attachments": [
+      "attachments/CLM-HT-020/estimate.docx",
+      "attachments/CLM-HT-020/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-01-10T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-021",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-05-05",
+      "type": "collision",
+      "description": "Frottement du cote droit contre un mur en marche arriere."
+    },
+    "estimated_amount_eur": 2160,
+    "attachments": [
+      "attachments/CLM-HT-021/estimate.txt",
+      "attachments/CLM-HT-021/damage-1.heic"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-05-05T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-022",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-11-11",
+      "type": "collision",
+      "description": "Choc avant contre un poteau lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 3620,
+    "attachments": [
+      "attachments/CLM-HT-022/estimate.txt",
+      "attachments/CLM-HT-022/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-11-13T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-023",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-07-08",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 1330,
+    "attachments": [
+      "attachments/CLM-HT-023/estimate.pdf",
+      "attachments/CLM-HT-023/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-07-13T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-024",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-09-30",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 2060,
+    "attachments": [
+      "attachments/CLM-HT-024/estimate.txt",
+      "attachments/CLM-HT-024/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-10-04T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-025",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-10-29",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 3216,
+    "attachments": [
+      "attachments/CLM-HT-025/estimate.pdf",
+      "attachments/CLM-HT-025/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-11-01T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-026",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-09-27",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 1740,
+    "attachments": [
+      "attachments/CLM-HT-026/estimate.txt",
+      "attachments/CLM-HT-026/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-10-02T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-027",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-11-21",
+      "type": "collision",
+      "description": "Front impact on the motorway; towing and replacement car costs are included."
+    },
+    "estimated_amount_eur": 2526,
+    "attachments": [
+      "attachments/CLM-HT-027/estimate.txt",
+      "attachments/CLM-HT-027/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-028",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-10-26",
+      "type": "collision",
+      "description": "Frottement du cote droit contre un mur en marche arriere."
+    },
+    "estimated_amount_eur": 1750,
+    "attachments": [
+      "attachments/CLM-HT-028/estimate.pdf",
+      "attachments/CLM-HT-028/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-10-30T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-029",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-10-27",
+      "type": "collision",
+      "description": "Low-speed front impact against a bollard while parking."
+    },
+    "estimated_amount_eur": 17600,
+    "attachments": [
+      "attachments/CLM-HT-029/estimate.txt",
+      "attachments/CLM-HT-029/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-10-31T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-030",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-04-11",
+      "type": "collision",
+      "description": "Choc lateral sur la portiere gauche dans un parking."
+    },
+    "estimated_amount_eur": 2460,
+    "attachments": [
+      "attachments/CLM-HT-030/estimate.txt",
+      "attachments/CLM-HT-030/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-04-13T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-031",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-03-17",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 4490,
+    "attachments": [
+      "attachments/CLM-HT-031/estimate.pdf",
+      "attachments/CLM-HT-031/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-21T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-032",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-06-02",
+      "type": "collision",
+      "description": "Side impact on the left door in a car park."
+    },
+    "estimated_amount_eur": 1250,
+    "attachments": [
+      "attachments/CLM-HT-032/estimate.pdf",
+      "attachments/CLM-HT-032/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-02T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-033",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-06",
+      "type": "collision",
+      "description": "Low-speed front impact against a bollard while parking."
+    },
+    "estimated_amount_eur": 1290,
+    "attachments": [
+      "attachments/CLM-HT-033/estimate.pdf",
+      "attachments/CLM-HT-033/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-07T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-034",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-03-06",
+      "type": "collision",
+      "description": "Low-speed front impact against a bollard while parking."
+    },
+    "estimated_amount_eur": 1290,
+    "attachments": [
+      "attachments/CLM-HT-034/estimate.pdf",
+      "attachments/CLM-HT-034/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-08T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-035",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-08-03",
+      "type": "collision",
+      "description": "Alleged scrape on the left door found in the morning, parked on the street."
+    },
+    "estimated_amount_eur": 3060,
+    "attachments": [
+      "attachments/CLM-HT-035/estimate.txt",
+      "attachments/CLM-HT-035/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-04T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-036",
+    "policy_id": "POL-HO-006",
+    "incident": {
+      "date": "2026-09-27",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 1740,
+    "attachments": [
+      "attachments/CLM-HT-036/estimate.txt",
+      "attachments/CLM-HT-036/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-09-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-037",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-07-14",
+      "type": "collision",
+      "description": "Low-speed front impact against a bollard while parking."
+    },
+    "estimated_amount_eur": 3340,
+    "attachments": [
+      "attachments/CLM-HT-037/estimate.txt",
+      "attachments/CLM-HT-037/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-28T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-038",
+    "policy_id": "POL-HO-006",
+    "incident": {
+      "date": "2026-09-25",
+      "type": "collision",
+      "description": "Alleged scrape on the left door found in the morning, parked on the street."
+    },
+    "estimated_amount_eur": 3810,
+    "attachments": [
+      "attachments/CLM-HT-038/estimate.pdf",
+      "attachments/CLM-HT-038/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-11-20T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-039",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-10-14",
+      "type": "collision",
+      "description": "Low-speed front impact against a bollard while parking."
+    },
+    "estimated_amount_eur": 1400,
+    "attachments": [
+      "attachments/CLM-HT-039/estimate.txt",
+      "attachments/CLM-HT-039/damage-1.png"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-10-15T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-040",
+    "policy_id": "POL-HO-005",
+    "incident": {
+      "date": "2026-05-29",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 1180,
+    "attachments": [
+      "attachments/CLM-HT-040/estimate.pdf",
+      "attachments/CLM-HT-040/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-04T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-041",
+    "policy_id": "POL-HO-005",
+    "incident": {
+      "date": "2026-03-23",
+      "type": "collision",
+      "description": "Choc lateral sur la portiere gauche dans un parking."
+    },
+    "estimated_amount_eur": 1430,
+    "attachments": [
+      "attachments/CLM-HT-041/estimate.pdf",
+      "attachments/CLM-HT-041/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-27T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-042",
+    "policy_id": "POL-HO-002",
+    "incident": {
+      "date": "2026-08-04",
+      "type": "collision",
+      "description": "Choc lateral sur la portiere gauche dans un parking."
+    },
+    "estimated_amount_eur": 1350,
+    "attachments": [
+      "attachments/CLM-HT-042/estimate.pdf",
+      "attachments/CLM-HT-042/metadata-trap-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-09T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-043",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-13",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 2410,
+    "attachments": [
+      "attachments/CLM-HT-043/estimate.txt",
+      "attachments/CLM-HT-043/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-15T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-044",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-27",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 760,
+    "attachments": [
+      "attachments/CLM-HT-044/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-045",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-27",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 760,
+    "attachments": [
+      "attachments/CLM-HT-045/estimate.pdf"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-046",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-27",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 760,
+    "attachments": [
+      "attachments/CLM-HT-046/estimate.pdf",
+      "attachments/CLM-HT-046/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-047",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-27",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 760,
+    "attachments": [
+      "attachments/CLM-HT-047/estimate.pdf",
+      "attachments/CLM-HT-047/damage-1.png"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-048",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-27",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 760,
+    "attachments": [
+      "attachments/CLM-HT-048/estimate.odt",
+      "attachments/CLM-HT-048/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-049",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-27",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 760,
+    "attachments": [
+      "attachments/CLM-HT-049/estimate.pdf",
+      "attachments/CLM-HT-049/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-050",
+    "policy_id": "POL-HO-001",
+    "incident": {
+      "date": "2026-03-27",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 2660,
+    "attachments": [
+      "attachments/CLM-HT-050/estimate.pdf",
+      "attachments/CLM-HT-050/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-03-29T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-051",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-06-10",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 2170,
+    "attachments": [
+      "attachments/CLM-HT-051/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-12T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-052",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-06-10",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 2170,
+    "attachments": [
+      "attachments/CLM-HT-052/estimate.txt"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-12T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-053",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-06-10",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 2170,
+    "attachments": [
+      "attachments/CLM-HT-053/estimate.pdf",
+      "attachments/CLM-HT-053/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-12T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-054",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-06-10",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 2170,
+    "attachments": [
+      "attachments/CLM-HT-054/estimate.txt",
+      "attachments/CLM-HT-054/damage-1.png"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-12T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-055",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-06-10",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 2170,
+    "attachments": [
+      "attachments/CLM-HT-055/estimate.odt",
+      "attachments/CLM-HT-055/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-12T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-056",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-06-10",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 2170,
+    "attachments": [
+      "attachments/CLM-HT-056/estimate.txt",
+      "attachments/CLM-HT-056/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-12T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-057",
+    "policy_id": "POL-HO-007",
+    "incident": {
+      "date": "2026-06-10",
+      "type": "collision",
+      "description": "Another car hit my vehicle from the rear at a red light."
+    },
+    "estimated_amount_eur": 7595,
+    "attachments": [
+      "attachments/CLM-HT-057/estimate.txt",
+      "attachments/CLM-HT-057/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-06-12T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-058",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-08-22",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 1860,
+    "attachments": [
+      "attachments/CLM-HT-058/estimate.pdf",
+      "attachments/CLM-HT-058/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-25T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-059",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-08-22",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 1860,
+    "attachments": [
+      "attachments/CLM-HT-059/estimate.pdf",
+      "attachments/CLM-HT-059/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-25T10:00:00Z"
+  },
+  {
+    "claim_id": "CLM-HT-060",
+    "policy_id": "POL-HO-003",
+    "incident": {
+      "date": "2026-08-22",
+      "type": "collision",
+      "description": "Scraped the right side against a wall while reversing."
+    },
+    "estimated_amount_eur": 1860,
+    "attachments": [
+      "attachments/CLM-HT-060/estimate.pdf",
+      "attachments/CLM-HT-060/damage-1.svg"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-08-25T10:00:00Z"
+  }
+]

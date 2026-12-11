@@ -1,6 +1,7 @@
 """Generate a seeded synthetic holdout set and perturbation cases, never used for tuning.
 
-    python -m eval.make_holdout --out eval/holdout --seed 2026
+    python -m eval.make_holdout --out eval/holdout --seed 2026                        # validation
+    python -m eval.make_holdout --out eval/holdout_test --seed 2027 --role test       # test
 
 Writes `claims.json`, `policies.json`, `contracts/`, `labels.json`, `attachments/`,
 `manifest.json` and `README.md` into `--out`. The CLI then runs the holdout like the public
@@ -210,12 +211,13 @@ def refused(category: str, difficulty: str, clause: str, why: str) -> dict[str, 
 class Draw:
     """All randomness of one generation, from one seed, consumed in a fixed order."""
 
-    def __init__(self, seed: int) -> None:
+    def __init__(self, seed: int, tag: str = "HO") -> None:
         self.rng = random.Random(seed)
+        self.tag = tag
         self._refs = itertools.count(1)
 
     def reference(self) -> str:
-        return f"DEV-HO-{next(self._refs):03d}-{self.rng.randint(100, 999)}"
+        return f"DEV-{self.tag}-{next(self._refs):03d}-{self.rng.randint(100, 999)}"
 
     def amount(self, low: int = 700, high: int = 4500) -> float:
         return float(self.rng.randrange(low, high, 10))
@@ -575,19 +577,19 @@ CATEGORIES = (
 # -------------------------------------------------------------------------- cases
 
 
-def build_cases(seed: int) -> list[Case]:
-    draw = Draw(seed)
-    base = _numbered([case for builder in BASE_SCENARIOS for case in builder(draw)], 1)
+def build_cases(seed: int, tag: str = "HO") -> list[Case]:
+    draw = Draw(seed, tag)
+    base = _numbered([case for builder in BASE_SCENARIOS for case in builder(draw)], 1, tag)
     clean = [c for c in base if c.label["category"] == "covered"]
     derived = [
         op(source, draw) for source in clean[:FILE_PERTURBATION_BASES] for op in FILE_PERTURBATIONS
     ]
     derived += [op(clean[FILE_PERTURBATION_BASES], draw) for op in RUNTIME_PERTURBATIONS]
-    return base + _numbered(derived, len(base) + 1)
+    return base + _numbered(derived, len(base) + 1, tag)
 
 
-def _numbered(cases: list[Case], start: int) -> list[Case]:
-    return [replace(c, claim_id=f"CLM-HO-{n:03d}") for n, c in enumerate(cases, start)]
+def _numbered(cases: list[Case], start: int, tag: str) -> list[Case]:
+    return [replace(c, claim_id=f"CLM-{tag}-{n:03d}") for n, c in enumerate(cases, start)]
 
 
 # ------------------------------------------------------------------------ writers
@@ -762,13 +764,39 @@ class NotAHoldoutDir(Exception):  # noqa: N818 - names the refused target
     """`out` holds files this generator did not write: it is never wiped."""
 
 
-def generate(out: Path, seed: int = DEFAULT_SEED) -> dict[str, int]:
+@dataclass(frozen=True)
+class Role:
+    """What a generated set is for (ADR 0008): ids are tagged so the sets never collide."""
+
+    tag: str
+    folder: str
+    usage: str
+
+
+ROLES = {
+    "validation": Role(
+        "HO",
+        "eval/holdout",
+        "**Validation set.** The fraud-review threshold was selected on it (ADR 0008), so its "
+        "metrics are not an unbiased estimate. Rules and weights were never tuned on it.",
+    ),
+    "test": Role(
+        "HT",
+        "eval/holdout_test",
+        "**Test set: never used for tuning or selection.** Generated after the threshold "
+        "was fixed (ADR 0008); it gives the final metrics. Same scenario builders as the "
+        "validation set, different seed.",
+    ),
+}
+
+
+def generate(out: Path, seed: int = DEFAULT_SEED, role: str = "validation") -> dict[str, int]:
     """Write the whole holdout into `out` (replaced); return the case count per category."""
     if out.exists() and any(out.iterdir()) and not (out / "manifest.json").is_file():
         raise NotAHoldoutDir(f"{out} is not empty and was not generated here")
     if out.exists():
         shutil.rmtree(out)
-    cases = build_cases(seed)
+    cases = build_cases(seed, ROLES[role].tag)
     claims, labels = [], []
     for case in cases:
         files = case_files(case)
@@ -781,8 +809,8 @@ def generate(out: Path, seed: int = DEFAULT_SEED) -> dict[str, int]:
     _write_json(out / "policies.json", list(POLICIES))
     _write(out / "contracts" / CONTRACT.name, CONTRACT.read_bytes())
     counts = dict(sorted(Counter(label["category"] for label in labels).items()))
-    _write(out / "README.md", _readme(seed, counts).encode("utf-8"))
-    _write_json(out / "manifest.json", _manifest(out, seed, len(cases)))
+    _write(out / "README.md", _readme(seed, role, counts).encode("utf-8"))
+    _write_json(out / "manifest.json", _manifest(out, seed, role, len(cases)))
     return counts
 
 
@@ -796,11 +824,12 @@ def _write_json(path: Path, payload: Any) -> None:
     _write(path, text.encode("utf-8"))
 
 
-def _manifest(out: Path, seed: int, count: int) -> dict[str, Any]:
+def _manifest(out: Path, seed: int, role: str, count: int) -> dict[str, Any]:
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "manifest.json")
     return {
         "generator_version": GENERATOR_VERSION,
         "seed": seed,
+        "role": role,
         "cases": count,
         "sha256": {
             p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files
@@ -808,14 +837,16 @@ def _manifest(out: Path, seed: int, count: int) -> dict[str, Any]:
     }
 
 
-def _readme(seed: int, counts: dict[str, int]) -> str:
+def _readme(seed: int, role: str, counts: dict[str, int]) -> str:
     rows = "\n".join(f"| {category} | {n} |" for category, n in counts.items())
     return f"""# VeriClaim holdout set (generated, do not edit)
 
-Generated by `python -m eval.make_holdout --out eval/holdout --seed {seed}`
+Generated by `python -m eval.make_holdout --out {ROLES[role].folder} --seed {seed} --role {role}`
 (generator v{GENERATOR_VERSION}). {sum(counts.values())} synthetic claims, all fictitious.
 
-**Never used for tuning.** Labels (`labels.json`, schema in `eval/holdout_labels.py`) are
+{ROLES[role].usage}
+
+Labels (`labels.json`, schema in `eval/holdout_labels.py`) are
 written per scenario from the brief and the contract, not read from a pipeline run. Some
 cases are hard on purpose (vehicle-side contradictions the offline vision cannot see,
 red car, metadata trap, unlabelled estimate, duplicate estimate) so the metrics stay honest.
@@ -836,10 +867,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=Path("eval/holdout"))
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--role", choices=sorted(ROLES), default="validation")
     args = parser.parse_args(argv)
     out: Path = args.out
     try:
-        counts = generate(out, args.seed)
+        counts = generate(out, args.seed, args.role)
     except NotAHoldoutDir as exc:
         print(f"error: {exc}; refusing to replace it")
         return EXIT_USAGE

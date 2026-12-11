@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -137,13 +137,24 @@ class Settings(BaseSettings):
     )  # fmt: skip
     """Accent-free, lower-case; matched on whole words of the normalized description."""
 
-    # --- fraud-risk bands and review threshold
-    fraud_band_medium: float = Field(default=0.30, ge=0, le=1)
-    fraud_review_threshold: float = Field(default=0.60, ge=0, le=1)
-    """Also the `high` band: one strong signal (0.35) alone is not enough for fraud review."""
+    # --- fraud-risk bands and review threshold (ADR 0008 supersedes ADR 0003's 0.30 / 0.60)
+    fraud_band_medium: float = Field(default=0.20, ge=0, le=1)
+    """Must stay below the review threshold. With the current weights no score falls in
+    [0.20, 0.25), so `medium` is unreachable for now (ADR 0008)."""
+    fraud_review_threshold: float = Field(default=0.25, ge=0, le=1)
+    """Also the `high` band. Selected on the seed-2026 validation holdout: best F1 among the
+    thresholds that keep the 4 public cases right (ADR 0008). One strong signal (0.35) or a
+    damage-location mismatch alone (0.25) now sends a claim to fraud review."""
 
     # --- arbiter (ADR 0004)
     arbiter_min_confidence: float = Field(default=0.7, ge=0, le=1)
     """Below this, the weakest evidence a decision rests on is too uncertain to automate."""
     fraud_medium_requires_review: bool = True
     """A medium fraud risk is never paid automatically: it goes to human review."""
+
+    @model_validator(mode="after")
+    def _bands_ordered(self) -> Settings:
+        """low < medium < high: a medium band at or above the threshold would be empty."""
+        if self.fraud_band_medium >= self.fraud_review_threshold:
+            raise ValueError("fraud_band_medium must be below fraud_review_threshold")
+        return self

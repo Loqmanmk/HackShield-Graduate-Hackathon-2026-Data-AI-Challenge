@@ -142,3 +142,20 @@ def test_expected_fields_describe_the_written_files(holdout: Path) -> None:
                 encoding="utf-8"
             )
             assert fields.estimate_reference in text
+
+
+def test_test_role_uses_its_own_ids_and_never_reuses_an_estimate(
+    holdout: Path, tmp_path: Path
+) -> None:
+    """ADR 0008: the test set shares no claim id and no estimate file with validation."""
+    generate(tmp_path / "test", SEED + 1, role="test")
+    test_claims = _json(tmp_path / "test" / "claims.json")
+    assert all(c["claim_id"].startswith("CLM-HT-") for c in test_claims)  # type: ignore[union-attr]
+    manifest = _json(tmp_path / "test" / "manifest.json")
+    assert manifest["role"] == "test"  # type: ignore[index]
+
+    def estimates(folder: Path) -> set[str]:
+        sha = _json(folder / "manifest.json")["sha256"]  # type: ignore[index]
+        return {h for name, h in sha.items() if "/estimate" in name}
+
+    assert not estimates(holdout) & estimates(tmp_path / "test")

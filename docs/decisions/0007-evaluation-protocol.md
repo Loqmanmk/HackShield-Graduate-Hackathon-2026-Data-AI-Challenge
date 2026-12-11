@@ -12,7 +12,9 @@ are measured on the 60-case holdout (ADR 0006, never used for tuning) and, separ
 the 4 public dev cases.
 
 ## Decision
-- **Measure, never tune.** Every threshold comes from `Settings` as configured. The fraud
+- **Measure, never tune** (amended by ADR 0008: the fraud threshold is now *selected on the
+  validation set* by a fixed rule, and the final numbers come from a separate test set).
+  Every threshold comes from `Settings` as configured. The fraud
   threshold sweep and its best-F1 point are reported as *informational*; nothing in
   `config.py` is changed from the holdout. If a threshold needs to change, that is a
   separate, documented decision, and after it the holdout is no longer an independent test.

@@ -112,6 +112,14 @@
   simulations are reported `simulation_applied = false` until Phase 8: never counted as
   tested fallbacks.
 
+- Phase 10b (ADR 0008): the fraud-review threshold is now chosen from data. The seed-2026
+  holdout became the **validation** set. Rule, fixed before the test set existed: best
+  validation F1 among the thresholds that keep every public fraud flag right; ties go to
+  the higher threshold. The pure best F1 (0.15) is excluded because CLM-SYN-001 scores
+  0.15 and must stay automatic. Result **0.25** (tie with 0.20). `fraud_band_medium`
+  moves 0.30 → **0.20**, and a config check now forces medium < threshold. Then a
+  **test** set was generated with seed 2027 (`eval/holdout_test/`, `CLM-HT-*`, `--role
+  test`). It is never used for any choice; its numbers are the final ones.
 ## Numbers measured
 - Phase 2: document fields extracted exactly on both sample estimate formats (TXT and PDF:
   amount, currency, date, zone, reference — 5/5 each). Latency on the dev cases: form agent
@@ -203,6 +211,33 @@
   - Full evaluation run ~25 s. Test suite: 388 tests (+1 slow), ~45 s (the +9 s is the end-to-end
     evaluation test).
 
+- Phase 10b, threshold 0.60 → 0.25 (generated table at the end of this file;
+  `results/metrics.md`):
+
+  | | validation @0.60 | validation @0.25 | **test @0.25 (final)** | public |
+  |---|---|---|---|---|
+  | Decision + route accuracy | 88.3 % | 88.3 % | **90.0 %** | 4/4 |
+  | Fraud flag by score P / R / F1 | n/a / 0 / n/a | 88.9 / 61.5 / 72.7 % | **90.0 / 69.2 / 78.3 %** | 4/4 |
+  | fraud_review route P / R | 100 / 58.3 % | 88.9 / 66.7 % | **90.0 / 75.0 %** | 1/1 |
+  | human_review route P / R | 91.3 / 91.3 % | 95.2 / 87.0 % | **95.2 / 87.0 %** | 1/1 |
+  | Invalid citations | 0 | 0 | **0** | 0 |
+  | Extraction field accuracy | 98.4 % | 98.4 % | **98.4 %** | n/a |
+  | Degraded image / document / model: right route | 100 % | 100 % | **100 %** | n/a |
+
+  - On validation, HO-031 (zone contradiction, 0.25) is now right, and HO-038 (three
+    weak signals, 0.40, expected human_review) is now wrong: a right fraud flag, a wrong
+    route. Overall accuracy is unchanged; the fraud flag goes from useless to 73 % F1.
+  - Test errors (6): HT-028 ×2.5 over-declaration (0.15 → human_review), HT-032
+    image-only side contradiction, HT-033 duplicate estimate (0.15), HT-038 (same as
+    HO-038), HT-041/042 red car and metadata trap paid automatically. Hard cases: 4/9.
+  - The test set beats validation by one case (HT-034), by chance: that duplicate also drew
+    an incident 19 days after the policy start (0.15 + 0.15 = 0.30). Same scenarios, same
+    failure modes. The difference is noise, not generalisation.
+  - Only fraud false positive on both sets: the one-day estimate typo (HO/HT-023, 0.35),
+    labelled not suspicious but expected in fraud review.
+  - Latency this run: ~63 ms mean / ~80 ms p95 per claim (runs vary 60–220 ms on the
+    same laptop; the image render dominates). Full evaluation (3 sets, YOLO simulation
+    re-runs) ~20 s. Test suite: 396 tests (+1 slow), ~18 s.
 ## Errors seen
 - Phase 1: the first contract round-trip failed because an optional `source_ref=None` was
   dumped as `null`, which the contract rejects. Fixed with `exclude_none` on the contract dump;
@@ -268,7 +303,8 @@
   side-view SVGs with red damage) look like the dev set. The real-world error rate will be
   higher. The LLM-simulation cases cannot exercise an LLM until Phase 8 exists.
 
-- Phase 10: the fraud score alone flags nothing on the holdout (max 0.40 < 0.60). The sweep
+- Phase 10 (**superseded by Phase 10b / ADR 0008**): the fraud score alone flags nothing on the
+  holdout (max 0.40 < 0.60). The sweep
   suggests ~0.15–0.20, but that was measured on the holdout. Changing the threshold from it
   would turn the holdout into a tuning set, so the threshold stays. A move to 0.20–0.35 is
   a candidate decision for the team, and would need a fresh holdout (new seed) to measure it.
@@ -279,28 +315,46 @@
 - Phase 10: an intact or unrelated photo does not stop an automatic payment (HO-041/042):
   rule 4 checks that an image exists and is usable, not that it shows the declared damage.
 
+- Phase 10b, side effects of threshold 0.25 (accepted, ADR 0008): (1) no corroboration
+  needed any more: one strong signal (0.35), a location mismatch alone (0.25), or two weak
+  signals (0.15 + 0.10) send a claim to fraud review; (2) the `medium` band [0.20, 0.25)
+  cannot be reached with the current weights, so "medium → human review" never fires (kept
+  for future weights); (3) more claimants get the "fraud-risk signals require review"
+  notice and the review workload grows (the wording stays a risk, never a verdict);
+  (4) three weak signals (HO/HT-038) now go to fraud review instead of human review.
+- Phase 10b, test-set limits: (1) same scenario builders as validation, a different seed:
+  the test set guards against overfitting to drawn values, not against unseen fraud
+  patterns, and real-world performance will be lower; (2) 28 image files are
+  byte-identical across the two sets (small image space), while claims and estimates
+  never overlap (test-checked), so the image results on test are not independent;
+  (3) ~13 suspicious cases per set: one case moves recall by about 8 points; (4) 0.20 vs
+  0.25 was a tie, settled by the rule and not by evidence.
+- Phase 10b: the validation numbers are no longer an unbiased estimate (the threshold was
+  selected on them). Quote the test column.
 <!-- phase10-metrics:start (generated by eval/evaluate.py) -->
 
 ## Phase 10 metrics (measured, offline, heuristic image backend)
 
-| Metric | holdout | public |
-|---|---|---|
-| Claims | 60 | 4 |
-| Decision accuracy | 91.7 % | 100.0 % |
-| Decision + route accuracy | 88.3 % | 100.0 % |
-| Route accuracy | 88.3 % | 100.0 % |
-| Human-review rate (expected) | 50.0 % (58.3 %) | 50.0 % (50.0 %) |
-| Invalid-citation rate | 0.0 % | 0.0 % |
-| Citations support the conclusion | 88.3 % | 100.0 % |
-| Fraud flag by score (P / R / F1) | n/a / 0.0 % / n/a | 100.0 % / 100.0 % / 100.0 % |
-| Fraud flag by route (P / R / F1) | 85.7 % / 46.2 % / 60.0 % | 100.0 % / 100.0 % / 100.0 % |
-| Eligible amount exact | 100.0 % | n/a |
-| Extraction field accuracy (micro) | 98.4 % | n/a |
-| Output schema errors / LLM regenerations | 0 / 0 | 0 / 0 |
-| Inputs rejected (invalid_input) | 5 | 0 |
-| Latency per claim mean / p95 | 217.1 / 403.7 ms | 254.4 / 428.0 ms |
-| Cost per claim | 0.0000 EUR | 0.0000 EUR |
+Final numbers = **test** column (seed 2027, never used for any choice). The fraud threshold 0.25 was selected on **validation** (rule's choice 0.25, ADR 0008).
 
-Holdout decision/route errors: CLM-HO-028, CLM-HO-031, CLM-HO-032, CLM-HO-033, CLM-HO-034, CLM-HO-041, CLM-HO-042. Details, confusion matrices, sweep and examples with reasons: `results/metrics.md`; raw numbers: `results/metrics.json`.
+| Metric | validation | test | public |
+|---|---|---|---|
+| Claims | 60 | 60 | 4 |
+| Decision accuracy | 91.7 % | 93.3 % | 100.0 % |
+| Decision + route accuracy | 88.3 % | 90.0 % | 100.0 % |
+| Route accuracy | 88.3 % | 90.0 % | 100.0 % |
+| Human-review rate (expected) | 50.0 % (58.3 %) | 51.7 % (58.3 %) | 50.0 % (50.0 %) |
+| Invalid-citation rate | 0.0 % | 0.0 % | 0.0 % |
+| Citations support the conclusion | 88.3 % | 90.0 % | 100.0 % |
+| Fraud flag by score (P / R / F1) | 88.9 % / 61.5 % / 72.7 % | 90.0 % / 69.2 % / 78.3 % | 100.0 % / 100.0 % / 100.0 % |
+| Fraud flag by route (P / R / F1) | 88.9 % / 61.5 % / 72.7 % | 90.0 % / 69.2 % / 78.3 % | 100.0 % / 100.0 % / 100.0 % |
+| Eligible amount exact | 100.0 % | 100.0 % | n/a |
+| Extraction field accuracy (micro) | 98.4 % | 98.4 % | n/a |
+| Output schema errors / LLM regenerations | 0 / 0 | 0 / 0 | 0 / 0 |
+| Inputs rejected (invalid_input) | 5 | 5 | 0 |
+| Latency per claim mean / p95 | 64.5 / 86.4 ms | 62.9 / 78.2 ms | 82.8 / 114.1 ms |
+| Cost per claim | 0.0000 EUR | 0.0000 EUR | 0.0000 EUR |
+
+Decision/route errors: test CLM-HT-028, CLM-HT-032, CLM-HT-033, CLM-HT-038, CLM-HT-041, CLM-HT-042; validation CLM-HO-028, CLM-HO-032, CLM-HO-033, CLM-HO-034, CLM-HO-038, CLM-HO-041, CLM-HO-042. Details, confusion matrices, sweep and examples with reasons: `results/metrics.md`; raw numbers: `results/metrics.json`.
 
 <!-- phase10-metrics:end -->

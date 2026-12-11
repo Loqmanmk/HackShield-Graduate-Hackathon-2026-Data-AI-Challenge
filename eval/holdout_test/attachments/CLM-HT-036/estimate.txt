@@ -1,0 +1,6 @@
+DEVIS DE REPARATION - DOCUMENT SYNTHETIQUE
+Reference: DEV-HT-036-890
+Vehicule: modele fictif HO
+Zone: pare-choc arriere et hayon
+Montant total TTC: 1740 EUR
+Date du devis: 27/09/2026

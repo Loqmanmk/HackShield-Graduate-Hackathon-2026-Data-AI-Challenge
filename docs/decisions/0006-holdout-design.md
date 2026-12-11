@@ -44,3 +44,13 @@ measurement on cases that were not used for tuning, plus robustness to degraded 
   extraction accuracy or real photos.
 - The contract has no general exclusion clause, so every "type not covered" refusal cites
   C-02 (as the arbiter spec does), even for theft on a collision-only policy.
+
+## Addendum (phase 10b, ADR 0008)
+The seed-2026 set (`eval/holdout/`, `CLM-HO-*`) is now the **validation** set: the
+fraud-review threshold was selected on its sweep, so it is no longer an unbiased estimate.
+The final metrics come from a **test** set: seed 2027, `eval/holdout_test/`, `CLM-HT-*`,
+estimate references `DEV-HT-*`, generated with `--role test` after the threshold was fixed.
+It uses the same scenario builders, so it has the same distribution. The generator's
+`--role` only changes the id tag and the README wording. The seed-2026 data is
+byte-identical; only its README changed.
+
