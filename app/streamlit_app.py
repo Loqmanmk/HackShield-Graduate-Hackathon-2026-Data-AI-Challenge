@@ -8,6 +8,7 @@ import logging
 import tempfile
 from dataclasses import dataclass
 from datetime import date, timedelta
+from html import escape
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -63,32 +64,132 @@ DATASETS = {
 CSS = """
 <style>
     :root {
-        --vc-ink: #123047;
-        --vc-muted: #526777;
-        --vc-blue: #096b91;
-        --vc-blue-soft: #e8f4f8;
-        --vc-green: #16764b;
-        --vc-border: #d7e2e8;
+        color-scheme: light;
+        --vc-ink: #0c4a6e;
+        --vc-text: #123047;
+        --vc-muted: #475569;
+        --vc-blue: #0369a1;
+        --vc-blue-soft: #e0f2fe;
+        --vc-green: #166534;
+        --vc-border: #cbd5e1;
         --vc-surface: #ffffff;
+        --vc-background: #f0f9ff;
     }
-    .stApp { background: #f4f7f8; color: var(--vc-ink); }
-    [data-testid="stSidebar"] { background: #edf3f5; border-right: 1px solid var(--vc-border); }
+    .stApp {
+        background: var(--vc-background);
+        color: var(--vc-text);
+        color-scheme: light;
+    }
+    [data-testid="stHeader"],
+    [data-testid="stToolbar"] {
+        background: var(--vc-background) !important;
+    }
+    [data-testid="stToolbar"] button { color: var(--vc-ink) !important; }
+    [data-testid="stSidebar"] {
+        background: #e7eff5;
+        border-right: 1px solid var(--vc-border);
+    }
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] * {
+        color: var(--vc-muted) !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label,
+    [data-testid="stSidebar"] [data-testid="stRadio"] label * {
+        color: var(--vc-ink) !important;
+    }
+    [data-testid="stRadioOption"]:not([data-selected="true"]) > div > div:first-child {
+        background: var(--vc-surface) !important;
+        border-color: var(--vc-muted) !important;
+    }
+    [data-testid="stRadioOption"][data-selected="true"] > div > div:first-child {
+        background: var(--vc-blue) !important;
+        border-color: var(--vc-blue) !important;
+    }
+    [data-testid="stRadioOption"][data-selected="true"] > div > div:first-child > div {
+        background: var(--vc-surface) !important;
+    }
+    [data-testid="stSelectbox"] [role="group"] {
+        background: var(--vc-surface);
+        border-color: var(--vc-border);
+    }
+    [data-testid="stSelectbox"] [role="group"] *,
+    [data-testid="stSelectbox"] [role="combobox"] {
+        color: var(--vc-text) !important;
+    }
+    [role="listbox"],
+    [role="option"] {
+        background: var(--vc-surface);
+        color: var(--vc-text) !important;
+    }
     h1, h2, h3 { color: var(--vc-ink); letter-spacing: -0.025em; }
+    [data-testid="stCaptionContainer"],
+    [data-testid="stCaptionContainer"] * {
+        color: var(--vc-muted) !important;
+    }
     [data-testid="stMetric"] {
         background: var(--vc-surface); border: 1px solid var(--vc-border);
         border-radius: 12px; padding: 14px 16px;
     }
-    [data-testid="stMetricLabel"] { color: var(--vc-muted); }
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] * { color: var(--vc-muted) !important; }
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * { color: var(--vc-ink) !important; }
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * {
+        font-size: clamp(1.125rem, 1.8vw, 1.5rem) !important;
+        line-height: 1.2;
+    }
+    [data-testid="stMetricValue"] [data-testid="stMarkdownContainer"] p {
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
+    }
+    div[data-testid="stVerticalBlock"]:has([data-testid="stElementContainer"]) {
+        border-color: var(--vc-border) !important;
+    }
+    [data-testid="stTabs"] [role="tab"] {
+        color: var(--vc-muted) !important;
+        background: transparent !important;
+    }
+    [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+        color: var(--vc-blue) !important;
+        font-weight: 700;
+    }
+    [data-testid="stTabs"] .react-aria-SelectionIndicator {
+        background: var(--vc-blue) !important;
+    }
+    [data-testid="stTabs"] [role="tab"]:focus-visible {
+        outline: 3px solid var(--vc-blue);
+        outline-offset: 3px;
+    }
     [data-testid="stButton"] button {
-        min-height: 44px; border-radius: 9px; transition: background-color 160ms ease,
+        min-height: 44px;
+        color: var(--vc-blue);
+        border-color: var(--vc-border);
+        border-radius: 9px;
+        transition: background-color 160ms ease,
         border-color 160ms ease, transform 160ms ease;
     }
     [data-testid="stButton"] button:hover {
         transform: translateY(-1px);
         border-color: var(--vc-blue);
+        background: var(--vc-blue-soft);
+    }
+    [data-testid="stButton"] button[data-testid="stBaseButton-primary"] {
+        background: var(--vc-blue) !important;
+        border-color: var(--vc-blue) !important;
+        color: #ffffff !important;
+    }
+    [data-testid="stButton"] button[data-testid="stBaseButton-primary"]:hover {
+        background: #075985 !important;
+        border-color: #075985 !important;
     }
     [data-testid="stButton"] button:focus-visible {
-        outline: 3px solid #096b91; outline-offset: 2px;
+        outline: 3px solid var(--vc-blue); outline-offset: 2px;
     }
     div[data-testid="stExpander"] { border-color: var(--vc-border); border-radius: 10px; }
     .vc-kicker {
@@ -96,6 +197,54 @@ CSS = """
         letter-spacing: .12em; text-transform: uppercase;
     }
     .vc-subtitle { color: var(--vc-muted); margin-top: -.5rem; }
+    .vc-case-summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .5rem;
+        margin: .2rem 0 1.25rem;
+    }
+    .vc-summary-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        min-height: 34px;
+        padding: .35rem .7rem;
+        border: 1px solid var(--vc-border);
+        border-radius: 999px;
+        background: var(--vc-surface);
+        color: var(--vc-ink);
+        font-size: .85rem;
+        line-height: 1.2;
+    }
+    .vc-summary-chip strong { color: inherit; font-weight: 600; }
+    .vc-summary-label {
+        color: var(--vc-muted);
+        font-size: .66rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+    .vc-summary-chip--success {
+        background: #f0fdf4;
+        border-color: #86efac;
+        color: #166534;
+    }
+    .vc-summary-chip--warning {
+        background: #fef3c7;
+        border-color: #fcd34d;
+        color: #92400e;
+    }
+    .vc-summary-chip--danger {
+        background: #fee2e2;
+        border-color: #fca5a5;
+        color: #991b1b;
+    }
+    .vc-summary-duration {
+        color: var(--vc-muted);
+        font-size: .85rem;
+        font-variant-numeric: tabular-nums;
+    }
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
             scroll-behavior: auto !important;
@@ -351,7 +500,12 @@ def _render_detection_image(image_bytes: bytes, filename: str, evidence: list[An
             draw = ImageDraw.Draw(image)
             for box in bounds:
                 draw.rectangle(box, outline="#c43b3b", width=max(3, image.width // 300))
-        st.image(image, caption=None, width="stretch")
+        st.image(
+            image,
+            caption=None,
+            width="stretch",
+            alt=f"Submitted damage image preview: {Path(filename).name}",
+        )
         if suffix == ".svg":
             st.caption("SVG text is stripped for pixel analysis; predictions use pixels only.")
         if not bounds:
@@ -503,24 +657,34 @@ def _render_fraud_chart(result: ClaimResult) -> None:
             y=values,
             measure=measures,
             connector={"line": {"color": "#a7b8c2"}},
-            increasing={"marker": {"color": "#d99b36"}},
-            totals={"marker": {"color": "#096b91"}},
+            increasing={"marker": {"color": "#0369a1"}},
+            totals={"marker": {"color": "#166534"}},
             hovertemplate="%{x}<br>%{y:.0%}<extra></extra>",
         )
     )
     figure.add_hline(
         y=Settings().fraud_review_threshold,
         line_dash="dash",
-        line_color="#b24747",
+        line_color="#b91c1c",
         annotation_text="Review threshold",
+        annotation_font_color="#991b1b",
     )
     figure.update_layout(
         height=250,
         margin={"l": 8, "r": 8, "t": 28, "b": 50},
         showlegend=False,
-        yaxis={"range": [0, 1], "tickformat": ".0%", "title": None},
-        xaxis={"title": None},
-        font={"color": "#123047"},
+        template="plotly_white",
+        paper_bgcolor="#ffffff",
+        plot_bgcolor="#ffffff",
+        yaxis={
+            "range": [0, 1],
+            "tickformat": ".0%",
+            "title": None,
+            "gridcolor": "#e2e8f0",
+            "tickfont": {"color": "#475569"},
+        },
+        xaxis={"title": None, "tickfont": {"color": "#475569"}},
+        font={"color": "#123047", "family": "Source Sans, sans-serif"},
     )
     st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
 
@@ -706,7 +870,13 @@ def _render_metrics() -> None:
             columns = st.columns(2)
             for column, path in zip(columns, plot_files[start : start + 2], strict=False):
                 with column:
-                    st.image(str(path), caption=None, width="stretch")
+                    plot_name = path.stem.replace("-", " ")
+                    st.image(
+                        str(path),
+                        caption=None,
+                        width="stretch",
+                        alt=f"Evaluation chart: {plot_name}",
+                    )
                     st.caption(path.stem.replace("-", " ").title())
 
     with st.expander("Full evaluation record"):
@@ -867,12 +1037,34 @@ def main() -> None:
         claim_key = f"{dataset_name}:{claim_id}"
 
     st.markdown(f"## Claim {claim_id}")
-    st.caption(
-        f"Source: {dataset_choice} · "
-        f"Decision status: {result.decision.status.title()} · "
-        f"Pipeline duration: {result.decision.trace.total_latency_ms:.1f} ms"
+    status_text = result.decision.status.replace("_", " ").title()
+    route_text = result.decision.route.replace("_", " ").title()
+    status_tone = {
+        "accepted": "success",
+        "rejected": "danger",
+    }.get(result.decision.status.lower(), "warning")
+    route_tone = {
+        "automatic": "success",
+        "human_review": "warning",
+        "fraud_review": "danger",
+    }.get(result.decision.route.lower(), "warning")
+    pipeline_duration = (
+        f"{result.decision.trace.total_latency_ms:.0f} ms"
         if result.decision.trace
-        else f"Source: {dataset_choice} · Decision status: {result.decision.status.title()}"
+        else "Unavailable"
+    )
+    st.markdown(
+        '<div class="vc-case-summary" role="group" aria-label="Claim summary">'
+        f'<span class="vc-summary-chip"><span class="vc-summary-label">Source</span>'
+        f'<strong>{escape(dataset_choice)}</strong></span>'
+        f'<span class="vc-summary-chip vc-summary-chip--{status_tone}">'
+        f'<span class="vc-summary-label">Decision</span>'
+        f'<strong>{escape(status_text)}</strong></span>'
+        f'<span class="vc-summary-chip vc-summary-chip--{route_tone}">'
+        f'<span class="vc-summary-label">Route</span><strong>{escape(route_text)}</strong></span>'
+        f'<span class="vc-summary-duration">Pipeline {escape(pipeline_duration)}</span>'
+        '</div>',
+        unsafe_allow_html=True,
     )
     tabs = st.tabs(["Case review", "Perturbation lab", "Metrics"])
     with tabs[0]:
