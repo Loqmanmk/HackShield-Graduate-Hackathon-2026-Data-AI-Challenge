@@ -1,0 +1,6 @@
+DEVIS DE REPARATION - DOCUMENT SYNTHETIQUE
+Reference: DEV-HO-040-193
+Vehicule: modele fictif HO
+Zone: portiere arriere droite et aile arriere droite
+Montant total TTC: 2300 EUR
+Date du devis: 11/10/2026

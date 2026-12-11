@@ -37,6 +37,8 @@ Target layout and rule order: see CLAUDE.md §4 and ARCHITECTURE.md. This file r
 | `cli.py` | done — `run` / `batch` → `results/<claim_id>.json`, `example-decision.json`, summary table |
 | `eval/retrieval_eval.py` | done — recall@1/3/5 of `required_citations`, on the real pipeline, with and without Phase 5 findings → `results/retrieval.json` |
 | `eval/synth_pdf.py` | done — deterministic dependency-free text-PDF writer for fixtures/holdout |
+| `eval/make_holdout.py` | done — seeded holdout generator: 60 cases (scenario registry + perturbation operators), hand-written labels, manifest hashes (ADR 0006) |
+| `eval/holdout_labels.py` | done — `HoldoutLabel` schema + `load_labels`, used by Phase 10 |
 | others | stubs |
 
 ### Evidence ids produced so far

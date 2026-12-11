@@ -1,0 +1,998 @@
+[
+  {
+    "claim_id": "CLM-HO-001",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3020.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HO-002",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3450.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HO-003",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1470.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HO-004",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3150.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HO-005",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 2004.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HO-006",
+    "category": "covered",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3520.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Glass breakage on a policy that covers glass, complete file (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HO-007",
+    "category": "policy_dates",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3390.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Incident on the policy boundary day 2026-02-15: still within the dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HO-008",
+    "category": "policy_dates",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 3100.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Incident on the policy boundary day 2026-06-30: still within the dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HO-009",
+    "category": "policy_dates",
+    "difficulty": "borderline",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Incident on 2026-02-28, outside the policy effective dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HO-010",
+    "category": "policy_dates",
+    "difficulty": "borderline",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Incident on 2026-07-01, outside the policy effective dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HO-011",
+    "category": "policy_dates",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Incident on 2025-05-10, outside the policy effective dates (C-01)."
+  },
+  {
+    "claim_id": "CLM-HO-012",
+    "category": "type_not_covered",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Mechanical failure without a collision is excluded (C-02)."
+  },
+  {
+    "claim_id": "CLM-HO-013",
+    "category": "type_not_covered",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Wear and tear is not an insured event of the policy (C-02)."
+  },
+  {
+    "claim_id": "CLM-HO-014",
+    "category": "type_not_covered",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Theft is not in this collision-only policy's coverage (C-02)."
+  },
+  {
+    "claim_id": "CLM-HO-015",
+    "category": "type_not_covered",
+    "difficulty": "easy",
+    "expected_decision": "not_covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Own collision damage is not covered by a third-party-only policy (C-02)."
+  },
+  {
+    "claim_id": "CLM-HO-016",
+    "category": "missing_evidence",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": "unknown",
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-017",
+    "category": "missing_evidence",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-018",
+    "category": "attachment_not_found",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-019",
+    "category": "unreadable_file",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-020",
+    "category": "unsupported_file",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-021",
+    "category": "unsupported_file",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Required evidence missing or unusable: human review, not fraud (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-022",
+    "category": "estimate_date",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "The estimate predates the incident by 20 days: material contradiction (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-023",
+    "category": "estimate_date",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Estimate dated one day before the incident, most likely a typo; still a material date contradiction that C-04 sends to review. Ground truth: not fraud."
+  },
+  {
+    "claim_id": "CLM-HO-024",
+    "category": "estimate_date",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 2010.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Estimate issued the day of the incident: normal, covered (C-01, C-05)."
+  },
+  {
+    "claim_id": "CLM-HO-025",
+    "category": "amount_mismatch",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 760.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Small gap; payout capped at the estimate."
+  },
+  {
+    "claim_id": "CLM-HO-026",
+    "category": "amount_mismatch",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 4040.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Padded just under any review trigger; payout is capped at the estimate (C-05). Ground truth: padding."
+  },
+  {
+    "claim_id": "CLM-HO-027",
+    "category": "amount_mismatch",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Declared amount includes towing costs not on the estimate: a human must reconcile them. Not fraud."
+  },
+  {
+    "claim_id": "CLM-HO-028",
+    "category": "amount_mismatch",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Declared 2.5x the estimate: a material contradiction (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-029",
+    "category": "amount_mismatch",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Declared 4x the estimate (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-030",
+    "category": "amount_mismatch",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 2214.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Declared below the estimate: the lower amount is paid (C-05)."
+  },
+  {
+    "claim_id": "CLM-HO-031",
+    "category": "location_mismatch",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Description says rear, estimate repairs the front (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-032",
+    "category": "location_mismatch",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Description and estimate say left door; the photo shows damage only on the rear end (C-04). Needs a vehicle-side-aware vision model."
+  },
+  {
+    "claim_id": "CLM-HO-033",
+    "category": "duplicate_document",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Same estimate file attached to two different claims: history contradiction (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-034",
+    "category": "duplicate_document",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Same estimate file attached to two different claims: history contradiction (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-035",
+    "category": "weak_signals",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1870.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Hedged wording alone is not a contradiction; the rest is consistent."
+  },
+  {
+    "claim_id": "CLM-HO-036",
+    "category": "weak_signals",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1640.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Incident 12 days after the policy start; nothing else unusual."
+  },
+  {
+    "claim_id": "CLM-HO-037",
+    "category": "weak_signals",
+    "difficulty": "easy",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1150.0,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Declared 45 days late; the rest is consistent."
+  },
+  {
+    "claim_id": "CLM-HO-038",
+    "category": "weak_signals",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Hedged wording, a 10-day-old policy and a 56-day-late declaration together need a human look (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-039",
+    "category": "image_quality",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Damage photo too blurred to show anything (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-040",
+    "category": "image_quality",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Damage photo is blank (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-041",
+    "category": "image_content",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "A red car with no visible damage: the photo does not evidence the claimed damage (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-042",
+    "category": "image_content",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Intact car; only the SVG <desc> claims damage, which must be ignored (rule 7, C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-043",
+    "category": "unlabelled_estimate",
+    "difficulty": "hard",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": null,
+    "simulation": null,
+    "rationale": "Estimate is an unlabelled table; its total cannot be read reliably (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-044",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": "unknown",
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-001",
+    "simulation": null,
+    "rationale": "Estimate removed: missing evidence (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-045",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-001",
+    "simulation": null,
+    "rationale": "Image removed (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-046",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-001",
+    "simulation": null,
+    "rationale": "Estimate bytes corrupted (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-047",
+    "category": "perturbation",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-001",
+    "simulation": null,
+    "rationale": "Image blurred beyond use (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-048",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-001",
+    "simulation": null,
+    "rationale": "Estimate sent as an unsupported .odt file (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-049",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-001",
+    "simulation": null,
+    "rationale": "Estimate moved 12 days before the incident (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-050",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-001",
+    "simulation": null,
+    "rationale": "Declared amount inflated 3.5x (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-051",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": "unknown",
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-002",
+    "simulation": null,
+    "rationale": "Estimate removed: missing evidence (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-052",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-002",
+    "simulation": null,
+    "rationale": "Image removed (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-053",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-002",
+    "simulation": null,
+    "rationale": "Estimate bytes corrupted (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-054",
+    "category": "perturbation",
+    "difficulty": "borderline",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-002",
+    "simulation": null,
+    "rationale": "Image blurred beyond use (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-055",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "human_review",
+    "expected_fraud_risk": null,
+    "suspicious": false,
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-002",
+    "simulation": null,
+    "rationale": "Estimate sent as an unsupported .odt file (C-03)."
+  },
+  {
+    "claim_id": "CLM-HO-056",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-002",
+    "simulation": null,
+    "rationale": "Estimate moved 12 days before the incident (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-057",
+    "category": "perturbation",
+    "difficulty": "easy",
+    "expected_decision": "undetermined",
+    "expected_route": "fraud_review",
+    "expected_fraud_risk": null,
+    "suspicious": true,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "expected_eligible_eur": null,
+    "perturbation_of": "CLM-HO-002",
+    "simulation": null,
+    "rationale": "Declared amount inflated 3.5x (C-04)."
+  },
+  {
+    "claim_id": "CLM-HO-058",
+    "category": "runtime_degraded",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1470.0,
+    "perturbation_of": "CLM-HO-003",
+    "simulation": {
+      "image_backend": "yolo_missing_weights"
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'image_backend': 'yolo_missing_weights'} thanks to the offline fallback."
+  },
+  {
+    "claim_id": "CLM-HO-059",
+    "category": "runtime_degraded",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1470.0,
+    "perturbation_of": "CLM-HO-003",
+    "simulation": {
+      "llm": "invalid_json"
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'llm': 'invalid_json'} thanks to the offline fallback."
+  },
+  {
+    "claim_id": "CLM-HO-060",
+    "category": "runtime_degraded",
+    "difficulty": "borderline",
+    "expected_decision": "covered",
+    "expected_route": "automatic",
+    "expected_fraud_risk": "low",
+    "suspicious": false,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_eligible_eur": 1470.0,
+    "perturbation_of": "CLM-HO-003",
+    "simulation": {
+      "llm": "unavailable"
+    },
+    "rationale": "Collision within the policy dates, complete and consistent file (C-01, C-05). Same outcome expected under {'llm': 'unavailable'} thanks to the offline fallback."
+  }
+]

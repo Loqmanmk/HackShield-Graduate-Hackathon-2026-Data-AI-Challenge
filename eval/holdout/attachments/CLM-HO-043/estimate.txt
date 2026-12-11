@@ -1,0 +1,6 @@
+DEVIS DEV-HO-043-176    12/11/2026
+Piece              | Qte | Prix
+Element carrosserie | 1   | 1966
+Peinture            | 1   | 1311
+Main d'oeuvre       | 6h  | 1093
+                          4370 EUR

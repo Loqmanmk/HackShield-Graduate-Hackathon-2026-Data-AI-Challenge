@@ -97,6 +97,12 @@
     so no zone tags offline. The arbiter's confidence basis now uses image *presence*, not
     the weak reading. resvg-py is a core dependency because cairosvg needs a Cairo DLL that
     Windows does not have.
+  - Phase 9 (ADR 0006): holdout `eval/holdout/` from `python -m eval.make_holdout --seed 2026`.
+    The labels are written per scenario from the brief and the contract, never read from a
+    run. Rule: no rule or threshold may be changed to fit the holdout. `suspicious` (injected
+    pattern) is kept apart from the expected route, so "reviewed" never means "fraud". Some
+    labels disagree with our own thresholds on purpose (×2.5 → fraud_review, duplicate
+    estimate → fraud_review) so that Phase 10 measures the gap instead of hiding it.
 
 ## Numbers measured
 - Phase 2: document fields extracted exactly on both sample estimate formats (TXT and PDF:
@@ -137,6 +143,18 @@
   is 15. Decisions on the 4 public cases are unchanged (all ✓, 0 invalid citations). Image
   agent latency ~170–300 ms per claim (resvg render dominates); the rest of the pipeline is
   < 5 ms. Test suite: 352 tests (+1 slow YOLO test), ~20 s.
+- Phase 9, holdout composition (seed 2026, 60 cases, ~540 KB): 44 base + 14 file
+  perturbations (2 clean bases × 7 operators) + 3 runtime degradations. Difficulty: 34 easy,
+  17 borderline, 9 hard. 13 suspicious. Expected routes: 25 automatic, 23 human_review,
+  12 fraud_review. Categories: covered 6, policy_dates 5, type_not_covered 4,
+  missing_evidence 2, attachment_not_found 1, unreadable_file 1, unsupported_file 2,
+  estimate_date 3, amount_mismatch 6, location_mismatch 2, duplicate_document 2,
+  weak_signals 4, image_quality 2, image_content 2, unlabelled_estimate 1, perturbation 14,
+  runtime_degraded 3. Generator QA (image properties only, no decisions): 3 blurred PNGs
+  have sharpness 0.3 and the blank SVG has contrast 0.0, so all 4 fail the quality gate. The
+  metadata trap shows no damage; all other car images, including the red car, are read as
+  damaged. The pipeline smoke run on the holdout has no crash and 0 invalid citations.
+  Accuracy is not looked at before Phase 10. Test suite: 363 tests, ~20 s.
 
 ## Errors seen
 - Phase 1: the first contract round-trip failed because an optional `source_ref=None` was
@@ -150,6 +168,11 @@
   YOLO weights path. The arbiter imports config, so pathlib entered its import closure. The
   setting is now a `str` and is converted to `Path` only in the YOLO factory. The guard
   worked as intended.
+- Phase 9: during the session the whole `data/` folder was accidentally moved into
+  `contracts/data/` (an Explorer drag-and-drop). It was found before any code was written and
+  moved back; git status was clean and all 352 tests passed again.
+- Phase 9: an SVG `feGaussianBlur` blurs with resvg (sharpness 0.4) but cairosvg ignores
+  filters, so the holdout's blurred images are Pillow PNGs (renderer-independent).
 
 ## Limits
 - Citation *existence* is not checked by the schema (format only); citations.py will check it.
@@ -189,3 +212,7 @@
   the view (VLM, Phase 8).
 - VehiDE mAP is measured on its own val split, not on claim photos. The notebook does not
   apply EXIF orientation to the polygon image sizes (Ultralytics handles the images).
+- Holdout (Phase 9): 60 synthetic cases written by the same team that wrote the rules. It is
+  independent of tuning, but not of our assumptions: the formats (labelled FR/EN estimates,
+  side-view SVGs with red damage) look like the dev set. The real-world error rate will be
+  higher. The LLM-simulation cases cannot exercise an LLM until Phase 8 exists.

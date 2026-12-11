@@ -29,6 +29,8 @@ pytest -q
 python -m vericlaim batch data/synthetic-dataset/claims.json --out results/   # 4 cas publics
 python -m vericlaim run data/synthetic-dataset/claims.json --index 2           # un seul dossier
 python -m eval.retrieval_eval                                                 # recall@k des clauses
+python -m eval.make_holdout --out eval/holdout --seed 2026                    # holdout (60 cas, etiquetes)
+python -m vericlaim batch eval/holdout/claims.json --out results/holdout/     # executer le holdout
 ```
 
 `batch` ecrit `results/<claim_id>.json` (decision + trace par etape, EvidenceStore, projet de
