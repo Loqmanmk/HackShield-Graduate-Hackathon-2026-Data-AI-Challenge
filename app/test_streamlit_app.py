@@ -179,6 +179,16 @@ def test_streamlit_page_renders_without_runtime_errors() -> None:
     ]
 
 
+def test_decision_letter_can_be_rendered_in_french() -> None:
+    app = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=60).run()
+    language = next(element for element in app.selectbox if element.label == "Letter language")
+
+    language.set_value("Français").run()
+
+    assert not app.exception
+    assert any("Madame, Monsieur," in element.value for element in app.text)
+
+
 def test_holdout_datasets_are_selectable_in_streamlit() -> None:
     app = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=90).run()
     claim_selector = next(element for element in app.selectbox if element.label == "Claim")

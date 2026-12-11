@@ -14,6 +14,10 @@ the decision, routing, fraud signals, pipeline timeline, citations, evidence,
 image previews, and a concise counterfactual. The other tabs provide controlled
 input perturbations and the saved evaluation metrics and plots.
 
+The decision card includes a draft letter in English or French. Letters use
+deterministic templates with plain-language explanations for cited contract
+clauses; no LLM rewrite is enabled.
+
 ## Input handling and display limits
 
 - Uploaded claims, optional policies, and attachments are processed from a

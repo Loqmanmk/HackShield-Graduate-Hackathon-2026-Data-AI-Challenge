@@ -21,6 +21,7 @@ from vericlaim import arbiter, citations
 from vericlaim.config import Settings
 from vericlaim.contract import ContractError
 from vericlaim.intake import ClaimContext, IntakeError, load_claims
+from vericlaim.letter import draft_letter
 from vericlaim.orchestrator import ClaimResult, build_default_pipeline
 from vericlaim.schemas import Decision
 from vericlaim.vision.raster import RasterError, default_svg_renderer, load_raster
@@ -624,9 +625,21 @@ def _render_decision(result: ClaimResult) -> None:
             confidence.metric("Confidence", f"{decision.confidence:.0%}")
             if decision.needs_human_review:
                 st.warning("Human review is required before action.")
-            if result.letter:
+            if result.letter is not None:
                 with st.expander("Draft decision letter"):
-                    st.text(result.letter)
+                    language = st.selectbox(
+                        "Letter language",
+                        ["English", "Français"],
+                        key=f"letter-language:{decision.claim_id}",
+                    )
+                    letter = (
+                        result.letter
+                        if language == "English"
+                        else draft_letter(decision, language="fr")
+                    )
+                    st.text(letter)
+            elif any(error.step == "letter" for error in decision.errors):
+                st.warning("Draft letter generation failed. See the pipeline timeline for details.")
     with right:
         st.markdown("### Fraud-risk signals")
         with st.container(border=True):
