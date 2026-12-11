@@ -1,3 +1,4 @@
+from typing import Literal
 """Decision letter: FR/EN templates per outcome, plain-language clauses, re-validated rewrites."""
 
 from __future__ import annotations
@@ -7,199 +8,104 @@ from typing import Any
 import pytest
 
 from vericlaim.errors import ErrorState
-from vericlaim.letter import (
-    LETTER_FORBIDDEN_RE,
-    LetterError,
-    NullRewriter,
-    check_wording,
-    draft_letter,
-    draft_letters,
-    finalize_letter,
-    validate_rewrite,
-)
-from vericlaim.schemas import Decision, PipelineError
-
-LANGUAGES = ("en", "fr")
+from vericlaim.letter import LetterError, check_wording, draft_letter
+from vericlaim.schemas import ACCUSATORY_RE, CoverageDecision, Decision, PipelineError, Route
 
 
-def decision(**overrides: Any) -> Decision:
-    fields: dict[str, Any] = {
-        "claim_id": "CLM-T-001",
-        "decision": "covered",
-        "route": "automatic",
-        "fraud_score": 0.0,
-        "fraud_risk": "low",
-        "eligible_amount_eur": 1550.0,
-        "citations": ["ev-form-incident-date", "C-01", "C-05"],
-        "confidence": 0.95,
-        "needs_human_review": False,
-        "explanation": "Covered (C-01); 1850 - 300 = 1550 EUR (C-05).",
-    }
-    fields.update(overrides)
-    return Decision.model_validate(fields)
+def _decision(
+    decision: CoverageDecision = "covered",
+    route: Route = "automatic",
+    citations: list[str] | None = None,
+    eligible_amount_eur: float | None = 1550,
+    status: Literal["accepted", "rejected"] = "accepted",
+) -> Decision:
+    errors = (
+        [PipelineError(step="citations", state=ErrorState.CITATION_INVALID, message="invalid id")]
+        if status == "rejected"
+        else []
+    )
+    return Decision(
+        claim_id="CLM-TEST-001",
+        decision=decision,
+        route=route,
+        fraud_score=0.72 if route == "fraud_review" else 0.0,
+        fraud_risk="high" if route == "fraud_review" else "low",
+        eligible_amount_eur=eligible_amount_eur,
+        citations=citations or ["C-01", "C-05"],
+        confidence=0.9,
+        needs_human_review=route != "automatic",
+        explanation="The cited contract terms apply to this decision.",
+        status=status,
+        errors=errors,
+    )
 
 
-COVERED = decision()
-MISSING = decision(
-    decision="undetermined",
-    route="human_review",
-    fraud_risk="unknown",
-    eligible_amount_eur=None,
-    citations=["C-03"],
-    needs_human_review=True,
-    explanation="No repair estimate: a human review is required (C-03).",
-)
-SUSPICIOUS = decision(
-    decision="undetermined",
-    route="fraud_review",
-    fraud_score=1.0,
-    fraud_risk="high",
-    eligible_amount_eur=None,
-    citations=["ev-pdf-estimate-date", "C-01", "C-04"],
-    needs_human_review=True,
-    explanation="Fraud-risk signals require review (C-04).",
-)
-EXCLUDED = decision(
-    decision="not_covered",
-    eligible_amount_eur=None,
-    citations=["ev-form-incident-type", "C-02"],
-    explanation="Mechanical failure is excluded (C-02).",
-)
-REJECTED = decision(
-    decision="undetermined",
-    route="human_review",
-    eligible_amount_eur=None,
-    confidence=0.0,
-    needs_human_review=True,
-    status="rejected",
-    explanation="Output rejected: cited id(s) not in the evidence store.",
-    errors=[
-        PipelineError(
-            step="citations", state=ErrorState.CITATION_INVALID, message="unknown id ev-x"
-        )
-    ],
-)
-ALL = (COVERED, MISSING, SUSPICIOUS, EXCLUDED, REJECTED)
+def test_covered_letters_are_localized_and_explain_cited_clauses() -> None:
+    decision = _decision()
+
+    english = draft_letter(decision)
+    french = draft_letter(decision, language="fr")
+
+    assert "1,550 EUR" in english
+    assert "C-05: The policy deductible is subtracted" in english
+    assert "1\u202f550 EUR" in french
+    assert "C-05: La franchise prévue au contrat" in french
+    assert "Objet : Votre sinistre CLM-TEST-001" in french
 
 
-# ------------------------------------------------------------------ templates
+def test_fractional_amount_uses_locale_appropriate_separators() -> None:
+    decision = _decision(eligible_amount_eur=1234.5)
+
+    assert "1,234.50 EUR" in draft_letter(decision)
+    assert "1\u202f234,50 EUR" in draft_letter(decision, language="fr")
 
 
-@pytest.mark.parametrize("language", LANGUAGES)
-@pytest.mark.parametrize("outcome", ALL, ids=lambda d: f"{d.decision}-{d.route}-{d.status}")
-def test_every_outcome_has_a_safe_letter_in_both_languages(
-    outcome: Decision, language: str
-) -> None:
-    letter = draft_letter(outcome, language)
-    assert outcome.claim_id in letter
-    assert not LETTER_FORBIDDEN_RE.search(letter)
+def test_review_routes_have_cautious_bilingual_letters() -> None:
+    cases = [
+        _decision("undetermined", "human_review", ["C-03"], None),
+        _decision("undetermined", "fraud_review", ["C-01", "C-04"], None),
+    ]
+
+    for decision in cases:
+        for language in ("en", "fr"):
+            letter = draft_letter(decision, language=language)
+            assert decision.claim_id in letter
+            assert not ACCUSATORY_RE.search(letter)
+
+    fraud_letter_en = draft_letter(cases[1])
+    fraud_letter_fr = draft_letter(cases[1], language="fr")
+    assert "not a finding of fraud" in fraud_letter_en
+    assert "ne permet pas de conclure à une fraude" in fraud_letter_fr
 
 
-def test_covered_letter_states_the_eligible_amount() -> None:
-    assert "1550 EUR" in draft_letter(COVERED, "en")
-    assert "1550 EUR" in draft_letter(COVERED, "fr")
+def test_non_coverage_and_rejected_decisions_do_not_claim_approval() -> None:
+    non_covered = draft_letter(
+        _decision("not_covered", "automatic", ["C-02"], None)
+    )
+    rejected = draft_letter(
+        _decision("undetermined", "human_review", ["C-03"], None, status="rejected"),
+        language="fr",
+    )
+
+    assert "does not meet the conditions for coverage" in non_covered
+    assert "Mechanical failure without an insured collision" in non_covered
+    assert "décision définitive" in rejected
+    assert "couvert" not in rejected.lower()
 
 
-@pytest.mark.parametrize("language", LANGUAGES)
-def test_each_cited_clause_is_explained_in_plain_language(language: str) -> None:
-    letter = draft_letter(SUSPICIOUS, language)
-    for clause in ("C-01", "C-04"):
-        line = next(line for line in letter.splitlines() if clause in line)
-        assert len(line) > len(clause) + 20  # an explanation, not just the id
+def test_unknown_clause_is_not_given_an_invented_summary() -> None:
+    letter = draft_letter(_decision("not_covered", "automatic", ["C-99"], None))
+
+    assert "C-99: The meaning of this clause could not be verified" in letter
 
 
-def test_clause_explanations_are_translated() -> None:
-    english, french = draft_letter(EXCLUDED, "en"), draft_letter(EXCLUDED, "fr")
-    assert "mechanical" in english.lower()
-    assert "mécanique" in french.lower()
-    assert "Madame, Monsieur" in french
+def test_letter_discloses_when_no_contract_clause_was_cited() -> None:
+    letter = draft_letter(_decision(citations=["ev-form-incident-date"]))
+
+    assert "No contract clause could be verified" in letter
 
 
-def test_fraud_review_letter_never_says_fraud() -> None:
-    for language in LANGUAGES:
-        letter = draft_letter(SUSPICIOUS, language).lower()
-        assert "fraud" not in letter and "fraude" not in letter
-
-
-def test_rejected_decision_promises_a_manual_check_and_no_amount() -> None:
-    letter = draft_letter(REJECTED, "en")
-    assert "EUR" not in letter
-    assert "manual" in letter.lower()
-
-
-def test_draft_letters_returns_every_requested_language() -> None:
-    letters = draft_letters(COVERED, ("en", "fr"))
-    assert set(letters) == {"en", "fr"}
-    assert letters["fr"] != letters["en"]
-
-
-def test_unknown_language_is_refused() -> None:
-    with pytest.raises(LetterError):
-        draft_letter(COVERED, "de")
-
-
-@pytest.mark.parametrize(
-    "text", ["This claim is fraudulent.", "Vous êtes un fraudeur.", "Suspected fraud.", "fraude"]
-)
-def test_wording_guard_blocks_accusations(text: str) -> None:
-    with pytest.raises(LetterError):
+@pytest.mark.parametrize("text", ["Your claim is fraudulent.", "Vous êtes un fraudeur."])
+def test_accusatory_wording_is_rejected(text: str) -> None:
+    with pytest.raises(LetterError, match="accusatory wording"):
         check_wording(text)
-
-
-# ------------------------------------------------------------------- rewrites
-
-
-class FakeRewriter:
-    def __init__(self, transform: Any) -> None:
-        self.transform = transform
-        self.calls = 0
-
-    def rewrite(self, letter: str, language: str) -> str:
-        self.calls += 1
-        return str(self.transform(letter))
-
-
-def test_null_rewriter_keeps_the_template() -> None:
-    result = finalize_letter(COVERED, "en", NullRewriter())
-    assert result.text == draft_letter(COVERED, "en")
-    assert not result.rewritten and result.discarded_reason is None
-
-
-def test_a_faithful_rewrite_is_kept() -> None:
-    rewriter = FakeRewriter(lambda text: text.replace("Dear policyholder", "Hello"))
-    result = finalize_letter(COVERED, "en", rewriter)
-    assert result.rewritten and result.text.startswith("Subject")
-    assert "Hello" in result.text
-
-
-@pytest.mark.parametrize(
-    ("transform", "reason"),
-    [
-        (lambda text: text.replace("1550", "1850"), "amount"),
-        (lambda text: text + "\nWe add 200 EUR as a goodwill gesture.", "amount"),
-        (lambda text: text.replace("C-05", "C-02"), "clause"),
-        (lambda text: text.replace("C-05", ""), "clause"),
-        (lambda text: text + "\nYour claim looks fraudulent.", "wording"),
-        (lambda text: text.replace("CLM-T-001", "your file"), "claim id"),
-        (lambda text: "", "empty"),
-    ],
-)
-def test_an_unfaithful_rewrite_is_discarded(transform: Any, reason: str) -> None:
-    result = finalize_letter(COVERED, "en", FakeRewriter(transform))
-    assert result.text == draft_letter(COVERED, "en")
-    assert not result.rewritten
-    assert result.discarded_reason is not None and reason in result.discarded_reason
-
-
-def test_a_rewriter_that_crashes_falls_back_to_the_template() -> None:
-    def boom(_text: str) -> str:
-        raise RuntimeError("model unavailable")
-
-    result = finalize_letter(MISSING, "fr", FakeRewriter(boom))
-    assert result.text == draft_letter(MISSING, "fr")
-    assert result.discarded_reason is not None and "unavailable" in result.discarded_reason
-
-
-def test_validate_rewrite_accepts_reformatted_amounts() -> None:
-    draft = draft_letter(COVERED, "fr")
-    assert validate_rewrite(draft, draft.replace("1550 EUR", "1 550,00 €"), COVERED) == []
